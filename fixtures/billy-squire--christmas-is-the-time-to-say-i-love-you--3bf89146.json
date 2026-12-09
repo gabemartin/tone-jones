@@ -1,0 +1,377 @@
+{
+  "request": {
+    "song": "Christmas Is the Time to Say I Love You",
+    "artist": "Billy Squire",
+    "gear": {
+      "basses": [
+        "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+        "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+        "Fender Jazz Bass: two single-coil pickups",
+        "Sterling by Music Man StingRay: two humbuckers (HH)"
+      ],
+      "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+      "altAmp": "Roland DB-500"
+    }
+  },
+  "result": {
+    "song": "Christmas Is the Time to Say \"I Love You\"",
+    "artist": "Billy Squier",
+    "tuning": "Standard (E A D G)",
+    "tuningSource": 4,
+    "summary": "A punchy, mid-forward early-80s rock bass that sits tight under the gang vocals, honky-tonk piano and crunchy guitar. It has a round low end, a little pick or finger attack and light compression, with no scooped or slap tone.",
+    "setup": {
+      "bestBass": "1. Fender Precision Bass (split-coil P pickup, flatwounds): flatwounds on a P pickup give the round, thumpy, slightly dark early-80s rock bass that sits under guitars and piano.",
+      "pickupsAndTone": "Set the Volume to 10 and the Tone to 6. That rolls off some top end for a vintage studio-rock sound, and the split-coil pickup supplies the midrange punch.",
+      "dampingAndTechnique": "Play with a medium pick, or with fingers and a firm attack, on straight eighth-note and root-driven lines. Mute the open strings with your fretting hand and rest your thumb on the pickup edge to keep notes short and tight. Keep your touch even and let the compressor level it."
+    },
+    "bassSettings": [
+      {
+        "bass": "Fender Precision Bass (split-coil P pickup, flatwounds)",
+        "fit": "Closest match: P pickup plus flatwounds gives the round, punchy rock-bass voice of the era.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Full output for a strong, steady signal into the interface."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 6
+            },
+            "why": "Rolls off the top end for a rounder, vintage rock tone."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Precision Bass (P/J)",
+        "fit": "Very close: with the J pickup mostly down it behaves like a P-bass, and a little J adds definition.",
+        "controls": [
+          {
+            "control": "P volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The split-coil pickup carries the thick midrange of the tone."
+          },
+          {
+            "control": "J volume",
+            "knob": {
+              "unit": "ten",
+              "from": 2,
+              "to": 3
+            },
+            "why": "A touch of bridge single-coil adds pick definition without thinning the low end."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 6
+            },
+            "why": "Rolls off the top end for a rounder, vintage rock tone."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Jazz Bass",
+        "fit": "Good: with the neck pickup dominant it is warm and round, but a bit less punchy in the mids than a P-bass.",
+        "controls": [
+          {
+            "control": "Neck volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Neck pickup gives the thick, round low end."
+          },
+          {
+            "control": "Bridge volume",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            },
+            "why": "A small amount adds the attack and midrange that the neck pickup lacks."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 6
+            },
+            "why": "Takes the edge off the Jazz Bass's brighter top end."
+          }
+        ]
+      },
+      {
+        "bass": "Sterling by Music Man StingRay",
+        "fit": "Furthest: it is brighter and more modern, but the neck pickup with treble cut gets reasonably close.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 8,
+              "to": 9
+            },
+            "why": "Active output is hotter, so back off slightly to avoid clipping the interface."
+          },
+          {
+            "control": "Treble",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            },
+            "why": "Cuts the active zing for a darker, vintage tone."
+          },
+          {
+            "control": "Bass",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 6
+            },
+            "why": "Flat to a small boost for round low end without getting boomy."
+          },
+          {
+            "control": "Pickup selector",
+            "position": 3,
+            "why": "The neck humbucker is the warmest, thickest and closest to a P-bass."
+          }
+        ]
+      }
+    ],
+    "garageband": {
+      "amp": "Classic Amp",
+      "cabinet": "Classic 8x10\"",
+      "mic": "Dynamic 421",
+      "channel": "II",
+      "bright": false,
+      "gain": {
+        "unit": "ten",
+        "from": 5,
+        "to": 5
+      },
+      "eq": {
+        "on": true,
+        "bass": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        },
+        "mid": {
+          "unit": "ten",
+          "from": 6,
+          "to": 6
+        },
+        "midFreq": 2,
+        "treble": {
+          "unit": "ten",
+          "from": 4,
+          "to": 4
+        }
+      },
+      "graphicEq": {
+        "on": false
+      },
+      "compressor": {
+        "on": true,
+        "mode": "hard",
+        "comp": {
+          "unit": "ten",
+          "from": 4,
+          "to": 4
+        },
+        "gain": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        }
+      },
+      "master": {
+        "unit": "ten",
+        "from": 5,
+        "to": 5
+      },
+      "directBox": 30,
+      "why": {
+        "amp": "The 300 W tube-head model suits the punchy, slightly driven rock bass of the era.",
+        "cabinet": "The 8x10 gives the tight, defined low end of classic studio rock bass.",
+        "mic": "The 421 has wide range and a slight treble lift so the attack reads in the mix.",
+        "channel": "Channel II suits the passive Precision and Jazz basses; switch to I for the StingRay.",
+        "bright": "Bright stays off because flatwounds and the tone roll-off already supply a dark tone.",
+        "gain": "Moderate gain gives a touch of tube warmth without breaking up.",
+        "eq": "Mids are up a little for punch under guitars and piano, treble is held back and bass is flat.",
+        "midFreq": "Position 2 sits in the low-mid punch region of a P-bass.",
+        "compressor": "Hard mode with light compression evens out the attack.",
+        "compGain": "Makeup gain keeps the level close to the uncompressed signal.",
+        "graphicEq": "Left off; the amp EQ is enough for this tone.",
+        "master": "A mid setting keeps the output level safe.",
+        "blend": "A little direct signal adds low-end clarity while the amp and cab supply most of the tone."
+      }
+    },
+    "quickDial": [
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo input mode",
+        "value": "INST on",
+        "why": "The bass needs the instrument-level input."
+      },
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo Gain knob",
+        "knob": {
+          "unit": "clock",
+          "from": 11,
+          "to": 1
+        },
+        "detail": "Halo green, flicker of yellow; StingRay lower",
+        "why": "Gets a healthy level without clipping."
+      },
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo Air",
+        "value": "Off",
+        "why": "Keeps the top end dark and vintage."
+      },
+      {
+        "section": "Mix",
+        "parameter": "Track pan",
+        "value": "Center",
+        "why": "Bass sits in the middle of the mix."
+      }
+    ],
+    "altAmp": {
+      "name": "Roland DB-500",
+      "caveat": "Inferred conversion: the DB-500 has no cabinet or mic options, and the knob values are estimates on a 0-10 scale.",
+      "rows": [
+        {
+          "parameter": "Input jack",
+          "value": "High for passive basses; Low for the StingRay"
+        },
+        {
+          "parameter": "Amp Type",
+          "value": "Tube",
+          "detail": "Closest to the warm tube-head tone; Tube Drive is too dirty"
+        },
+        {
+          "parameter": "Gain",
+          "knob": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          },
+          "value": "5"
+        },
+        {
+          "parameter": "Volume",
+          "knob": {
+            "unit": "ten",
+            "from": 5,
+            "to": 6
+          },
+          "value": "5-6"
+        },
+        {
+          "parameter": "Compressor",
+          "knob": {
+            "unit": "ten",
+            "from": 4,
+            "to": 4
+          },
+          "value": "4",
+          "detail": "Light compression to even out the attack"
+        },
+        {
+          "parameter": "Shape",
+          "value": "Off",
+          "detail": "Shape is a slap-style tightening, so leave it out"
+        },
+        {
+          "parameter": "Bass",
+          "knob": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          },
+          "value": "5"
+        },
+        {
+          "parameter": "Middle Level",
+          "knob": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          },
+          "value": "6",
+          "detail": "Mid push for punch"
+        },
+        {
+          "parameter": "Mid Freq",
+          "knob": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          },
+          "value": "5",
+          "detail": "Around the middle of the sweep"
+        },
+        {
+          "parameter": "Treble",
+          "knob": {
+            "unit": "ten",
+            "from": 4,
+            "to": 4
+          },
+          "value": "4"
+        },
+        {
+          "parameter": "D-Chorus",
+          "value": "Off",
+          "detail": "No chorus on the original"
+        },
+        {
+          "parameter": "Master",
+          "knob": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          },
+          "value": "5"
+        }
+      ]
+    },
+    "caveat": "No source documents the bass, strings, pickups or signal chain for this B-side, so every setting here is inferred from the era and style.",
+    "sources": [
+      {
+        "title": "Songfacts: Christmas Is The Time To Say \"I Love You\" by Billy Squier",
+        "url": "https://www.songfacts.com/facts/billy-squier/christmas-is-the-time-to-say-i-love-you"
+      },
+      {
+        "title": "Discogs: Billy Squier - Don't Say No (credits)",
+        "url": "https://discogs.com/Billy-Squier-Dont-Say-No/release/471623"
+      },
+      {
+        "title": "Sweetwater: Roland DB-500 Technical Specifications",
+        "url": "https://www.sweetwater.com/sweetcare/articles/roland-db-500-technical-specifications/"
+      },
+      {
+        "title": "AZ Chords: Christmas Is the Time to Say \"I Love You\" bass tab (\"Tuning: E A D G\")",
+        "url": "https://www.azchords.com/b/billysquier-tabs-22152/christmasisthetimetosayiloveyou-tabs-543165.html"
+      }
+    ]
+  }
+}

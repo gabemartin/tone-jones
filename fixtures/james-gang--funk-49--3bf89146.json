@@ -1,0 +1,360 @@
+{
+  "request": {
+    "song": "Funk #49",
+    "artist": "James Gang",
+    "gear": {
+      "basses": [
+        "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+        "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+        "Fender Jazz Bass: two single-coil pickups",
+        "Sterling by Music Man StingRay: two humbuckers (HH)"
+      ],
+      "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+      "altAmp": "Roland DB-500"
+    }
+  },
+  "result": {
+    "song": "Funk #49",
+    "artist": "James Gang",
+    "tuning": "Standard (E A D G)",
+    "tuningSource": 6,
+    "summary": "A warm, slightly hollow, lightly overdriven split-coil P-bass sound with a firm midrange, recorded in late 1969 and panned hard left in the stereo mix.",
+    "setup": {
+      "bestBass": "1. Fender Precision Bass (split-coil P pickup only, flatwounds) – Peters played a P-style bass with a split-coil pickup, and the flatwounds give the dark, hollow vintage tone.",
+      "bestBassSource": 2,
+      "pickupsAndTone": "Use the single split-coil P pickup, volume wide open and tone around 6-7 of 10 to take off the top-end zing while keeping some finger or pick attack.",
+      "dampingAndTechnique": "Play near the bridge end of the P pickup with a firm, even attack. Rest your thumb on the pickup and mute the unused strings with your fretting hand so the blues-scale runs stay tight and a bit dry. A pick is optional for extra bite, since his studio technique isn't documented. Dig in a little harder on the fills to push the amp into mild grit."
+    },
+    "caveat": "Dale Peters' studio bass, strings and signal chain for this track aren't documented, so the amp and compressor settings are inferred from his known gear (split-coil P-style bass, Acoustic 360 stack) and how listeners describe his tone.",
+    "bassSettings": [
+      {
+        "bass": "Fender Precision Bass (split-coil P only, flatwounds)",
+        "fit": "Closest match: P-style split-coil pickup with flatwounds gives the hollow, dark tone.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Wide open for full output and a slight push into the amp."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 7
+            },
+            "why": "Rolls back a little treble for the hollow vintage voice."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Precision Bass (P/J)",
+        "fit": "Very close when the J pickup is turned off, so it acts as a plain P-bass.",
+        "controls": [
+          {
+            "control": "P volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The split-coil pickup carries the recorded tone."
+          },
+          {
+            "control": "J volume",
+            "knob": {
+              "unit": "ten",
+              "from": 0,
+              "to": 0
+            },
+            "why": "Off, so the bridge pickup doesn't add bright, thin upper mids."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 7
+            },
+            "why": "Takes off some treble for the hollow sound."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Jazz Bass",
+        "fit": "Fair: the neck pickup gives warmth but is slimmer and more open than a P pickup.",
+        "controls": [
+          {
+            "control": "Neck volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Neck pickup gives the warmest, most hollow Jazz Bass voice."
+          },
+          {
+            "control": "Bridge volume",
+            "knob": {
+              "unit": "ten",
+              "from": 0,
+              "to": 0
+            },
+            "why": "Off, to avoid the bright, growly bridge tone."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 6
+            },
+            "why": "Rolls off a bit more treble to make up for the Jazz's brighter single coil."
+          }
+        ]
+      },
+      {
+        "bass": "Sterling by Music Man StingRay",
+        "fit": "Weakest: bright, punchy active humbuckers need cutting to approach a hollow vintage tone.",
+        "controls": [
+          {
+            "control": "Pickup selector",
+            "position": 3,
+            "why": "Neck humbucker is the warmest, roundest option."
+          },
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 8,
+              "to": 10
+            },
+            "why": "Strong output to drive the amp sim lightly."
+          },
+          {
+            "control": "Treble",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            },
+            "why": "Cuts the active brightness for a darker sound."
+          },
+          {
+            "control": "Bass",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 6
+            },
+            "why": "Flat to slight boost for warm low end without mud."
+          }
+        ]
+      }
+    ],
+    "garageband": {
+      "amp": "Classic Amp",
+      "cabinet": "Classic 8x10\"",
+      "mic": "Dynamic 421",
+      "channel": "II",
+      "bright": false,
+      "gain": {
+        "unit": "ten",
+        "from": 6,
+        "to": 7
+      },
+      "eq": {
+        "on": true,
+        "bass": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "mid": {
+          "unit": "ten",
+          "from": 6,
+          "to": 7
+        },
+        "midFreq": 2,
+        "treble": {
+          "unit": "ten",
+          "from": 3,
+          "to": 4
+        }
+      },
+      "graphicEq": {
+        "on": false
+      },
+      "compressor": {
+        "on": true,
+        "mode": "soft",
+        "comp": {
+          "unit": "ten",
+          "from": 3,
+          "to": 4
+        },
+        "gain": {
+          "unit": "ten",
+          "from": 4,
+          "to": 5
+        }
+      },
+      "master": {
+        "unit": "ten",
+        "from": 5,
+        "to": 6
+      },
+      "directBox": 25,
+      "why": {
+        "amp": "The Classic (SVT-style) head gives the big, slightly driven 60s-70s rock bass sound, which is the nearest match to Peters' Acoustic 360 stack.",
+        "cabinet": "An 8x10 matches the big-stack, thumpy low end of his live rig.",
+        "mic": "The 421 keeps the mids punchy with a slight treble lift so the bass cuts through next to the guitar.",
+        "channel": "Channel II suits a passive P-bass (-15 dB pad).",
+        "bright": "Bright is off to keep the hollow, flatwound character.",
+        "gain": "Gain at 6-7 adds the slight break-up that listeners describe.",
+        "eq": "The mid-heavy shape with a rolled-back treble gives a hollow, vintage voice.",
+        "compressor": "Soft compression evens out the runs without squashing the attack.",
+        "master": "Master at 5-6 keeps the output level healthy without extra clipping.",
+        "blend": "A small direct-box share (25) adds low-end definition while the amp provides most of the grit."
+      }
+    },
+    "quickDial": [
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo Inst switch",
+        "value": "Inst ON",
+        "why": "Gives the correct high-impedance input for a passive bass."
+      },
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo input Gain",
+        "knob": {
+          "unit": "clock",
+          "from": 10,
+          "to": 12
+        },
+        "detail": "Halo green, only brief yellow on hard plucks",
+        "why": "Leaves headroom so the amp sim's gain does the overdriving."
+      },
+      {
+        "section": "Interface",
+        "parameter": "Air mode",
+        "value": "Off",
+        "why": "Keeps the highs dark and vintage."
+      },
+      {
+        "section": "Mix",
+        "parameter": "Track pan",
+        "value": "Hard left (L100)",
+        "detail": "Matches the original stereo mix",
+        "source": 2,
+        "why": "The bass sits in the far left channel on the original mix."
+      },
+      {
+        "section": "Bass",
+        "parameter": "P-bass tone knob",
+        "knob": {
+          "unit": "ten",
+          "from": 6,
+          "to": 7
+        },
+        "detail": "Volume at 10",
+        "why": "Rolls back a little treble for the hollow tone."
+      }
+    ],
+    "altAmp": {
+      "name": "Roland DB-500",
+      "caveat": "Control names and layout are from memory and not verified against the manual, so match the idea, not the exact labels.",
+      "rows": [
+        {
+          "parameter": "Input gain",
+          "value": "Set so peaks just touch the clip light",
+          "knob": {
+            "unit": "ten",
+            "from": 5,
+            "to": 6
+          }
+        },
+        {
+          "parameter": "Bass",
+          "value": "Slightly above center",
+          "knob": {
+            "unit": "ten",
+            "from": 5,
+            "to": 6
+          }
+        },
+        {
+          "parameter": "Low-mid",
+          "value": "Boost for body",
+          "knob": {
+            "unit": "ten",
+            "from": 6,
+            "to": 7
+          }
+        },
+        {
+          "parameter": "High-mid",
+          "value": "Near flat",
+          "knob": {
+            "unit": "ten",
+            "from": 4,
+            "to": 5
+          }
+        },
+        {
+          "parameter": "Treble",
+          "value": "Rolled back",
+          "knob": {
+            "unit": "ten",
+            "from": 3,
+            "to": 4
+          }
+        },
+        {
+          "parameter": "Compressor",
+          "value": "Light",
+          "knob": {
+            "unit": "ten",
+            "from": 3,
+            "to": 4
+          }
+        },
+        {
+          "parameter": "Cabinet / speakers",
+          "value": "Use an 8x10 or 4x10 if you have one; otherwise add a little low-mid and cut some treble."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "title": "Dale Peters – gear (Equipboard)",
+        "url": "https://equipboard.com/pros/dale-peters"
+      },
+      {
+        "title": "Funk #49 – James Gang (TalkBass)",
+        "url": "https://www.talkbass.com/threads/funk-49-james-gang.1205332/"
+      },
+      {
+        "title": "Dale Peters (The James Gang's bassist) (TalkBass)",
+        "url": "https://www.talkbass.com/threads/dale-peters-the-james-gangs-bassist.39089/"
+      },
+      {
+        "title": "Dale Peters of the James Gang (TalkBass)",
+        "url": "https://www.talkbass.com/threads/dale-peters-of-the-james-gang.238822/"
+      },
+      {
+        "title": "James Gang Rides Again (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Funk_Number_49"
+      },
+      {
+        "title": "Guitar World: Funk #49 original gear (\"Strings/Tuning: ... Standard\")",
+        "url": "https://www.guitarworld.com/artists/the-secrets-behind-joe-walshs-tone-on-the-james-gangs-funk-49"
+      }
+    ]
+  }
+}

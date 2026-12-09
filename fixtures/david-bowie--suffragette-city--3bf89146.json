@@ -1,0 +1,368 @@
+{
+  "request": {
+    "song": "Suffragette City",
+    "artist": "David Bowie",
+    "gear": {
+      "basses": [
+        "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+        "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+        "Fender Jazz Bass: two single-coil pickups",
+        "Sterling by Music Man StingRay: two humbuckers (HH)"
+      ],
+      "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+      "altAmp": "Roland DB-500"
+    }
+  },
+  "result": {
+    "song": "Suffragette City",
+    "artist": "David Bowie",
+    "tuning": "Standard (E A D G)",
+    "tuningSource": 7,
+    "summary": "Trevor Bolder's driving, pick-played bass is thick, dark and round. It sits under Ronson's Marshall guitar and is mostly a direct feed from a Gibson EB-3, with some amp blended in and light limiting or compression on the way to tape.",
+    "setup": {
+      "bestBass": "2. Fender Precision Bass (P/J): use the split-coil P pickup alone with the J pickup off. That is the closest to the EB-3's big, round, woolly neck-pickup tone. Bass #1 (P-only, flatwounds) is nearly as good if its strings are heavier or fresher.",
+      "pickupsAndTone": "Set P volume to 10, J volume to 0 and Tone to about 3-4 to remove pick click and get the dark thump. The sources I found say Bolder used a Gibson EB-3 on the album, DI or through Marshall and Ampeg amps. They don't document his strings or pickup settings, so flats or older strings are my inference.",
+      "dampingAndTechnique": "Play with a pick near the neck end of the fingerboard with steady, hard eighth-note drive, and slide into notes the way Bolder does. Use light palm-muting near the bridge to keep the low end tight. Keep the attack even so the compressor levels it."
+    },
+    "bassSettings": [
+      {
+        "bass": "Fender Precision Bass (P/J)",
+        "fit": "Closest overall: P pickup alone with the tone rolled back gives a big, round, EB-3-like thump.",
+        "controls": [
+          {
+            "control": "P volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Full level on the split-coil P pickup, which is the main voice."
+          },
+          {
+            "control": "J volume",
+            "knob": {
+              "unit": "ten",
+              "from": 0,
+              "to": 0
+            },
+            "why": "The bridge single-coil adds bite the record doesn't have."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            },
+            "why": "Rolls off pick click and top end for the dark, thick tone."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Precision Bass",
+        "fit": "Very close: flatwounds and a P pickup give a dark, round tone, though on a longer scale than the EB-3.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Full output to drive the amp sim and compressor evenly."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            },
+            "why": "Darkens the flats so the pick sits in the mix rather than on top."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Jazz Bass",
+        "fit": "Good but brighter and thinner; the neck pickup alone is nearest to the EB-3's woolliness.",
+        "controls": [
+          {
+            "control": "Neck volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The neck single-coil is the roundest pickup on this bass."
+          },
+          {
+            "control": "Bridge volume",
+            "knob": {
+              "unit": "ten",
+              "from": 0,
+              "to": 0
+            },
+            "why": "Keeps the bridge pickup's growl and scoop out of the sound."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 2,
+              "to": 3
+            },
+            "why": "Jazz pickups are brighter, so roll off more to dull it down."
+          }
+        ]
+      },
+      {
+        "bass": "Sterling by Music Man StingRay",
+        "fit": "Furthest away: brighter and punchier, but the neck humbucker with treble cut gets into range.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 7,
+              "to": 8
+            },
+            "why": "The active output is hot, so back it off to avoid overloading the interface."
+          },
+          {
+            "control": "Treble",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 3
+            },
+            "why": "Cuts the top end and pick click for a darker tone."
+          },
+          {
+            "control": "Bass",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 6
+            },
+            "why": "A small boost adds the woolly low-end weight."
+          },
+          {
+            "control": "Pickup selector",
+            "position": 3,
+            "why": "The neck humbucker is the closest to the EB-3's thick, round sound."
+          }
+        ]
+      }
+    ],
+    "garageband": {
+      "amp": "Classic Amp",
+      "cabinet": "Classic 8x10\"",
+      "mic": "Dynamic 421",
+      "channel": "II",
+      "bright": false,
+      "gain": {
+        "unit": "ten",
+        "from": 4,
+        "to": 5
+      },
+      "eq": {
+        "on": true,
+        "bass": {
+          "unit": "ten",
+          "from": 6,
+          "to": 6
+        },
+        "mid": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "midFreq": 2,
+        "treble": {
+          "unit": "ten",
+          "from": 3,
+          "to": 4
+        }
+      },
+      "graphicEq": {
+        "on": true,
+        "position": "post",
+        "bands": [
+          2,
+          1,
+          0,
+          0,
+          -2,
+          -4,
+          -8
+        ]
+      },
+      "compressor": {
+        "on": true,
+        "mode": "hard",
+        "comp": {
+          "unit": "ten",
+          "from": 4,
+          "to": 5
+        },
+        "gain": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        }
+      },
+      "master": {
+        "unit": "ten",
+        "from": 6,
+        "to": 6
+      },
+      "directBox": 65,
+      "documented": {
+        "blend": 3,
+        "compressor": 4
+      },
+      "why": {
+        "amp": "The SVT-style tube head is the nearest to the Ampeg amps Bolder reportedly used.",
+        "cabinet": "An 8x10 gives the big, round low end that sits under a loud Marshall guitar.",
+        "mic": "The 421 has a wide range with a mild lift that keeps the pick attack audible.",
+        "channel": "Channel II suits the passive P, P/J and Jazz basses; switch to Channel I for the active StingRay.",
+        "bright": "Bright off keeps the tone dark and avoids extra pick click.",
+        "gain": "Moderate gain for slight tube warmth without fuzz.",
+        "eq": "Bass up a little, treble down, for a dark, thick tone.",
+        "midFreq": "Setting 2 puts the mid push in the lower-mid body range.",
+        "graphicEq": "A gentle cut above 1.5 kHz and a small low boost give a dark, early-70s direct-feed sound.",
+        "compressor": "Ken Scott said he used some limiting and compression, so firm, even levelling is realistic.",
+        "master": "Moderate output; the tone is set by gain, not by turning up.",
+        "blend": "Scott said the bass was more often DI with amp mixed in at times, so the blend leans toward direct."
+      }
+    },
+    "quickDial": [
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo Inst/Gain",
+        "knob": {
+          "unit": "clock",
+          "from": 10,
+          "to": 12
+        },
+        "detail": "Inst mode on; peaks in green. Lower for StingRay.",
+        "why": "Clean level into the amp sim without clipping."
+      },
+      {
+        "section": "Interface",
+        "parameter": "Air mode",
+        "value": "Off",
+        "why": "Avoids extra top end on a dark tone."
+      },
+      {
+        "section": "Mix",
+        "parameter": "Pan",
+        "value": "Center",
+        "detail": "Bass sits in the middle of the mix",
+        "why": "Bass was mixed centrally in a rock trio-style mix."
+      }
+    ],
+    "altAmp": {
+      "name": "Roland DB-500",
+      "rows": [
+        {
+          "parameter": "Gain / Input",
+          "knob": {
+            "unit": "clock",
+            "from": 10,
+            "to": 11
+          },
+          "value": "Moderate",
+          "detail": "Use the passive input and avoid clipping.",
+          "source": null
+        },
+        {
+          "parameter": "Bass",
+          "knob": {
+            "unit": "clock",
+            "from": 12,
+            "to": 1
+          },
+          "value": "Slight boost",
+          "detail": "Adds the woolly low end."
+        },
+        {
+          "parameter": "Low Mid",
+          "knob": {
+            "unit": "clock",
+            "from": 12,
+            "to": 1
+          },
+          "value": "Flat to slight boost",
+          "detail": "Adds the thickness of the EB-3."
+        },
+        {
+          "parameter": "High Mid",
+          "knob": {
+            "unit": "clock",
+            "from": 10,
+            "to": 11
+          },
+          "value": "Slight cut",
+          "detail": "Takes the edge off the pick."
+        },
+        {
+          "parameter": "Treble",
+          "knob": {
+            "unit": "clock",
+            "from": 9,
+            "to": 10
+          },
+          "value": "Cut",
+          "detail": "Dark, rounded top."
+        },
+        {
+          "parameter": "Compressor",
+          "knob": {
+            "unit": "clock",
+            "from": 11,
+            "to": 12
+          },
+          "value": "Light-moderate",
+          "detail": "Even levelling like the Trident limiter."
+        },
+        {
+          "parameter": "Bright",
+          "value": "Off",
+          "detail": "Keep the sound dark."
+        }
+      ],
+      "caveat": "I couldn't find the DB-500's exact panel layout, so these are generic control names and inferred positions to adjust by ear."
+    },
+    "sources": [
+      {
+        "title": "\"I never wanted to be just the bass player, plonking away\" - Trevor Bolder and Ziggy Stardust",
+        "url": "https://www.yahoo.com/entertainment/never-wanted-just-bass-player-120055118.html"
+      },
+      {
+        "title": "Producer Ken Scott On Recording David Bowie - Bobby Owsinski",
+        "url": "https://bobbyowsinskiblog.com/ken-scott-david-bowie-recording/"
+      },
+      {
+        "title": "Ziggy Stardust In Atmos - Sound On Sound",
+        "url": "https://www.soundonsound.com/people/ziggy-stardust-atmos"
+      },
+      {
+        "title": "Interview with Ken Scott - Gearspace",
+        "url": "https://gearspace.com/board/interviews/1380920-interview-ken-scott.html"
+      },
+      {
+        "title": "Trevor Bolder and the Spiders from Mars - TalkBass",
+        "url": "https://www.talkbass.com/threads/trevor-bolder-and-the-spiders-from-mars.503981/"
+      },
+      {
+        "title": "Suffragette City - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Suffragette_City"
+      },
+      {
+        "title": "SongParts: Suffragette City guitar and bass tabs (\"Tuning: Standard\")",
+        "url": "https://songparts.com/songs/david-bowie/suffragette-city"
+      }
+    ]
+  }
+}

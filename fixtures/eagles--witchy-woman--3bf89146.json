@@ -1,0 +1,325 @@
+{
+  "request": {
+    "song": "Witchy Woman",
+    "artist": "Eagles",
+    "gear": {
+      "basses": [
+        "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+        "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+        "Fender Jazz Bass: two single-coil pickups",
+        "Sterling by Music Man StingRay: two humbuckers (HH)"
+      ],
+      "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+      "altAmp": "Roland DB-500"
+    },
+    "context": ""
+  },
+  "result": {
+    "song": "Witchy Woman",
+    "artist": "Eagles",
+    "tuning": "Standard (E A D G)",
+    "tuningSource": 4,
+    "summary": "A round, woody, thumpy tone with short notes and little top end. Randy Meisner locks to Don Henley's tom-tom pattern in G minor, sitting low and steady under the Les Pauls.",
+    "setup": {
+      "bestBass": "1 Fender Precision Bass (split-coil P only, flatwounds): Meisner said he played a Höfner violin bass on sessions in this era, and a P with flats and the tone rolled down is the closest of your basses to that dark, woody thump.",
+      "pickupsAndTone": "Use the split-coil P pickup with volume at 10 and tone at about 2-3 to take off the highs and get closer to a Höfner's hollow, short-scale sound. The bass used on this exact track isn't documented, so this is inferred.",
+      "dampingAndTechnique": "Fingerpick over the end of the neck for a round attack and keep the notes short: let the fretting hand lift between notes so each one stops before the next, following the tom pattern. Rest your palm lightly near the bridge if the notes ring too long."
+    },
+    "bassSettings": [
+      {
+        "bass": "Fender Precision Bass (split-coil P only)",
+        "fit": "Closest match: flatwounds and a rolled-off tone get near the Höfner's dark, short-decay thump.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Full output gives a strong, even signal into the amp."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 2,
+              "to": 3
+            },
+            "why": "A low tone setting mimics the Höfner's lack of top end."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Precision Bass (P/J)",
+        "fit": "Very close: the split-coil alone gives the same voice, but roundwounds will need the tone lower.",
+        "controls": [
+          {
+            "control": "P volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The split-coil carries the round, thick core of the sound."
+          },
+          {
+            "control": "J volume",
+            "knob": {
+              "unit": "ten",
+              "from": 0,
+              "to": 0
+            },
+            "why": "The bridge pickup adds bite the record doesn't have."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 1,
+              "to": 2
+            },
+            "why": "Lower than on the flatwound P to tame brighter strings."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Jazz Bass",
+        "fit": "Reasonably close: the neck pickup with the tone down is warm, though thinner and less thumpy than the record.",
+        "controls": [
+          {
+            "control": "Neck volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The neck pickup is the roundest, closest to a Höfner."
+          },
+          {
+            "control": "Bridge volume",
+            "knob": {
+              "unit": "ten",
+              "from": 0,
+              "to": 0
+            },
+            "why": "Soloing the neck pickup keeps the tone dark and woody."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 2,
+              "to": 3
+            },
+            "why": "Rolls off the highs for the muted, round sound."
+          }
+        ]
+      },
+      {
+        "bass": "Sterling by Music Man StingRay",
+        "fit": "Furthest from the record: it is active and bright, but the neck humbucker with the treble cut gets reasonably round.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 7,
+              "to": 8
+            },
+            "why": "Healthy level without overdriving the input."
+          },
+          {
+            "control": "Treble",
+            "knob": {
+              "unit": "ten",
+              "from": 2,
+              "to": 3
+            },
+            "why": "Cutting treble removes the StingRay's clank."
+          },
+          {
+            "control": "Bass",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 6
+            },
+            "why": "A slight boost adds the thump the Höfner has."
+          },
+          {
+            "control": "Pickup selector",
+            "position": 3,
+            "why": "The neck humbucker is the warmest, roundest voice."
+          }
+        ]
+      }
+    ],
+    "garageband": {
+      "amp": "Flip Top Amp",
+      "cabinet": "Flip Top 1x15\"",
+      "mic": "Condenser 87",
+      "channel": "II",
+      "bright": false,
+      "gain": {
+        "unit": "ten",
+        "from": 4,
+        "to": 5
+      },
+      "eq": {
+        "on": true,
+        "bass": {
+          "unit": "ten",
+          "from": 6,
+          "to": 6
+        },
+        "mid": {
+          "unit": "ten",
+          "from": 6,
+          "to": 6
+        },
+        "treble": {
+          "unit": "ten",
+          "from": 3,
+          "to": 4
+        },
+        "midFreq": 2
+      },
+      "graphicEq": {
+        "on": false
+      },
+      "compressor": {
+        "on": true,
+        "mode": "soft",
+        "comp": {
+          "unit": "ten",
+          "from": 4,
+          "to": 4
+        },
+        "gain": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        }
+      },
+      "master": {
+        "unit": "ten",
+        "from": 5,
+        "to": 6
+      },
+      "directBox": 40,
+      "why": {
+        "amp": "The Flip Top is a B-15-style tube combo, a natural fit for a warm early-70s studio bass.",
+        "cabinet": "A single 15\" gives a round, vintage low end.",
+        "mic": "The 87 condenser is transparent and keeps the woody warmth.",
+        "channel": "Channel II suits the passive basses; switch to I for the active StingRay.",
+        "bright": "Bright off keeps the tone dark, as on the record.",
+        "gain": "Moderate gain adds tube warmth without grit.",
+        "eq": "A little low and mid push keeps the bass audible under two Les Pauls without adding top.",
+        "bass": "A slight boost adds thump to match the toms.",
+        "mid": "A small mid boost helps the notes cut through the guitars.",
+        "treble": "Cut to keep it dark and round.",
+        "midFreq": "The middle setting focuses the boost where the note definition is.",
+        "compressor": "Light compression keeps the steady pattern even.",
+        "comp": "A moderate amount evens the notes without squashing them.",
+        "compMode": "Soft keeps the attack natural.",
+        "master": "A moderate level leaves headroom.",
+        "blend": "Some direct signal tightens the short notes."
+      }
+    },
+    "quickDial": [
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo input",
+        "value": "INST mode on",
+        "why": "A bass needs the instrument-level input."
+      },
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo Gain",
+        "knob": {
+          "unit": "clock",
+          "from": 11,
+          "to": 1
+        },
+        "detail": "Halo stays green, no red on peaks",
+        "why": "Gives a clean level without clipping."
+      },
+      {
+        "section": "Mix",
+        "parameter": "Pan",
+        "value": "Center",
+        "why": "Bass sits in the middle of the mix."
+      }
+    ],
+    "altAmp": {
+      "name": "Roland DB-500",
+      "caveat": "I couldn't verify the DB-500's exact control layout, so treat this as a general conversion.",
+      "rows": [
+        {
+          "parameter": "Gain",
+          "value": "Set so peaks just reach the clip light",
+          "knob": {
+            "unit": "ten",
+            "from": 4,
+            "to": 5
+          }
+        },
+        {
+          "parameter": "Bass",
+          "value": "Slight boost for thump",
+          "knob": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          }
+        },
+        {
+          "parameter": "Mids",
+          "value": "Slight boost to cut through guitars",
+          "knob": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          }
+        },
+        {
+          "parameter": "Treble",
+          "value": "Cut for the dark sound",
+          "knob": {
+            "unit": "ten",
+            "from": 3,
+            "to": 4
+          }
+        },
+        {
+          "parameter": "Compressor",
+          "value": "Light, if available"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "title": "Randy Meisner Retrospective: Randy's Basses",
+        "url": "https://randymeisnerretrospective.com/2023/01/26/randys-basses/"
+      },
+      {
+        "title": "Randy Meisner Retrospective: Beat Instrumental interview, 1973 (Höfner on sessions)",
+        "url": "https://randymeisnerretrospective.com/2024/01/20/interview-with-randy-meisner-from-beat-instrumental-magazine-1973/"
+      },
+      {
+        "title": "AllMusic: Eagles (1972), recorded at Olympic Sound Studios, produced by Glyn Johns",
+        "url": "https://www.allmusic.com/album/eagles-mw0000189885"
+      },
+      {
+        "title": "SongParts: Witchy Woman (\"Key: G minor, Tuning: Standard\")",
+        "url": "https://songparts.com/songs/eagles/witchy-woman"
+      },
+      {
+        "title": "BigBassTabs: Witchy Woman bass tab",
+        "url": "https://www.bigbasstabs.com/eagles_bass_tabs/witchy_woman.html"
+      }
+    ],
+    "caveat": "The bass on this track isn't documented; Meisner used a Höfner on sessions in this era, so every setting is inferred to approximate it."
+  }
+}

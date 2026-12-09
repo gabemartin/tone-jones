@@ -1,0 +1,329 @@
+{
+  "request": {
+    "song": "Father Christmas",
+    "artist": "The Kinks",
+    "gear": {
+      "basses": [
+        "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+        "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+        "Fender Jazz Bass: two single-coil pickups",
+        "Sterling by Music Man StingRay: two humbuckers (HH)"
+      ],
+      "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+      "altAmp": "Roland DB-500"
+    }
+  },
+  "result": {
+    "song": "Father Christmas",
+    "artist": "The Kinks",
+    "tuning": "Standard (E A D G)",
+    "tuningSource": 4,
+    "summary": "A punchy, midrange-forward 1970s British rock bass that sits tight under Dave Davies' heavy guitar. It sounds like a pick-played P-bass-style tone through a tube amp, with light compression and not much sub-bass or top-end sparkle.",
+    "caveat": "No source I found documents Andy Pyle's bass, strings, amp or studio chain for this single, so all tone settings are inferred from the sound.",
+    "setup": {
+      "bestBass": "1. Fender Precision Bass (split-coil P, flatwounds). The bassist on the single was Andy Pyle, but no source I found names his bass or amp, so a P-bass is an inference from the sound. Its P pickup and flats give the round, punchy, mid-focused thump this track needs. Set Volume to 10 and Tone to 8.",
+      "pickupsAndTone": "Use the split-coil P pickup only, Volume 10 and Tone about 8. The flatwounds already tame the highs, so keep Tone fairly open to leave some pick attack. Roll it down toward 6 only if the sim sounds clicky.",
+      "dampingAndTechnique": "Play with a medium pick near the bridge end of the P pickup, and use straight, driving eighth notes. Rest your thumb on the pickup and mute the open strings with your fretting hand so notes stop cleanly. Dig in firmly for a steady, even attack, and avoid slaps and pops."
+    },
+    "bassSettings": [
+      {
+        "bass": "Fender Precision Bass",
+        "fit": "Closest match: the P pickup and flatwounds give the round, mid-heavy pick tone of 1970s British rock.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Full output drives the amp sim's input stage a little."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 8,
+              "to": 8
+            },
+            "why": "Flats are already dark, so keep enough top end for pick definition."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Precision Bass",
+        "fit": "Very close with the J pickup turned off, so it plays like a plain P-bass.",
+        "controls": [
+          {
+            "control": "P volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The split-coil P pickup carries the whole tone."
+          },
+          {
+            "control": "J volume",
+            "knob": {
+              "unit": "ten",
+              "from": 0,
+              "to": 0
+            },
+            "why": "Turning the bridge pickup off keeps the thick P sound; raise to 2-3 only for more bite."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 8,
+              "to": 8
+            },
+            "why": "Keeps the pick attack while taking off the harshest highs."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Jazz Bass",
+        "fit": "Fair: it is brighter and thinner than a P-bass, so it needs the neck pickup favoured and the tone rolled down.",
+        "controls": [
+          {
+            "control": "Neck volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The neck pickup is the fullest, closest to a P-bass voice."
+          },
+          {
+            "control": "Bridge volume",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            },
+            "why": "A small amount of bridge adds midrange punch without thinning the sound."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 7
+            },
+            "why": "Softens the Jazz Bass's extra treble toward a P-bass voice."
+          }
+        ]
+      },
+      {
+        "bass": "Sterling by Music Man StingRay",
+        "fit": "Weakest match: it is much brighter and more hi-fi, so cut the treble and use the neck humbucker.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 8,
+              "to": 9
+            },
+            "why": "Leaves headroom on the active preamp so it doesn't clip the interface."
+          },
+          {
+            "control": "Treble",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            },
+            "why": "Cutting the treble removes the modern clank."
+          },
+          {
+            "control": "Bass",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 5
+            },
+            "why": "Flat keeps the low end tight, as on the record."
+          },
+          {
+            "control": "Pickup selector",
+            "position": 3,
+            "why": "The neck humbucker is the roundest and warmest option."
+          }
+        ]
+      }
+    ],
+    "garageband": {
+      "amp": "Classic Amp",
+      "cabinet": "Classic 8x10\"",
+      "mic": "Dynamic 421",
+      "channel": "II",
+      "bright": false,
+      "gain": {
+        "unit": "ten",
+        "from": 5,
+        "to": 5
+      },
+      "eq": {
+        "on": true,
+        "bass": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        },
+        "mid": {
+          "unit": "ten",
+          "from": 6,
+          "to": 7
+        },
+        "midFreq": 2,
+        "treble": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        }
+      },
+      "graphicEq": {
+        "on": false
+      },
+      "compressor": {
+        "on": true,
+        "mode": "hard",
+        "comp": {
+          "unit": "ten",
+          "from": 4,
+          "to": 4
+        },
+        "gain": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        }
+      },
+      "master": {
+        "unit": "ten",
+        "from": 6,
+        "to": 6
+      },
+      "directBox": 30,
+      "why": {
+        "amp": "The SVT-style tube head fits the thick, midrange-focused British rock bass sound.",
+        "cabinet": "The 8x10 gives a tight, punchy low end typical of 1970s studio bass.",
+        "mic": "The 421 keeps the lows and adds a little pick definition.",
+        "channel": "Channel II suits a passive P-bass.",
+        "bright": "Off, because the flatwounds and pick attack already give enough top end.",
+        "gain": "Mid gain adds light tube warmth without audible fuzz.",
+        "eq": "Mostly flat, with a small mid push for presence under the guitar.",
+        "midFreq": "Setting 2 puts the boost in the midrange where the pick attack sits.",
+        "compressor": "Hard mode with light compression evens out the pick-played line.",
+        "comp": "A moderate amount for even levels, not squash.",
+        "compGain": "Makeup gain to match the uncompressed level.",
+        "master": "Moderate level that doesn't clip the output.",
+        "blend": "30% direct box adds low-end clarity to the amp sound."
+      }
+    },
+    "quickDial": [
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo Input",
+        "value": "INST on",
+        "why": "The bass needs the instrument-level input."
+      },
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo Gain",
+        "knob": {
+          "unit": "clock",
+          "from": 11,
+          "to": 1
+        },
+        "detail": "Gain halo green, never red",
+        "why": "Gives a clean signal with no digital clipping."
+      },
+      {
+        "section": "Mix",
+        "parameter": "Pan",
+        "value": "Center",
+        "why": "Bass sits in the center of the mix."
+      },
+      {
+        "section": "Mix",
+        "parameter": "Track level",
+        "value": "-6 to -3 dB",
+        "detail": "Peaks stay under 0 dB",
+        "why": "Leaves headroom for the rest of the mix."
+      }
+    ],
+    "altAmp": {
+      "name": "Roland DB-500",
+      "caveat": "Control names and layout are from memory and not checked against the manual, so adjust by ear.",
+      "rows": [
+        {
+          "parameter": "Gain / Input level",
+          "value": "Mid, about 12 o'clock",
+          "knob": {
+            "unit": "clock",
+            "from": 12,
+            "to": 12
+          }
+        },
+        {
+          "parameter": "Bass",
+          "value": "Flat, 12 o'clock",
+          "knob": {
+            "unit": "clock",
+            "from": 12,
+            "to": 12
+          }
+        },
+        {
+          "parameter": "Low-mid / Mid",
+          "value": "Slight boost, about 1 o'clock",
+          "knob": {
+            "unit": "clock",
+            "from": 1,
+            "to": 1
+          }
+        },
+        {
+          "parameter": "Treble",
+          "value": "Flat to slightly down",
+          "knob": {
+            "unit": "clock",
+            "from": 11,
+            "to": 12
+          }
+        },
+        {
+          "parameter": "Compressor",
+          "value": "Light",
+          "knob": {
+            "unit": "clock",
+            "from": 10,
+            "to": 11
+          }
+        }
+      ]
+    },
+    "sources": [
+      {
+        "title": "Father Christmas (song) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Father_Christmas_(song)"
+      },
+      {
+        "title": "List of the Kinks band members - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/List_of_the_Kinks_band_members"
+      },
+      {
+        "title": "Andy Pyle - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Andy_Pyle"
+      },
+      {
+        "title": "Songsterr: Father Christmas chords (\"Tuning: Standard (EADGBE)\")",
+        "url": "https://www.songsterr.com/a/wsa/kinks-father-christmas-chords-s209901"
+      }
+    ]
+  }
+}

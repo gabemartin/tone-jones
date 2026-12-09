@@ -1,0 +1,326 @@
+{
+  "request": {
+    "song": "Black Magic Woman",
+    "artist": "Santana",
+    "gear": {
+      "basses": [
+        "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+        "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+        "Fender Jazz Bass: two single-coil pickups",
+        "Sterling by Music Man StingRay: two humbuckers (HH)"
+      ],
+      "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+      "altAmp": "Roland DB-500"
+    },
+    "context": ""
+  },
+  "result": {
+    "song": "Black Magic Woman",
+    "artist": "Santana",
+    "tuning": "Standard (E A D G)",
+    "tuningSource": 5,
+    "summary": "A thick, round, warm P-bass tone with little top end. It sits low in the mix and has a soft, jazz-like feel. David Brown's playing circles the beat and cushions the low end.",
+    "setup": {
+      "bestBass": "1 Fender Precision Bass (split-coil P only, flatwounds): sources describe Brown's tone as 'pure' Fender Precision, and the flatwounds add the round, dark thump.",
+      "bestBassSource": 1,
+      "pickupsAndTone": "Use the split-coil P pickup with volume at 10 and tone at about 3-4 to roll off the highs for a thick, round sound. The flatwounds match the era. The strings and Brown's exact control settings aren't documented, so these are inferred.",
+      "dampingAndTechnique": "Anchor your thumb on the pickup plate and fingerpick near the bridge or at the base of the neck, as Brown is described doing. Play soft and legato, slightly behind the beat, and keep the notes round and sustained. Save the P-bass growl for the occasional fill."
+    },
+    "bassSettings": [
+      {
+        "bass": "Fender Precision Bass (split-coil P only)",
+        "fit": "Closest match: it is the same bass type Brown played, and flatwounds give the round thump.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Full output drives the amp for a thick, full tone."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            },
+            "why": "Rolling off the highs gives the dark, round recorded sound."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Precision Bass (P/J)",
+        "fit": "Very close: the split-coil P pickup alone gives the same voice, with the J pickup turned off.",
+        "controls": [
+          {
+            "control": "P volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The split-coil pickup carries the recorded P-bass sound."
+          },
+          {
+            "control": "J volume",
+            "knob": {
+              "unit": "ten",
+              "from": 0,
+              "to": 0
+            },
+            "why": "Turn the bridge single-coil off to avoid extra bite and keep the tone round."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            },
+            "why": "Rolls off the highs for the dark, round sound."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Jazz Bass",
+        "fit": "Reasonably close: Brown occasionally used a Jazz, and the neck pickup with the tone down is warm, though thinner than a P.",
+        "controls": [
+          {
+            "control": "Neck volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The neck pickup is the warmest and roundest."
+          },
+          {
+            "control": "Bridge volume",
+            "knob": {
+              "unit": "ten",
+              "from": 0,
+              "to": 2
+            },
+            "why": "Just a touch of bridge adds definition without brightness."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            },
+            "why": "Darkens the tone toward the recorded sound."
+          }
+        ]
+      },
+      {
+        "bass": "Sterling by Music Man StingRay",
+        "fit": "Furthest from the record: it is active and bright, but the neck humbucker with the treble cut gets reasonably dark and round.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 7,
+              "to": 8
+            },
+            "why": "Healthy level without over-driving the amp."
+          },
+          {
+            "control": "Treble",
+            "knob": {
+              "unit": "ten",
+              "from": 2,
+              "to": 3
+            },
+            "why": "Cutting the treble removes the StingRay's usual clank."
+          },
+          {
+            "control": "Bass",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 6
+            },
+            "why": "A slight boost adds warmth and thump."
+          },
+          {
+            "control": "Pickup selector",
+            "position": 3,
+            "why": "The neck humbucker is the warmest, roundest voice."
+          }
+        ]
+      }
+    ],
+    "garageband": {
+      "amp": "Flip Top Amp",
+      "cabinet": "Flip Top 1x15\"",
+      "mic": "Condenser 87",
+      "channel": "II",
+      "bright": false,
+      "gain": {
+        "unit": "ten",
+        "from": 4,
+        "to": 5
+      },
+      "eq": {
+        "on": true,
+        "bass": {
+          "unit": "ten",
+          "from": 6,
+          "to": 7
+        },
+        "mid": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "treble": {
+          "unit": "ten",
+          "from": 2,
+          "to": 3
+        },
+        "midFreq": 1
+      },
+      "graphicEq": {
+        "on": false
+      },
+      "compressor": {
+        "on": true,
+        "mode": "soft",
+        "gain": {
+          "unit": "ten",
+          "from": 4,
+          "to": 5
+        },
+        "comp": {
+          "unit": "ten",
+          "from": 3,
+          "to": 4
+        }
+      },
+      "master": {
+        "unit": "ten",
+        "from": 5,
+        "to": 6
+      },
+      "directBox": 30,
+      "why": {
+        "amp": "The Flip Top is a B-15-style tube combo, which suits a warm, round late-60s sound.",
+        "cabinet": "A single 15\" gives a round, vintage low end.",
+        "mic": "The 87 condenser is transparent and keeps the warmth without extra top end.",
+        "channel": "Channel II is for passive basses, which all the P/J-style basses here are; for the active StingRay switch to I.",
+        "bright": "Bright off keeps the sound dark, as on the record.",
+        "gain": "Moderate gain gives gentle tube warmth without grit.",
+        "eq": "A touch of low boost, flat mids and cut treble match the dark, thick recorded sound.",
+        "bass": "Boosts the low end for a thick, fat tone.",
+        "mid": "Near flat keeps the body without honk.",
+        "treble": "Cut to keep the tone dark and round.",
+        "midFreq": "The low mid frequency adds body.",
+        "compressor": "A soft, light compression evens out the notes and adds sustain.",
+        "compMode": "Soft gives a slow attack and longer sustain.",
+        "master": "A moderate level leaves headroom.",
+        "directBox": "Mostly amp with a little direct signal keeps the low end tight."
+      }
+    },
+    "quickDial": [
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo input",
+        "value": "INST mode on",
+        "why": "A bass needs the instrument-level input.",
+        "knob": null
+      },
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo Gain",
+        "knob": {
+          "unit": "clock",
+          "from": 11,
+          "to": 1
+        },
+        "detail": "Halo stays green, no red on peaks",
+        "why": "Gives a clean level without clipping."
+      },
+      {
+        "section": "Mix",
+        "parameter": "Pan",
+        "value": "Center",
+        "why": "Bass sits in the middle of the mix."
+      }
+    ],
+    "altAmp": {
+      "name": "Roland DB-500",
+      "caveat": "I couldn't verify the DB-500's exact control layout, so treat this as a general conversion.",
+      "rows": [
+        {
+          "parameter": "Gain",
+          "value": "Set so peaks just reach the clip light",
+          "knob": {
+            "unit": "ten",
+            "from": 4,
+            "to": 5
+          }
+        },
+        {
+          "parameter": "Bass",
+          "value": "Slight boost",
+          "knob": {
+            "unit": "ten",
+            "from": 6,
+            "to": 7
+          }
+        },
+        {
+          "parameter": "Mids",
+          "value": "Flat to slight boost for body",
+          "knob": {
+            "unit": "ten",
+            "from": 5,
+            "to": 6
+          }
+        },
+        {
+          "parameter": "Treble",
+          "value": "Cut for the dark sound",
+          "knob": {
+            "unit": "ten",
+            "from": 2,
+            "to": 3
+          }
+        },
+        {
+          "parameter": "Compressor",
+          "value": "Light, if available"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "title": "Know Your Bass Player: bass player with Santana",
+        "url": "https://knowyourbassplayer.com/tag/bass-player-with-santana/"
+      },
+      {
+        "title": "TalkBass: David Brown from the original Santana band",
+        "url": "https://www.talkbass.com/threads/david-brown-from-the-original-santana-band.284838/"
+      },
+      {
+        "title": "David Brown (American musician) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/David_Brown_(American_musician)"
+      },
+      {
+        "title": "Santana – Abraxas (Discogs)",
+        "url": "https://www.discogs.com/release/1899494-Santana-Abraxas"
+      },
+      {
+        "title": "Bob's Basslines: Black Magic Woman transcription (\"Tuning: Standard EADG\")",
+        "url": "https://bobsbasslines.com/songs/B/blackmagicwoman.html"
+      }
+    ],
+    "caveat": "Brown's strings and amp settings aren't documented, so these are inferred from his P-bass tone and playing style."
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "request": {
+    "song": "Close To The Edge",
+    "artist": "Yes",
+    "gear": {
+      "basses": [
+        "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+        "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+        "Fender Jazz Bass: two single-coil pickups",
+        "Sterling by Music Man StingRay: two humbuckers (HH)"
+      ],
+      "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+      "altAmp": "Roland DB-500"
+    },
+    "context": ""
+  },
+  "result": {
+    "song": "Close To The Edge",
+    "artist": "Yes",
+    "tuning": "Standard (E A D G)",
+    "summary": "A deep, cavernous low end with a bright, clanky pick 'click' on top: Chris Squire's Rickenbacker, recorded at Advision in 1972 as a clean DI blended with a trebly, slightly distorted amp. Parts of the song switch to or double with a mellower, mid-heavy fretless.",
+    "caveat": "No source gives Squire's exact settings for this track; the DI-plus-distorted-amp blend comes from engineer Eddy Offord describing Yes sessions of the era, and every knob here is inferred from it.",
+    "setup": {
+      "bestBass": "3 Fender Jazz Bass (two single-coils): Squire played a Rickenbacker (RM1999/4001), which you don't own; a Jazz with roundwounds and the bridge pickup leading is the closest of your basses to its bright, growly clank over a solid low end.",
+      "pickupsAndTone": "Bridge volume at 10 and neck volume at 7-8 so the bridge's nasal bite leads but the neck still fills in the bottom, with the tone at 8-10 to keep all the top end. Fresh roundwounds matter: Squire used standard-gauge Rotosound Swing Bass roundwounds.",
+      "dampingAndTechnique": "Play with a heavy pick, close to the bridge, and let the side of your thumb hit the string right after the pick, as Squire described, so you get the sharp attack followed by a rounder tone. Let the opening runs ring hard, and mute with the fretting hand between the staccato 'heartbeat' notes around the seven-minute mark."
+    },
+    "bassSettings": [
+      {
+        "bass": "Fender Jazz Bass",
+        "fit": "Closest: bridge-led single-coils with roundwounds get the Rickenbacker's bright growl and clank.",
+        "controls": [
+          {
+            "control": "Neck volume",
+            "knob": {
+              "unit": "ten",
+              "from": 7,
+              "to": 8
+            },
+            "why": "Slightly under the bridge so the low end stays full without going boomy."
+          },
+          {
+            "control": "Bridge volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The bridge pickup supplies the nasal, trebly bite of the Rickenbacker's attack."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 8,
+              "to": 10
+            },
+            "why": "Keeps the top end open for the pick click."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Precision Bass (P/J)",
+        "fit": "Close: the J adds bite over the P's thick low end, though it's a little rounder than the record.",
+        "controls": [
+          {
+            "control": "P volume",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 7
+            },
+            "why": "Pulled back so the split-coil's thump doesn't bury the attack."
+          },
+          {
+            "control": "J volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The bridge single-coil gives the clanky edge the record needs."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 9,
+              "to": 10
+            },
+            "why": "Fully open to keep the treble Squire's sound depends on."
+          }
+        ]
+      },
+      {
+        "bass": "Sterling by Music Man StingRay",
+        "fit": "Usable: both humbuckers with a treble boost are bright and punchy, but smoother and less growly than a Rickenbacker.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 8,
+              "to": 8
+            },
+            "why": "Strong output without slamming the interface input."
+          },
+          {
+            "control": "Treble",
+            "knob": {
+              "unit": "ten",
+              "from": 7,
+              "to": 8
+            },
+            "why": "A boost brings out the pick click."
+          },
+          {
+            "control": "Bass",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 6
+            },
+            "why": "Flat to a touch up keeps the deep low end without mud."
+          },
+          {
+            "control": "Pickup selector",
+            "position": 2,
+            "why": "Both humbuckers together come closest to the Rickenbacker's two-pickup blend."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Precision Bass (split-coil P only)",
+        "fit": "Furthest: flatwounds kill the bright clank, so it only gets the low half of the sound.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Full output for a strong signal into the amp."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Wide open to claw back as much top end as flatwounds allow."
+          }
+        ]
+      }
+    ],
+    "garageband": {
+      "amp": "Classic Amp",
+      "cabinet": "Classic 8x10\"",
+      "mic": "Dynamic 421",
+      "channel": "II",
+      "bright": true,
+      "gain": {
+        "unit": "ten",
+        "from": 6,
+        "to": 7
+      },
+      "eq": {
+        "on": true,
+        "bass": {
+          "unit": "ten",
+          "from": 4,
+          "to": 5
+        },
+        "mid": {
+          "unit": "ten",
+          "from": 6,
+          "to": 6
+        },
+        "treble": {
+          "unit": "ten",
+          "from": 7,
+          "to": 8
+        },
+        "midFreq": 3
+      },
+      "graphicEq": {
+        "on": true,
+        "position": "post",
+        "bands": [
+          2,
+          0,
+          -2,
+          -1,
+          2,
+          5,
+          2
+        ]
+      },
+      "compressor": {
+        "on": true,
+        "mode": "hard",
+        "comp": {
+          "unit": "ten",
+          "from": 6,
+          "to": 7
+        },
+        "gain": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        }
+      },
+      "master": {
+        "unit": "ten",
+        "from": 5,
+        "to": 6
+      },
+      "directBox": 45,
+      "documented": {
+        "blend": 3
+      },
+      "why": {
+        "amp": "The Classic tube head can be pushed into the gritty, trebly edge Offord got from a guitar-style amp.",
+        "cabinet": "The 8x10 keeps a tight, punchy amp signal while the direct box carries the deep lows.",
+        "mic": "The 421's wide range and slight treble lift help the pick click cut.",
+        "channel": "Channel II suits the passive basses; switch to I for the active StingRay.",
+        "bright": "Bright on adds the upper-mid sparkle that defines Squire's attack.",
+        "gain": "Enough gain for light grit on the amp side, as Offord described.",
+        "eq": "Low end trimmed and treble pushed on the amp, since the direct box supplies the bottom.",
+        "bass": "Slightly under center so the amp side stays all click and presence.",
+        "mid": "A small boost keeps the notes defined in a dense mix.",
+        "treble": "Boosted for the bright, clanky attack.",
+        "midFreq": "The highest mid frequency puts the boost in the upper mids where the attack lives.",
+        "graphicEq": "A lift around 3.9 kHz echoes Offord boosting about 4-5 kHz, with a small 250 Hz cut to clear mud.",
+        "compressor": "Firm compression keeps the busy runs even and loud in the mix.",
+        "comp": "Fairly heavy, so the attack pops but the level stays steady.",
+        "compMode": "Hard gives the tighter level control a dense prog mix needs.",
+        "master": "A moderate level leaves headroom.",
+        "blend": "Close to half and half, because the record mixes a clean DI for the lows with a distorted amp for the top."
+      }
+    },
+    "quickDial": [
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo input",
+        "value": "INST mode on",
+        "why": "A bass needs the instrument-level input."
+      },
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo Gain",
+        "knob": {
+          "unit": "clock",
+          "from": 11,
+          "to": 1
+        },
+        "detail": "Halo green, no red on hard pick attacks",
+        "why": "Pick attacks spike, so leave headroom to avoid clipping."
+      },
+      {
+        "section": "Mix",
+        "parameter": "Pan",
+        "value": "Center",
+        "why": "The main bass sits in the middle of the mix."
+      }
+    ],
+    "altAmp": {
+      "name": "Roland DB-500",
+      "caveat": "I couldn't verify the DB-500's exact control layout, so treat this as a general conversion.",
+      "rows": [
+        {
+          "parameter": "Gain",
+          "value": "Push until hard pick attacks just grit up",
+          "knob": {
+            "unit": "ten",
+            "from": 6,
+            "to": 7
+          }
+        },
+        {
+          "parameter": "Bass",
+          "value": "Flat to slightly cut",
+          "knob": {
+            "unit": "ten",
+            "from": 4,
+            "to": 5
+          }
+        },
+        {
+          "parameter": "Middle",
+          "value": "Slight boost, upper-mid frequency if selectable",
+          "knob": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          }
+        },
+        {
+          "parameter": "Treble",
+          "value": "Boost for the pick click",
+          "knob": {
+            "unit": "ten",
+            "from": 7,
+            "to": 8
+          }
+        },
+        {
+          "parameter": "Compressor",
+          "value": "On, fairly firm"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "title": "YesWorld: Close To The Edge (recorded at Advision Studios, Chris Squire on bass)",
+        "url": "https://portal.yesworld.com/discography/close-to-the-edge/"
+      },
+      {
+        "title": "Rickresource forum: Close To The Edge bass tracking analysis (Rickenbacker plus fretless, by ear)",
+        "url": "https://www.rickresource.com/forum/viewtopic.php?t=403355"
+      },
+      {
+        "title": "Rickresource forum: Eddy Offord quote (DI for lows mixed with trebly, distorted amp; boosted ~4-5 kHz)",
+        "url": "https://www.rickresource.com/forum/viewtopic.php?t=417709"
+      },
+      {
+        "title": "Guitar World: Squire's Roundabout tone (Herco heavy picks, thumb follow-through, Rotosound)",
+        "url": "https://www.guitarworld.com/features/chris-squire-bassine-on-roundabout"
+      },
+      {
+        "title": "Rick Suchow: A Wonderous Journey (1964 Rickenbacker RM1999, Rotosound Swing Bass standard gauge)",
+        "url": "https://ricksuchow.com/a-wonderous-journey"
+      },
+      {
+        "title": "Premier Guitar: Squackett interview (Marshall 100 W, stereo-wired basses, string gauges)",
+        "url": "https://www.premierguitar.com/artists/interview-steve-hackett-and-chris-squire-in-harmony-with-squackett"
+      }
+    ]
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "request": {
+    "song": "Cool Cat",
+    "artist": "Queen",
+    "gear": {
+      "basses": [
+        "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+        "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+        "Fender Jazz Bass: two single-coil pickups",
+        "Sterling by Music Man StingRay: two humbuckers (HH)"
+      ],
+      "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+      "altAmp": "Roland DB-500"
+    }
+  },
+  "result": {
+    "song": "Cool Cat",
+    "artist": "Queen",
+    "tuning": "Standard (E A D G)",
+    "tuningSource": 9,
+    "summary": "A tight, clean, fairly dry funk bass with a smooth flatwound-style fundamental and thump-and-pop accents. It sits under falsetto vocals, synths and drum machine. John Deacon played nearly everything on the track himself.",
+    "setup": {
+      "bestBass": "1. Fender Precision Bass (split-coil P, flatwounds). A Fender Precision is the bass listed for this track, and Deacon's sound is mainly associated with flats. This is the only one of your basses with both.",
+      "bestBassSource": 5,
+      "pickupsAndTone": "Volume at 10 and Tone around 6-7 for a round, slightly dark but still articulate sound. Roll the Tone up toward 8 only for the thump-and-pop accents. Keep the split-coil P pickup as is; it needs no blending.",
+      "dampingAndTechnique": "Play fingerstyle with your picking hand near the end of the neck for a rounder note. Mute the open strings with your fretting hand and palm. Add thumb-thump and pluck-pop accents. MusicRadar calls the slap on this track occasional, while Wikipedia says it runs throughout. Keep it restrained and rhythmic, in the style of the Crusaders-type popping licks."
+    },
+    "bassSettings": [
+      {
+        "bass": "Fender Precision Bass",
+        "fit": "Closest match: P pickup with flats is Deacon's core sound.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Full output drives the amp sim cleanly with a strong, consistent level."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 7
+            },
+            "why": "Keeps the roundness of flats while leaving enough top end for the thump-and-pop accents."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Precision Bass",
+        "fit": "Very close: P-dominant with a little J bite for the pop accents.",
+        "controls": [
+          {
+            "control": "P volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The split-coil P provides the core Deacon-style thump."
+          },
+          {
+            "control": "J volume",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            },
+            "why": "Adds a little snap for the pop accents without losing the P body."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 7
+            },
+            "why": "Softens the added bridge-pickup brightness."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Jazz Bass",
+        "fit": "Decent: slimmer low mids than a P, so lean on the neck pickup.",
+        "controls": [
+          {
+            "control": "Neck volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The neck pickup is the closest to a P-style round tone."
+          },
+          {
+            "control": "Bridge volume",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            },
+            "why": "Adds definition for the pop accents without getting thin."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 6
+            },
+            "why": "Takes the edge off the single-coils for a smoother sound."
+          }
+        ]
+      },
+      {
+        "bass": "Sterling by Music Man StingRay",
+        "fit": "Usable: bright and punchy, so cut the highs to avoid sounding too modern.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Keeps the output consistent and drives the amp sim cleanly."
+          },
+          {
+            "control": "Treble",
+            "knob": {
+              "unit": "ten",
+              "from": 4,
+              "to": 4
+            },
+            "why": "Cuts the StingRay's brightness toward a rounder flatwound feel."
+          },
+          {
+            "control": "Bass",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 5
+            },
+            "why": "Flat lows, since the humbuckers already provide plenty of low end."
+          },
+          {
+            "control": "Pickup selector",
+            "position": 3,
+            "why": "The neck humbucker gives the roundest, warmest tone, closest to a P-style sound."
+          }
+        ]
+      }
+    ],
+    "garageband": {
+      "amp": "Modern Amp",
+      "cabinet": "Modern 1x15\"",
+      "mic": "Condenser 87",
+      "channel": "II",
+      "bright": false,
+      "gain": {
+        "unit": "ten",
+        "from": 4,
+        "to": 4
+      },
+      "eq": {
+        "on": true,
+        "bass": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "mid": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        },
+        "treble": {
+          "unit": "ten",
+          "from": 4,
+          "to": 5
+        },
+        "midFreq": 2
+      },
+      "graphicEq": {
+        "on": false
+      },
+      "compressor": {
+        "on": true,
+        "mode": "hard",
+        "comp": {
+          "unit": "ten",
+          "from": 4,
+          "to": 4
+        },
+        "gain": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        }
+      },
+      "master": {
+        "unit": "ten",
+        "from": 6,
+        "to": 6
+      },
+      "directBox": 40,
+      "why": {
+        "amp": "Modern Amp gives a clean, solid-state-style sound that suits the tight Hot Space funk feel.",
+        "cabinet": "A single 1x15 gives a focused low end without added boom.",
+        "mic": "Condenser 87 is the most transparent, balanced choice for a natural flatwound tone.",
+        "channel": "Channel II is for passive basses; use channel I if you play the StingRay.",
+        "gain": "Low-to-moderate gain keeps the tone clean with no grit.",
+        "bass": "Fills in the low end without making it boomy.",
+        "mid": "Kept flat to keep the P-bass body.",
+        "treble": "Moderate treble leaves enough top end for the thump-and-pop accents.",
+        "midFreq": "A middle frequency gives a natural mid emphasis.",
+        "compressor": "Hard compression evens out the dynamics, which suits a dry, controlled funk line.",
+        "comp": "Moderate compression keeps the note attack intact.",
+        "compGain": "Makeup gain matches the level to the uncompressed signal.",
+        "master": "Sets a healthy output level without overdriving.",
+        "blend": "A 40% direct box mix adds clarity and tightness to the low end.",
+        "graphicEq": "Left off, since the tone controls are enough."
+      }
+    },
+    "quickDial": [
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo Inst/Line",
+        "value": "Inst",
+        "why": "Correct impedance for a bass plugged straight in."
+      },
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo input gain",
+        "knob": {
+          "unit": "clock",
+          "from": 11,
+          "to": 12
+        },
+        "detail": "Peaks in green, never red, when playing hard",
+        "why": "Clean headroom for the amp sim; the StingRay may need less."
+      },
+      {
+        "section": "Interface",
+        "parameter": "Direct Monitor",
+        "value": "Off",
+        "why": "Avoids a doubled signal and latency flam with the amp sim."
+      },
+      {
+        "section": "Mix",
+        "parameter": "Pan",
+        "value": "Center",
+        "why": "The bass should sit in the middle of the mix."
+      }
+    ],
+    "altAmp": {
+      "name": "Roland DB-500",
+      "caveat": "The DB-500 settings are converted from the GarageBand ones, not documented for this song, and its exact control names may differ.",
+      "rows": [
+        {
+          "parameter": "Gain",
+          "knob": {
+            "unit": "clock",
+            "from": 10,
+            "to": 10
+          },
+          "value": "Clean, no overdrive"
+        },
+        {
+          "parameter": "Bass",
+          "knob": {
+            "unit": "clock",
+            "from": 12,
+            "to": 12
+          },
+          "value": "Flat"
+        },
+        {
+          "parameter": "Mid",
+          "knob": {
+            "unit": "clock",
+            "from": 12,
+            "to": 12
+          },
+          "value": "Flat"
+        },
+        {
+          "parameter": "Treble",
+          "knob": {
+            "unit": "clock",
+            "from": 11,
+            "to": 11
+          },
+          "value": "Slightly rolled off"
+        },
+        {
+          "parameter": "Compression",
+          "value": "On, light"
+        },
+        {
+          "parameter": "Master",
+          "value": "To taste"
+        }
+      ]
+    },
+    "caveat": "No source documents the amp, pickup settings or studio signal chain for Cool Cat, so those settings are inferred from Deacon's known P-bass-and-flatwounds sound and the track's clean, dry funk style.",
+    "sources": [
+      {
+        "title": "Why Queen's John Deacon is a true bass hero (MusicRadar)",
+        "url": "https://www.musicradar.com/news/queens-john-deacon-is-a-true-bass-hero"
+      },
+      {
+        "title": "John Deacon's Bass Tone (Bassox)",
+        "url": "https://www.bassox.com/john-deacon-bass-tone/"
+      },
+      {
+        "title": "Hot Space / Cool Cat (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Cool_Cat_(Queen_song)"
+      },
+      {
+        "title": "'Hot Space': Queen's Electro-Funk Experiment (uDiscoverMusic)",
+        "url": "https://www.udiscovermusic.com/behind-the-albums/queen-hot-space/"
+      },
+      {
+        "title": "Cool Cat (Bitacora Queen)",
+        "url": "http://bitacoraqueen.blogspot.com/1982/05/cool-cat.html"
+      },
+      {
+        "title": "Cool Cat (Queen Wiki)",
+        "url": "https://queen.fandom.com/wiki/Cool_Cat"
+      },
+      {
+        "title": "The story behind the Queen song 'Cool Cat' (Medium)",
+        "url": "https://gmarlowe.medium.com/the-story-behind-the-queen-song-cool-cat-4f1ba85c8122"
+      },
+      {
+        "title": "John Deacon sound?! (TalkBass)",
+        "url": "https://www.talkbass.com/threads/john-deacon-sound.110182/"
+      },
+      {
+        "title": "TuneLit: Hot Space tunings (Cool Cat: E Standard, measured on the CD)",
+        "url": "https://tunelit.com/bands/queen/hot-space/"
+      }
+    ]
+  }
+}

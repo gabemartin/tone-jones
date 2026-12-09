@@ -1,0 +1,372 @@
+{
+  "request": {
+    "song": "Mississippi Queen",
+    "artist": "Mountain",
+    "gear": {
+      "basses": [
+        "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+        "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+        "Fender Jazz Bass: two single-coil pickups",
+        "Sterling by Music Man StingRay: two humbuckers (HH)"
+      ],
+      "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+      "altAmp": "Roland DB-500"
+    },
+    "context": ""
+  },
+  "result": {
+    "song": "Mississippi Queen",
+    "artist": "Mountain",
+    "tuning": "Standard (E A D G)",
+    "summary": "A thick, snarling, full-time tube-overdriven tone with heavy neck-humbucker wool and biting upper-mid bark. Felix Pappalardi locks into Corky Laing's cowbell-counted stomp, leaving crisp holes under Leslie West's Les Paul Junior riff before answering with gritty, singing blues fills.",
+    "caveat": "Pappalardi's exact Record Plant studio chain for this track isn't logged separately from his 1970–71 Mountain rig (a modified Gibson EB-1/EB-0 straight into cranked Sunn tube stacks), so the GarageBand settings translate his 1971 Sounds interview settings onto Bass Amp Designer.",
+    "setup": {
+      "bestBass": "4 Sterling by Music Man StingRay (two humbuckers, HH): Pappalardi played a short-scale Gibson EB-1 or EB-0 with a hot neck humbucker, which you don't own; soloing the StingRay's neck humbucker (position 3) with Bass slightly boosted and Treble near flat is the closest match to that thick, high-output neck-humbucker drive.",
+      "pickupsAndTone": "Select position 3 (neck humbucker only), set Volume to 8–10 so you can clean up slightly from the bass as Pappalardi did, nudge Bass to 6 for Gibson-style low-mid weight, and keep Treble around 5–6 so the overdrive barks without harsh active clank.",
+      "dampingAndTechnique": "Play with a medium-heavy pick between the pickups for the barking attack that cuts through the fuzz, and mute hard with both your fretting fingers and picking palm during the riff's stops so the cranked amp stays dead quiet in the vocal gaps. Dig in with wide blues bends and finger vibrato on the upper-register fills."
+    },
+    "bassSettings": [
+      {
+        "bass": "Sterling by Music Man StingRay: two humbuckers (HH)",
+        "fit": "Closest match: soloing the neck humbucker puts a hot, thick bucker near the neck like Pappalardi's Gibson EB-1/EB-0.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 8,
+              "to": 10
+            },
+            "why": "Full output drives the amp hard, with room to roll back slightly for dynamics as Pappalardi described."
+          },
+          {
+            "control": "Treble",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 6
+            },
+            "why": "Flat to a hair boosted keeps upper-harmonic bite for the fuzz without glassy active zing."
+          },
+          {
+            "control": "Bass",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 6
+            },
+            "why": "A small boost thickens the neck humbucker toward a mahogany Gibson's heavy fundamental."
+          },
+          {
+            "control": "Pickup selector",
+            "position": 3,
+            "why": "The neck humbucker alone mimics the single neck mudbucker on an EB-1 or EB-0."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+        "fit": "Strong runner-up: the split-coil with roundwounds snarls nicely under heavy tube drive, though leaner than a neck humbucker.",
+        "controls": [
+          {
+            "control": "P volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The split-coil carries the thick, punchy core that takes overdrive best."
+          },
+          {
+            "control": "J volume",
+            "knob": {
+              "unit": "ten",
+              "from": 0,
+              "to": 2
+            },
+            "why": "Off or barely cracked open so the bridge pickup doesn't thin out the wooly neck growl."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 7,
+              "to": 9
+            },
+            "why": "Mostly open so the roundwounds feed enough harmonic grit into the cranked amp."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+        "fit": "Gets the heavy, short-decay vintage weight, though flatwounds have less chainsaw sizzle on top than the record.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Wide open to push the tube preamp as hard as a passive pickup can."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Full treble preserves every bit of upper-mid bark that flatwounds have."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Jazz Bass: two single-coil pickups",
+        "fit": "Furthest match: single-coils are cleaner and scoopier than a Gibson humbucker, so solo the neck pickup to thicken it up.",
+        "controls": [
+          {
+            "control": "Neck volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The neck pickup gives the fattest, roundest drive voice on a Jazz Bass."
+          },
+          {
+            "control": "Bridge volume",
+            "knob": {
+              "unit": "ten",
+              "from": 0,
+              "to": 2
+            },
+            "why": "Kept off or nearly off to avoid phasey mid scoop when both pickups are full."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 7,
+              "to": 8
+            },
+            "why": "Leaves plenty of bite for the overdrive while trimming single-coil glassiness."
+          }
+        ]
+      }
+    ],
+    "garageband": {
+      "amp": "Classic Amp",
+      "cabinet": "Flip Top 1x15\"",
+      "mic": "Dynamic 421",
+      "channel": "I",
+      "bright": true,
+      "gain": {
+        "unit": "ten",
+        "from": 8,
+        "to": 9
+      },
+      "eq": {
+        "on": true,
+        "bass": {
+          "unit": "ten",
+          "from": 2,
+          "to": 3
+        },
+        "mid": {
+          "unit": "ten",
+          "from": 7,
+          "to": 8
+        },
+        "midFreq": 2,
+        "treble": {
+          "unit": "ten",
+          "from": 8,
+          "to": 9
+        }
+      },
+      "graphicEq": {
+        "on": true,
+        "position": "pre",
+        "bands": [
+          -4,
+          -1,
+          2,
+          3,
+          3,
+          2,
+          -2
+        ]
+      },
+      "compressor": {
+        "on": true,
+        "mode": "soft",
+        "comp": {
+          "unit": "ten",
+          "from": 3,
+          "to": 4
+        },
+        "gain": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        }
+      },
+      "master": {
+        "unit": "ten",
+        "from": 5,
+        "to": 6
+      },
+      "directBox": 0,
+      "documented": {
+        "gain": 2,
+        "bass": 2,
+        "mid": 2,
+        "treble": 2
+      },
+      "why": {
+        "amp": "The 1969 all-tube Classic head is the closest match in GarageBand to Pappalardi's cranked late-60s Sunn tube heads.",
+        "cabinet": "A vintage 15\" cabinet approximates the looser cone breakup of his Sunn 2x15 enclosures.",
+        "mic": "The 421 captures wide-range punch with an upper-mid lift akin to JBL D140 15s.",
+        "channel": "Channel I (0 dB) matches the active StingRay and lets passive basses hit the preamp harder for grit.",
+        "bright": "Bright on echoes the top-end amp mod Pappalardi said Mountain's tech added for bark and attack.",
+        "gain": "Pappalardi ran his amp wide open on 10 for full-time tube distortion.",
+        "eq": "Bass cut with mids and treble pushed translates his 'bass off, treble and contour full' Sunn setup.",
+        "bass": "Pappalardi kept amp bass completely off so the heavy neck pickup wouldn't fart out under distortion.",
+        "mid": "Pappalardi ran his contour full up, keeping the distortion vocal and thick.",
+        "midFreq": "The middle band focuses the push in the meaty growl register.",
+        "treble": "Pappalardi kept amp treble full up to pull bite and snarl out of a dark neck humbucker.",
+        "graphicEq": "Pre-EQ trims 40 Hz mud before distortion, thickens 250–1560 Hz like a Gibson mudbucker, and shaves 6.6 kHz fizz.",
+        "compressor": "Tube saturation already compresses heavily, so only light leveling is needed.",
+        "comp": "Low compression adds a touch of sustain without flattening bass-volume dynamics.",
+        "compGain": "Unity makeup gain keeps output balanced.",
+        "compMode": "Soft mode preserves pick attack and tube-like sag.",
+        "master": "Moderate output level keeps the channel fader out of digital clipping.",
+        "blend": "Set to 0 (all amp) because Pappalardi's sound came entirely from overdriven tube amps and 15\" speakers with no clean DI."
+      }
+    },
+    "quickDial": [
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo input",
+        "value": "INST mode on",
+        "why": "Sets the high-impedance instrument input for electric bass."
+      },
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo Gain",
+        "knob": {
+          "unit": "clock",
+          "from": 10,
+          "to": 12
+        },
+        "detail": "Halo stays green, especially on the hot StingRay",
+        "why": "Leaves clean converter headroom so distortion comes from the amp sim, not interface clipping."
+      },
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo Air",
+        "value": "Off",
+        "why": "Keeps harsh high-frequency sheen off the overdrive."
+      },
+      {
+        "section": "Mix",
+        "parameter": "Pan",
+        "value": "Center",
+        "why": "Locks the bass in the center with the kick drums under Leslie West's guitar."
+      }
+    ],
+    "altAmp": {
+      "name": "Roland DB-500",
+      "rows": [
+        {
+          "parameter": "MANUAL button & Input",
+          "value": "MANUAL lit; LOW jack for StingRay, HIGH for passive Fenders"
+        },
+        {
+          "parameter": "TYPE switch",
+          "value": "Tube Drive"
+        },
+        {
+          "parameter": "GAIN",
+          "value": "Cranked for sustained COSM tube overdrive",
+          "knob": {
+            "unit": "ten",
+            "from": 8,
+            "to": 9
+          }
+        },
+        {
+          "parameter": "SHAPE switch",
+          "value": "On (emulates a 15\" speaker's mid/high response)"
+        },
+        {
+          "parameter": "BASS",
+          "value": "Cut to keep the overdriven neck pickup tight",
+          "knob": {
+            "unit": "ten",
+            "from": 2,
+            "to": 3
+          }
+        },
+        {
+          "parameter": "MIDDLE LEVEL & FREQUENCY",
+          "value": "Boosted around center frequency for vocal bark",
+          "knob": {
+            "unit": "ten",
+            "from": 7,
+            "to": 8
+          }
+        },
+        {
+          "parameter": "TREBLE",
+          "value": "Pushed high for bite and harmonic snarl",
+          "knob": {
+            "unit": "ten",
+            "from": 8,
+            "to": 9
+          }
+        },
+        {
+          "parameter": "COMPRESSION",
+          "value": "Light tube-style compression",
+          "knob": {
+            "unit": "ten",
+            "from": 3,
+            "to": 4
+          }
+        },
+        {
+          "parameter": "D-CHORUS INTENSITY",
+          "value": "Off"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "title": "Mix: Classic Tracks – Mountain's \"Mississippi Queen\" (Record Plant NYC, Bob d'Orleans, live basic tracks)",
+        "url": "https://www.mixonline.com/recording/classic-tracks/classic-tracks-mountains-mississippi-queen-372638"
+      },
+      {
+        "title": "Sounds (Nov 20, 1971): Felix Pappalardi interview (\"amp's always on 10, bass is completely off and treble is always full, conture's completely full\")",
+        "url": "https://geirmykl.wordpress.com/2018/02/11/article-about-felix-pappalardi-mountain-from-sounds-november-20-1971/"
+      },
+      {
+        "title": "Guitar World: Mountain's Felix Pappalardi and Leslie West on \"Mississippi Queen\" (Gibson EB-1 & EB-0, modified Sunn amps)",
+        "url": "https://www.guitarworld.com/features/mountain-mississippi-queen-on-TV-1970"
+      },
+      {
+        "title": "MusicRadar: Leslie West on recording \"Mississippi Queen\" for Climbing! (1970)",
+        "url": "https://www.musicradar.com/news/mountain-mississippi-queen-leslie-west-interview"
+      },
+      {
+        "title": "Equipboard: Felix Pappalardi (Gibson EB-1, Gibson EB-0, picks)",
+        "url": "https://equipboard.com/pros/felix-pappalardi"
+      },
+      {
+        "title": "Roland DB-500 Owner's Manual (Tube Drive mode, 15\" Shape switch, 3-band EQ)",
+        "url": "https://www.cosmosmusic.com/upload/board/board_pds_manual/DB-500_e1.pdf"
+      }
+    ]
+  }
+}

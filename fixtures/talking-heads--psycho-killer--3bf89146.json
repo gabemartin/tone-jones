@@ -1,0 +1,341 @@
+{
+  "request": {
+    "song": "Psycho Killer",
+    "artist": "Talking Heads",
+    "gear": {
+      "basses": [
+        "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+        "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+        "Fender Jazz Bass: two single-coil pickups",
+        "Sterling by Music Man StingRay: two humbuckers (HH)"
+      ],
+      "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+      "altAmp": "Roland DB-500"
+    },
+    "context": ""
+  },
+  "result": {
+    "song": "Psycho Killer",
+    "artist": "Talking Heads",
+    "tuning": "Standard (E A D G)",
+    "summary": "A dry, punchy, mid-forward bass with a clear attack on every note: Tina Weymouth's short-scale Fender drives the open-A eighth-note pulse with short, even notes and no room sound. It was cut live at tiny Sundragon Studios through a clean, transformerless console, so the bass sounds close and present rather than boomy.",
+    "caveat": "The bass amp, strings and EQ for this track aren't documented, so every knob is inferred from the bass used and the recorded sound.",
+    "setup": {
+      "bestBass": "1 Fender Precision Bass (split-coil P only, flatwounds): Weymouth played a split-coil Fender on the debut (her Mustang, per engineer Ed Stasium; her Precision and Musicmaster, by her own account), and your P with the tone mostly open is the closest match to that punchy single-pickup sound.",
+      "pickupsAndTone": "Use the split-coil P pickup with volume at 10 and the tone at 8-9: the record has a clear, slightly clanky attack, so keep most of the highs and only shave the very top to calm the flatwounds' finger noise.",
+      "dampingAndTechnique": "Fingerpick the open-A eighth notes evenly with alternating index and middle fingers over the end of the pickup, and stop each note just before the next so the pulse stays short and tight. Weymouth also plays some lower notes with her thumb; on the fretted notes, release pressure without lifting off the string to cut them off cleanly.",
+      "bestBassSource": 2
+    },
+    "bassSettings": [
+      {
+        "bass": "Fender Precision Bass (split-coil P only)",
+        "fit": "Closest match: a split-coil Fender with the tone open is the same family of sound as her Mustang and Precision.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Full output gives a strong, even signal for the steady pulse."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 8,
+              "to": 9
+            },
+            "why": "Mostly open keeps the attack the record has, since flats are already dark."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Precision Bass (P/J)",
+        "fit": "Very close: the split-coil carries the same punch, with a touch of bridge pickup for the Mustang's tighter attack.",
+        "controls": [
+          {
+            "control": "P volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The split-coil gives the punchy core of the sound."
+          },
+          {
+            "control": "J volume",
+            "knob": {
+              "unit": "ten",
+              "from": 1,
+              "to": 2
+            },
+            "why": "A little bridge pickup adds the tight definition of a short-scale Mustang."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 7
+            },
+            "why": "Lower than on the flatwound P to tame brighter strings while keeping the attack."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Jazz Bass",
+        "fit": "Reasonably close: both pickups with the neck favored get near the punch, though a little more scooped and hi-fi.",
+        "controls": [
+          {
+            "control": "Neck volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The neck pickup supplies the body of the note."
+          },
+          {
+            "control": "Bridge volume",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 7
+            },
+            "why": "Some bridge pickup adds mid punch, close to a mid-body split-coil."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 7
+            },
+            "why": "Trims the zing so the notes stay punchy rather than glassy."
+          }
+        ]
+      },
+      {
+        "bass": "Sterling by Music Man StingRay",
+        "fit": "Workable: both humbuckers with flat EQ get the punch, but it's bigger and more modern than the record.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 7,
+              "to": 8
+            },
+            "why": "Keeps the active output from overdriving the input."
+          },
+          {
+            "control": "Treble",
+            "knob": {
+              "unit": "ten",
+              "from": 4,
+              "to": 4
+            },
+            "why": "A slight cut takes off the modern sizzle the record doesn't have."
+          },
+          {
+            "control": "Bass",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 5
+            },
+            "why": "Flat keeps the low end tight for the eighth-note pulse."
+          },
+          {
+            "control": "Pickup selector",
+            "position": 2,
+            "why": "Both humbuckers give a balanced, punchy voice closest to a single mid-body pickup."
+          }
+        ]
+      }
+    ],
+    "garageband": {
+      "amp": "Flip Top Amp",
+      "cabinet": "Flip Top 1x15\"",
+      "mic": "Dynamic 421",
+      "channel": "II",
+      "bright": false,
+      "gain": {
+        "unit": "ten",
+        "from": 3,
+        "to": 4
+      },
+      "eq": {
+        "on": true,
+        "bass": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "mid": {
+          "unit": "ten",
+          "from": 6,
+          "to": 7
+        },
+        "treble": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "midFreq": 2
+      },
+      "graphicEq": {
+        "on": true,
+        "position": "post",
+        "bands": [
+          0,
+          1,
+          -2,
+          2,
+          2,
+          0,
+          -2
+        ]
+      },
+      "compressor": {
+        "on": true,
+        "mode": "soft",
+        "comp": {
+          "unit": "ten",
+          "from": 3,
+          "to": 4
+        },
+        "gain": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        }
+      },
+      "master": {
+        "unit": "ten",
+        "from": 5,
+        "to": 6
+      },
+      "directBox": 50,
+      "why": {
+        "amp": "The B-15-style Flip Top gives a clean, focused 70s studio bass.",
+        "cabinet": "A single 15\" keeps the low end round but tight.",
+        "mic": "The 421 adds a slight treble lift for the clear attack.",
+        "channel": "Channel II suits the passive basses; switch to I for the active StingRay.",
+        "bright": "Bright off keeps the top natural; the attack comes from the treble and mids.",
+        "gain": "Low gain keeps it clean, as on the record.",
+        "eq": "A mid push and neutral lows give the dry, present sound.",
+        "bass": "Near flat keeps the open-A pulse tight, not boomy.",
+        "mid": "A mid boost puts the punch of each note forward.",
+        "treble": "About flat keeps the pick-like clarity of the attack.",
+        "midFreq": "The middle setting centers the boost on note definition.",
+        "graphicEq": "Cuts 250 Hz mud and lifts 625 Hz-1.5 kHz for punch, rolling off the top hiss.",
+        "compressor": "Light compression keeps the eighth notes even.",
+        "comp": "A small amount evens the pulse without flattening the attack.",
+        "compGain": "Unity-ish makeup keeps the level steady.",
+        "compMode": "Soft keeps the attack natural.",
+        "master": "A moderate level leaves headroom.",
+        "blend": "An even amp/DI blend gives the close, dry studio sound."
+      }
+    },
+    "quickDial": [
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo input",
+        "value": "INST mode on",
+        "why": "A bass needs the instrument-level input."
+      },
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo Gain",
+        "knob": {
+          "unit": "clock",
+          "from": 11,
+          "to": 1
+        },
+        "detail": "Halo stays green, no red on peaks",
+        "why": "Gives a clean level without clipping on the open A."
+      },
+      {
+        "section": "Mix",
+        "parameter": "Pan",
+        "value": "Center",
+        "why": "The bass sits in the middle of the mix."
+      }
+    ],
+    "altAmp": {
+      "name": "Roland DB-500",
+      "caveat": "I couldn't verify the DB-500's exact control layout, so treat this as a general conversion.",
+      "rows": [
+        {
+          "parameter": "Gain",
+          "value": "Clean; peaks just below the clip light",
+          "knob": {
+            "unit": "ten",
+            "from": 3,
+            "to": 4
+          }
+        },
+        {
+          "parameter": "Bass",
+          "value": "About flat",
+          "knob": {
+            "unit": "ten",
+            "from": 5,
+            "to": 6
+          }
+        },
+        {
+          "parameter": "Mids",
+          "value": "Slight boost for punch",
+          "knob": {
+            "unit": "ten",
+            "from": 6,
+            "to": 7
+          }
+        },
+        {
+          "parameter": "Treble",
+          "value": "About flat for a clear attack",
+          "knob": {
+            "unit": "ten",
+            "from": 5,
+            "to": 6
+          }
+        },
+        {
+          "parameter": "Compressor",
+          "value": "Light, if available"
+        },
+        {
+          "parameter": "Effects",
+          "value": "Off"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "title": "Mix Classic Tracks: \"Psycho Killer\" (Ed Stasium: \"Tina was definitely using her Mustang bass\"; Sundragon, Roger Mayer console)",
+        "url": "https://www.mixonline.com/recording/classic-tracks/classic-tracks-talking-heads-psycho-killer-365291"
+      },
+      {
+        "title": "Reverb / Tony Bacon 1988 interview (Weymouth: Precision and Musicmaster on the first album)",
+        "url": "https://reverb.com/news/you-just-do-it-talking-heads-tina-weymouth-on-the-secret-of-great-basslines-bacons-archive"
+      },
+      {
+        "title": "Tape Op: Ed Stasium sets the record straight (Weymouth on every track; intro extended at her suggestion)",
+        "url": "https://tapeop.com/blog/2018/10/31/thoughts-tony-bongiovi-back-power-station"
+      },
+      {
+        "title": "Talking Bass: Psycho Killer lesson (thumb on lower notes, fingers on higher)",
+        "url": "https://www.talkingbass.net/the-psycho-killer-bass-line-isnt-as-simple-as-you-think-heres-why/"
+      },
+      {
+        "title": "Far Out: Weymouth's Fender Mustang heavily featured on the debut",
+        "url": "https://faroutmagazine.co.uk/talking-heads-tina-weymouth-bassist/"
+      }
+    ]
+  }
+}

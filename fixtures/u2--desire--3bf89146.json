@@ -1,0 +1,348 @@
+{
+  "request": {
+    "song": "Desire",
+    "artist": "U2",
+    "gear": {
+      "basses": [
+        "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+        "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+        "Fender Jazz Bass: two single-coil pickups",
+        "Sterling by Music Man StingRay: two humbuckers (HH)"
+      ],
+      "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+      "altAmp": "Roland DB-500"
+    },
+    "context": ""
+  },
+  "result": {
+    "song": "Desire",
+    "artist": "U2",
+    "tuning": "Half-step down (Eb Ab Db Gb)",
+    "tuningSource": 5,
+    "summary": "A thick, heavy, mid-forward bass that drives the Bo Diddley-style groove, with solid low end and a little grit and pick attack. No documented rig for this specific track turned up, so the settings are inferred from Clayton's general P-bass, pick and SVT-style approach.",
+    "setup": {
+      "bestBass": "1. Fender Precision Bass (split-coil P only, flatwounds): the closest match because Clayton was photographed with a P-Bass on the Rattle and Hum tour, and the single split-coil pickup gives the thick, mid-heavy punch the track needs.",
+      "bestBassSource": 1,
+      "pickupsAndTone": "Volume at 10 and Tone at about 7. The flatwounds are already dark, so keep some top end for the attack and let the amp's mids do the work instead of rolling the Tone knob down.",
+      "dampingAndTechnique": "Play steady, driving eighth-note lines near the bridge side of the P pickup, with a medium pick (a 1.0 mm Tortex-style pick is a documented 1980s Clayton choice) or heavy fingerstyle. Mute with the fretting hand and keep notes short and even so the groove locks to the drums. This is inferred from his style, not documented for this track."
+    },
+    "bassSettings": [
+      {
+        "bass": "Fender Precision Bass (split-coil P only, flatwounds)",
+        "fit": "Closest match: thick P-style mids and a Clayton-era instrument, though flatwounds are a little darker than the record.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Full output pushes the amp input for a thick, slightly driven tone."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 7,
+              "to": 7
+            },
+            "why": "Trims clank while keeping enough top end for the pick attack."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Precision Bass (P/J)",
+        "fit": "Very close: the P gives body and a touch of J adds bite and definition.",
+        "controls": [
+          {
+            "control": "P volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The split-coil pickup carries the thick midrange body."
+          },
+          {
+            "control": "J volume",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            },
+            "why": "A little bridge pickup adds pick definition without thinning the tone."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 7
+            },
+            "why": "Tames the extra top end from the J pickup."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Jazz Bass",
+        "fit": "Decent: snappier and more scooped than the record, so lean on the neck pickup for thickness.",
+        "controls": [
+          {
+            "control": "Neck volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The neck pickup gives the fattest, most P-like body."
+          },
+          {
+            "control": "Bridge volume",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            },
+            "why": "A little bridge pickup adds attack and mid focus."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 6
+            },
+            "why": "Softens the Jazz Bass's brighter, thinner top end."
+          }
+        ]
+      },
+      {
+        "bass": "Sterling by Music Man StingRay",
+        "fit": "Furthest from the record: its hi-fi, scooped, aggressive voice needs the neck pickup and cut highs to get close.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 8,
+              "to": 9
+            },
+            "why": "Strong output drives the amp while leaving some headroom."
+          },
+          {
+            "control": "Treble",
+            "knob": {
+              "unit": "ten",
+              "from": 4,
+              "to": 4
+            },
+            "why": "Cutting treble removes the StingRay's glassy edge."
+          },
+          {
+            "control": "Bass",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 6
+            },
+            "why": "A small boost adds weight at the bottom."
+          },
+          {
+            "control": "Pickup selector",
+            "position": 3,
+            "why": "The neck humbucker gives the roundest, thickest tone on this bass."
+          }
+        ]
+      }
+    ],
+    "garageband": {
+      "amp": "Classic Amp",
+      "cabinet": "Classic 8x10\"",
+      "mic": "Dynamic 421",
+      "channel": "II",
+      "bright": false,
+      "gain": {
+        "unit": "ten",
+        "from": 6,
+        "to": 6
+      },
+      "eq": {
+        "on": true,
+        "bass": {
+          "unit": "ten",
+          "from": 6,
+          "to": 6
+        },
+        "mid": {
+          "unit": "ten",
+          "from": 6,
+          "to": 7
+        },
+        "midFreq": 2,
+        "treble": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        }
+      },
+      "graphicEq": {
+        "on": false
+      },
+      "compressor": {
+        "on": true,
+        "mode": "hard",
+        "comp": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        },
+        "gain": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        }
+      },
+      "master": {
+        "unit": "ten",
+        "from": 5,
+        "to": 6
+      },
+      "directBox": 30,
+      "why": {
+        "amp": "An SVT-style tube head is the classic U2 bass amp type; this is inferred, not sourced for this track.",
+        "cabinet": "The 8x10 gives the big, solid low end.",
+        "mic": "The 421 is wide-range with a slight treble lift, which suits the pick attack.",
+        "channel": "The P and J basses are passive, so Channel II; use Channel I for the StingRay.",
+        "bright": "Leaving Bright off keeps the tone thick and dark.",
+        "gain": "Moderate gain adds warmth and grit without distortion.",
+        "eq": "A slight mid push, with bass and treble kept modest.",
+        "midFreq": "Setting 2 puts the mid boost in the low-mid punch area.",
+        "compressor": "Firm compression evens out the steady eighth notes.",
+        "master": "A medium master level leaves headroom.",
+        "blend": "Mostly amp with a little direct signal for definition."
+      }
+    },
+    "quickDial": [
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo input",
+        "value": "INST on",
+        "why": "Instrument mode is needed for a passive bass."
+      },
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo gain",
+        "knob": {
+          "unit": "clock",
+          "from": 12,
+          "to": 2
+        },
+        "detail": "StingRay: about 10-12 o'clock",
+        "why": "Aim for green with only occasional amber on the loudest notes."
+      },
+      {
+        "section": "Mix",
+        "parameter": "Bass track pan",
+        "value": "Center",
+        "why": "Bass sits in the middle of the mix."
+      }
+    ],
+    "altAmp": {
+      "name": "Roland DB-500",
+      "caveat": "The DB-500's control names and ranges here are from memory and not checked against the manual, so match them by ear.",
+      "rows": [
+        {
+          "parameter": "Gain",
+          "value": "Moderate",
+          "knob": {
+            "unit": "clock",
+            "from": 11,
+            "to": 12
+          },
+          "detail": "Warm, slightly driven"
+        },
+        {
+          "parameter": "Compressor",
+          "value": "Mild",
+          "knob": {
+            "unit": "clock",
+            "from": 10,
+            "to": 11
+          }
+        },
+        {
+          "parameter": "Bass",
+          "value": "Flat",
+          "knob": {
+            "unit": "clock",
+            "from": 12,
+            "to": 12
+          }
+        },
+        {
+          "parameter": "Low Mid",
+          "value": "Slight boost",
+          "knob": {
+            "unit": "clock",
+            "from": 1,
+            "to": 2
+          }
+        },
+        {
+          "parameter": "High Mid",
+          "value": "Flat",
+          "knob": {
+            "unit": "clock",
+            "from": 12,
+            "to": 12
+          }
+        },
+        {
+          "parameter": "Treble",
+          "value": "Slight cut",
+          "knob": {
+            "unit": "clock",
+            "from": 10,
+            "to": 11
+          }
+        },
+        {
+          "parameter": "Master",
+          "value": "Set to taste",
+          "knob": {
+            "unit": "clock",
+            "from": 11,
+            "to": 12
+          }
+        }
+      ]
+    },
+    "sources": [
+      {
+        "title": "Equipboard: U2 Rattle And Hum gear (Adam Clayton P-Bass and Telecaster Bass)",
+        "url": "https://equipboard.com/albums/u2-rattle-and-hum"
+      },
+      {
+        "title": "Equipboard: Adam Clayton (Dunlop Tortex 1.0 mm pick; early SVT 8x10 DI + MD421 note)",
+        "url": "https://equipboard.com/pros/adam-clayton?hide_incorrect_submissions=true&page=2&sort=new"
+      },
+      {
+        "title": "Desire (U2 song) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Desire_(U2_song)"
+      },
+      {
+        "title": "Hot Press: The U2 Covers - Desire",
+        "url": "https://www.hotpress.com/culture/the-u2-covers-no-34-u2-the-stories-behind-their-greatest-songs-20387556"
+      },
+      {
+        "title": "BigBassTabs: U2 - Desire bass tab (\"Tune down 1/2 step to: Eb Ab Db Gb\")",
+        "url": "https://www.bigbasstabs.com/u2_bass_tabs/desire.html"
+      },
+      {
+        "title": "Guitar World: Adam Clayton on tuning down a half step for Bono's range",
+        "url": "https://www.guitarworld.com/features/adam-clayton-on-the-u2-sound"
+      }
+    ]
+  }
+}

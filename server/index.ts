@@ -8,7 +8,18 @@ import { searchImages } from "./images.js";
 import { anchor, complete, MAX_SEARCHES, prompt, SUBMIT_TOOL } from "./tone-spec.js";
 import { fetchImage, saveUpload, storeImage, UPLOAD_DIR } from "./uploads.js";
 
-const client = new Anthropic();
+const MISSING_KEY =
+  "No ANTHROPIC_API_KEY set. Add one to .env (see README) or import songs with the tone-jones-import skill.";
+
+let anthropicClient: Anthropic | null = null;
+
+function anthropic(): Anthropic {
+  const key = process.env.ANTHROPIC_API_KEY?.trim();
+  if (!key) throw new Error(MISSING_KEY);
+  anthropicClient ??= new Anthropic({ apiKey: key });
+  return anthropicClient;
+}
+
 const MODEL = "claude-sonnet-5-5";
 
 // USD per million tokens for claude-sonnet-5-5; web search is billed per search ($10 per 1,000).
@@ -81,7 +92,7 @@ async function attempt(body: ToneRequest, tally: Tally, prev?: ToneResult): Prom
   const content: Anthropic.ContentBlockParam[] = [{ type: "text", text: prompt(body) }, ...(await contextBlocks(body.context))];
   if (prev) content.push({ type: "text", text: anchor(prev) });
   const messages: Anthropic.MessageParam[] = [{ role: "user", content }];
-  let msg = await client.messages.create({
+  let msg = await anthropic().messages.create({
     model: MODEL,
     max_tokens: 4096,
     tools: [{ type: "web_search_20250305", name: "web_search", max_uses: MAX_SEARCHES }, SUBMIT_TOOL],
@@ -102,7 +113,7 @@ async function attempt(body: ToneRequest, tally: Tally, prev?: ToneResult): Prom
       ? [{ type: "tool_result", tool_use_id: block.id, is_error: true, content: fix }]
       : fix,
   });
-  msg = await client.messages.create({
+  msg = await anthropic().messages.create({
     model: MODEL,
     max_tokens: 4096,
     tools: [SUBMIT_TOOL],
@@ -125,6 +136,10 @@ app.post("/api/tone", async (req, res) => {
   const contextChanged = !!hit && (hit.request.context ?? "") !== (body.context ?? "");
   if (hit && !refresh && !contextChanged) {
     res.set("X-Cache", "HIT").json(hit.result);
+    return;
+  }
+  if (!process.env.ANTHROPIC_API_KEY?.trim()) {
+    res.status(503).json({ error: MISSING_KEY });
     return;
   }
   try {
@@ -207,4 +222,5 @@ app.delete("/api/cache/:key/image", async (req, res) => {
 });
 
 const port = Number(process.env.PORT ?? 8787);
-app.listen(port, () => console.log(`API on http://localhost:${port}`));
+const host = "127.0.0.1";
+app.listen(port, host, () => console.log(`API on http://${host}:${port}`));

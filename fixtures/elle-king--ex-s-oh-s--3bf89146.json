@@ -1,0 +1,348 @@
+{
+  "request": {
+    "song": "Ex's & Oh's",
+    "artist": "Elle King",
+    "gear": {
+      "basses": [
+        "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+        "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+        "Fender Jazz Bass: two single-coil pickups",
+        "Sterling by Music Man StingRay: two humbuckers (HH)"
+      ],
+      "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+      "altAmp": "Roland DB-500"
+    },
+    "context": ""
+  },
+  "result": {
+    "song": "Ex's & Oh's",
+    "artist": "Elle King",
+    "tuning": "Standard (E A D G)",
+    "tuningSource": 5,
+    "summary": "A round, thick, slightly gritty retro-soul bass that locks with the swung drums and the nasty guitar riff. It sits mostly in the low mids with little top-end sparkle and light compression.",
+    "caveat": "No source documents the bass, strings, amp or signal chain; credits only say Dave Bassett played the bass, so the settings are inferred from the retro-soul style.",
+    "setup": {
+      "bestBass": "1 – Fender Precision Bass (split-coil P only, flatwounds): the flatwound P is the classic fat, thumpy vintage-soul sound this retro track points to.",
+      "pickupsAndTone": "Use the P pickup with Volume at 10 and Tone around 4–5 (about half) to roll off string zing and leave a dark, round low-mid thump. Flatwounds already give the vintage thud, so don't open the tone up.",
+      "dampingAndTechnique": "Play fingerstyle or with a soft pick near the neck end of the P pickup, with steady, slightly laid-back eighth notes that sit in the swing feel. Mute open strings with the fretting hand (or foam under the strings at the bridge) so notes stay short and woody. Dig in a little on accents for a touch of grit, not distortion."
+    },
+    "bassSettings": [
+      {
+        "bass": "Fender Precision Bass",
+        "fit": "Closest match: flatwound P tone gives the round, vintage, woody thump.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Full output drives the amp sim's input evenly."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 4,
+              "to": 5
+            },
+            "why": "Rolls off highs for the dark vintage-soul low-mid focus."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Precision Bass",
+        "fit": "Very close with the P pickup dominant; the J adds a little definition.",
+        "controls": [
+          {
+            "control": "P volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The split-coil P pickup provides the thick fundamental."
+          },
+          {
+            "control": "J volume",
+            "knob": {
+              "unit": "ten",
+              "from": 2,
+              "to": 3
+            },
+            "why": "Just enough bridge pickup for definition without brightness."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 4,
+              "to": 5
+            },
+            "why": "Darkens the sound toward a vintage round tone."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Jazz Bass",
+        "fit": "Good, but thinner and more articulate than a P bass.",
+        "controls": [
+          {
+            "control": "Neck volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The neck pickup is the roundest and fattest on a Jazz."
+          },
+          {
+            "control": "Bridge volume",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            },
+            "why": "A little bridge adds body and definition without growl."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 4,
+              "to": 5
+            },
+            "why": "Tames the Jazz's extra top end toward a vintage sound."
+          }
+        ]
+      },
+      {
+        "bass": "Sterling by Music Man StingRay",
+        "fit": "Furthest away: naturally bright and scooped, so tame it for a darker, rounder sound.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 8,
+              "to": 9
+            },
+            "why": "The active preamp is hotter, so back off slightly."
+          },
+          {
+            "control": "Treble",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            },
+            "why": "Cuts the StingRay's brightness for vintage roundness."
+          },
+          {
+            "control": "Bass",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 6
+            },
+            "why": "A small low boost adds thick low-mid thump."
+          },
+          {
+            "control": "Pickup selector",
+            "position": 3,
+            "why": "The neck humbucker is the roundest, warmest option."
+          }
+        ]
+      }
+    ],
+    "garageband": {
+      "amp": "Flip Top Amp",
+      "cabinet": "Flip Top 1x15\"",
+      "mic": "Dynamic 421",
+      "channel": "II",
+      "bright": false,
+      "gain": {
+        "unit": "ten",
+        "from": 5,
+        "to": 6
+      },
+      "eq": {
+        "on": true,
+        "bass": {
+          "unit": "ten",
+          "from": 6,
+          "to": 6
+        },
+        "mid": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "midFreq": 2,
+        "treble": {
+          "unit": "ten",
+          "from": 3,
+          "to": 4
+        }
+      },
+      "graphicEq": {
+        "on": false
+      },
+      "compressor": {
+        "on": true,
+        "mode": "soft",
+        "comp": {
+          "unit": "ten",
+          "from": 4,
+          "to": 4
+        },
+        "gain": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        }
+      },
+      "master": {
+        "unit": "ten",
+        "from": 6,
+        "to": 6
+      },
+      "directBox": 35,
+      "why": {
+        "amp": "The 1960 tube combo model gives the warm vintage-soul round tone.",
+        "cabinet": "A 1x15 has the old-school, woolly low end that suits a retro track.",
+        "mic": "The 421 keeps the lows wide and adds some definition without harshness.",
+        "channel": "The P bass is passive, so use the -15 dB channel II; switch to I for the StingRay.",
+        "bright": "Off, because the recorded bass is dark.",
+        "gain": "Moderate gain gives gentle tube warmth and a hint of grit.",
+        "eq": "Low-mid weight with the treble pulled back.",
+        "compressor": "Soft, slow compression evens notes and adds sustain.",
+        "master": "Moderate level so the amp breathes.",
+        "blend": "About 35% direct keeps low-end clarity alongside the amp character."
+      }
+    },
+    "altAmp": {
+      "name": "Roland DB-500",
+      "caveat": "Control names and ranges are from memory of the DB-500 panel; treat as starting points and adjust by ear.",
+      "rows": [
+        {
+          "parameter": "Input / Gain",
+          "value": "Set so peaks just touch the clip light",
+          "knob": {
+            "unit": "ten",
+            "from": 5,
+            "to": 6
+          }
+        },
+        {
+          "parameter": "Compressor",
+          "value": "On, gentle/slow",
+          "knob": {
+            "unit": "ten",
+            "from": 4,
+            "to": 4
+          }
+        },
+        {
+          "parameter": "Bass",
+          "value": "Slight boost",
+          "knob": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          }
+        },
+        {
+          "parameter": "Low Mid",
+          "value": "Slight lift for woody thump",
+          "knob": {
+            "unit": "ten",
+            "from": 5,
+            "to": 6
+          }
+        },
+        {
+          "parameter": "High Mid",
+          "value": "Flat to slightly down",
+          "knob": {
+            "unit": "ten",
+            "from": 4,
+            "to": 5
+          }
+        },
+        {
+          "parameter": "Treble",
+          "value": "Pulled back for a dark tone",
+          "knob": {
+            "unit": "ten",
+            "from": 3,
+            "to": 4
+          }
+        },
+        {
+          "parameter": "Master",
+          "value": "Set to taste",
+          "knob": {
+            "unit": "ten",
+            "from": 5,
+            "to": 6
+          }
+        }
+      ]
+    },
+    "quickDial": [
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo input mode",
+        "value": "INST ON",
+        "why": "A bass needs the high-impedance instrument input."
+      },
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo Gain",
+        "knob": {
+          "unit": "clock",
+          "from": 11,
+          "to": 1
+        },
+        "detail": "Halo green, occasional amber",
+        "why": "Gives a clean level with no clipping before the amp sim."
+      },
+      {
+        "section": "Interface",
+        "parameter": "Direct Monitor",
+        "value": "OFF",
+        "why": "Avoids doubling the sound with the DAW's monitored signal."
+      },
+      {
+        "section": "Mix",
+        "parameter": "Pan",
+        "value": "Center",
+        "why": "Bass sits in the middle."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Elle King – Ex's & Oh's (Discogs credits)",
+        "url": "https://www.discogs.com/release/8017973-Elle-King-Exs-Ohs"
+      },
+      {
+        "title": "Songwriter Profile: Dave Bassett – Music Connection",
+        "url": "https://www.musicconnection.com/songwriter-profile-dave-basset/"
+      },
+      {
+        "title": "Guest Blog: Dave Bassett on Co-Writing – American Songwriter",
+        "url": "https://americansongwriter.com/dave-bassett-on-cowriting/"
+      },
+      {
+        "title": "Ex's & Oh's – Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ex%27s_%26_Oh%27s"
+      },
+      {
+        "title": "Rocksmith Remastered tunings list: Ex's & Oh's bass in E Standard",
+        "url": "https://theriffrepeater.com/rocksmith-2014-setlist/rocksmith-2014-tunings/"
+      }
+    ]
+  }
+}

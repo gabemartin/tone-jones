@@ -1,0 +1,333 @@
+{
+  "request": {
+    "song": "Magic Man",
+    "artist": "Heart",
+    "gear": {
+      "basses": [
+        "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+        "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+        "Fender Jazz Bass: two single-coil pickups",
+        "Sterling by Music Man StingRay: two humbuckers (HH)"
+      ],
+      "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+      "altAmp": "Roland DB-500"
+    },
+    "context": ""
+  },
+  "result": {
+    "song": "Magic Man",
+    "artist": "Heart",
+    "tuning": "Unverified: Standard (E A D G)",
+    "summary": "A clear, punchy flatwound P-Bass pulse: Steve Fossen's \"chunk-chunk\" eighth-note pairs on G lock with the drums under the Les Pauls and the Moog solo. It is warm and round but defined enough that every attack reads, recorded through an all-tube console.",
+    "caveat": "Only the bass is documented (Fossen's 1959 flatwound P-Bass); the amp, DI and every dial position are inferred.",
+    "setup": {
+      "bestBass": "1 Fender Precision Bass (split-coil P only, flatwounds): Fossen recorded Dreamboat Annie on a 1959 Precision with flatwound strings, so this is a direct match for the record.",
+      "pickupsAndTone": "Play the split-coil P with Volume at 10 and Tone at 6-7, which keeps the flatwound warmth but leaves the clear attack Fossen was proud of on this album.",
+      "dampingAndTechnique": "Fingerpick firmly just behind the pickup and play the eighth-note pairs short: lift the fretting hand slightly after each pair so the notes stop crisply and the \"chunk-chunk\" gap stays open. Rest your palm lightly near the bridge if open strings ring under the pulse.",
+      "bestBassSource": 1
+    },
+    "bassSettings": [
+      {
+        "bass": "Fender Precision Bass (split-coil P only)",
+        "fit": "Exact match: a P-Bass with flatwounds is what Fossen used on the record.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Full output gives a strong, even signal for the steady pulse."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 7
+            },
+            "why": "Mostly open keeps the attack clear while flats keep it round."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Precision Bass (P/J)",
+        "fit": "Very close: the split-coil alone gives the same voice, but roundwounds need the tone a little lower.",
+        "controls": [
+          {
+            "control": "P volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The split-coil carries the whole P-Bass character of the record."
+          },
+          {
+            "control": "J volume",
+            "knob": {
+              "unit": "ten",
+              "from": 0,
+              "to": 0
+            },
+            "why": "The bridge pickup adds a nasal edge the record doesn't have."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 6
+            },
+            "why": "A bit lower than the flatwound P to tame brighter strings."
+          }
+        ]
+      },
+      {
+        "bass": "Fender Jazz Bass",
+        "fit": "Reasonably close: the neck pickup is round and clear, though thinner in the low mids than a P.",
+        "controls": [
+          {
+            "control": "Neck volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "The neck pickup sits nearest a P pickup's position and sound."
+          },
+          {
+            "control": "Bridge volume",
+            "knob": {
+              "unit": "ten",
+              "from": 0,
+              "to": 0
+            },
+            "why": "Soloing the neck keeps the tone thick and P-like."
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 6
+            },
+            "why": "Takes off the roundwound sizzle while keeping definition."
+          }
+        ]
+      },
+      {
+        "bass": "Sterling by Music Man StingRay",
+        "fit": "Furthest from the record: the active humbuckers are brighter and more modern, but the neck pickup with treble cut gets reasonably close.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 7,
+              "to": 8
+            },
+            "why": "Healthy level without overdriving the input."
+          },
+          {
+            "control": "Treble",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            },
+            "why": "Cutting treble removes the StingRay's modern clank."
+          },
+          {
+            "control": "Bass",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 6
+            },
+            "why": "Flat to a slight boost adds the warm low end of a P."
+          },
+          {
+            "control": "Pickup selector",
+            "position": 3,
+            "why": "The neck humbucker is the roundest voice, closest to a P."
+          }
+        ]
+      }
+    ],
+    "garageband": {
+      "amp": "Flip Top Amp",
+      "cabinet": "Flip Top 1x15\"",
+      "mic": "Condenser 87",
+      "channel": "II",
+      "bright": false,
+      "gain": {
+        "unit": "ten",
+        "from": 3,
+        "to": 4
+      },
+      "eq": {
+        "on": true,
+        "bass": {
+          "unit": "ten",
+          "from": 6,
+          "to": 6
+        },
+        "mid": {
+          "unit": "ten",
+          "from": 6,
+          "to": 6
+        },
+        "treble": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        },
+        "midFreq": 2
+      },
+      "graphicEq": {
+        "on": false
+      },
+      "compressor": {
+        "on": true,
+        "mode": "soft",
+        "comp": {
+          "unit": "ten",
+          "from": 4,
+          "to": 4
+        },
+        "gain": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        }
+      },
+      "master": {
+        "unit": "ten",
+        "from": 5,
+        "to": 6
+      },
+      "directBox": 60,
+      "why": {
+        "amp": "The Flip Top's B-15-style tube voice suits a mid-70s bass recorded through an all-tube console.",
+        "cabinet": "A single 15\" gives a round, vintage low end.",
+        "mic": "The 87 condenser is transparent and keeps the clear attack.",
+        "channel": "Channel II suits the passive basses; switch to I for the active StingRay.",
+        "bright": "Bright off keeps the flatwound warmth.",
+        "gain": "Low-moderate gain adds tube warmth with no grit.",
+        "eq": "A gentle low and mid push keeps the pulse solid under two Les Pauls.",
+        "bass": "A slight boost gives the eighth notes weight.",
+        "mid": "A small mid boost makes each attack read in the mix.",
+        "treble": "Flat treble keeps the clarity Fossen described without adding string noise.",
+        "midFreq": "The middle setting focuses the boost on note definition.",
+        "compressor": "Light compression keeps the repeated pairs even.",
+        "comp": "A moderate amount evens the notes without squashing them.",
+        "compMode": "Soft keeps the pick-like attack natural.",
+        "master": "A moderate level leaves headroom.",
+        "blend": "Leaning toward the direct box mimics a bass taken mostly straight into the console."
+      }
+    },
+    "quickDial": [
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo input",
+        "value": "INST mode on",
+        "why": "A bass needs the instrument-level input."
+      },
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo Gain",
+        "knob": {
+          "unit": "clock",
+          "from": 11,
+          "to": 1
+        },
+        "detail": "Halo stays green, no red on peaks",
+        "why": "Gives a clean level without clipping."
+      },
+      {
+        "section": "Mix",
+        "parameter": "Pan",
+        "value": "Center",
+        "why": "Bass sits in the middle of the mix."
+      }
+    ],
+    "altAmp": {
+      "name": "Roland DB-500",
+      "caveat": "I couldn't verify the DB-500's exact control layout, so treat this as a general conversion.",
+      "rows": [
+        {
+          "parameter": "Gain",
+          "value": "Set so peaks just reach the clip light",
+          "knob": {
+            "unit": "ten",
+            "from": 3,
+            "to": 4
+          }
+        },
+        {
+          "parameter": "Bass",
+          "value": "Slight boost for weight",
+          "knob": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          }
+        },
+        {
+          "parameter": "Middle",
+          "value": "Slight boost so attacks read",
+          "knob": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          }
+        },
+        {
+          "parameter": "Treble",
+          "value": "Flat for clarity",
+          "knob": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          }
+        },
+        {
+          "parameter": "Compressor",
+          "value": "Light, if available"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "title": "Classic Rock Revisited: Steve Fossen interview (\"I had a 1959 Fender precision bass with flat wound strings. I used that on Dreamboat Annie\"; all-tube board)",
+        "url": "http://www.classicrockrevisited.com/show_interview.php?id=960"
+      },
+      {
+        "title": "VWMusic: Steve Fossen interview (Magic Man first song recorded; 1959 P for most cuts; UA tube console, Ampex MM1000)",
+        "url": "https://vwmusicrocks.com/2021/06/09/an-interview-with-steve-fossen-of-heart/"
+      },
+      {
+        "title": "Wikipedia: Dreamboat Annie (Can-Base, Vancouver, July-August 1975; produced by Mike Flicker; Fossen on bass, track 1)",
+        "url": "https://en.wikipedia.org/wiki/Dreamboat_Annie"
+      },
+      {
+        "title": "For Bass Players Only: Steve Fossen feature (\"I came up with the 'chunk-chunk' vibe of the whole song\")",
+        "url": "https://forbassplayersonly.com/steve-fossen-exclusive-fbpo-feature/"
+      },
+      {
+        "title": "Mix: Classic Tracks, Heart's \"Barracuda\" (Can-Base tube console from United Studio A)",
+        "url": "https://www.mixonline.com/recording/classic-tracks/classic-tracks-hearts-barracuda-372340"
+      },
+      {
+        "title": "SongParts: Magic Man (\"Key: G minor\", no tuning stated)",
+        "url": "https://songparts.com/songs/heart/magic-man"
+      },
+      {
+        "title": "BigBassTabs: Magic Man bass tab",
+        "url": "https://www.bigbasstabs.com/heart_bass_tabs/magic_man.html"
+      }
+    ]
+  }
+}

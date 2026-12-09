@@ -60,7 +60,7 @@ Search plan, source ranking and field-by-field writing rules: [reference/researc
 
 ### 3. Draft
 
-Write one JSON object, exactly the `submit_tone_settings` input, to the `WRITE RESULT TO` path (`.cache/drafts/<key>.json`). Don't wrap it in `key`, `request` or `result`; `save.ts` adds those. A finished example: `.cache/tones/eagles--witchy-woman--3bf89146.json` (its `result` field).
+Write one JSON object, exactly the `submit_tone_settings` input, to the `WRITE RESULT TO` path (`.cache/drafts/<key>.json`). Don't wrap it in `key`, `request` or `result`; `save.ts` adds those. A finished example: `fixtures/eagles--witchy-woman--3bf89146.json` (its `result` field).
 
 ### 4. Save
 
