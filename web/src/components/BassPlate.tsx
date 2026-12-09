@@ -34,7 +34,12 @@ export function plateTitle(settings: BassSettings) {
   return layout && !norm(settings.bass).includes(norm(layout.label)) ? `${settings.bass} · ${layout.label}` : settings.bass;
 }
 
-export function BassPlate({ settings, showWhy, best }: { settings: BassSettings; showWhy: boolean; best?: boolean }) {
+/** Short tab name for the user's bass ("P-Bass (flats)"); falls back to the full title. */
+export function tabTitle(settings: BassSettings) {
+  return layoutForControls(settings.bass, settings.controls.map((c) => c.control))?.short ?? plateTitle(settings);
+}
+
+export function BassPlate({ settings, showWhy }: { settings: BassSettings; showWhy: boolean }) {
   const layout = layoutForControls(settings.bass, settings.controls.map((c) => c.control));
   const title = plateTitle(settings);
   const given = new Map(settings.controls.map((c) => [norm(c.control), c]));
@@ -45,40 +50,32 @@ export function BassPlate({ settings, showWhy, best }: { settings: BassSettings;
   ];
 
   return (
-    <div className="overflow-x-auto">
-      <div
-        className="inline-flex min-w-full flex-col gap-3 rounded-[28px] border border-black/40 px-8 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,.7),0_2px_6px_rgba(0,0,0,.25)]"
-        style={{ background: "repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 3px),linear-gradient(#e4e6e9,#a9adb2)" }}
-      >
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="text-[13px] font-semibold uppercase tracking-[0.16em] text-[#1f2226]">{title}</span>
-          {best && <span className="rounded-full bg-[#0f2236] px-2 py-0.5 text-[11px] font-semibold text-[#bfe9ff]">Best match</span>}
-          {settings.fit && <span className="text-[13px] text-[#3b3f45]">{settings.fit}</span>}
-        </div>
-        <div className="flex flex-wrap items-start gap-x-10 gap-y-4">
-          {rows.map(({ lc, c, name }) => (
-            <div key={name} className="flex flex-col items-center gap-1" title={c?.why}>
-              {lc?.kind === "selector" || c?.position ? (
-                <Selector labels={lc?.labels ?? Array.from({ length: Math.max(3, c?.position ?? 0) }, (_, i) => `${i + 1}`)} value={c?.position} />
-              ) : c?.knob || lc?.kind === "knob" ? (
-                <GBKnob knob={c?.knob} tick="#6d7178" />
-              ) : null}
-              <span className="text-[12px] text-[#2b2e33]">{name}</span>
-              <Reading value={c?.position ? lc?.labels?.[c.position - 1] ?? `pos ${c.position}` : c?.knob ? tenLabel(c.knob) : c?.value ?? "—"} src={c?.source} />
+    <div className="tj-plate">
+      <span className="tj-plate-title">{title}</span>
+      {settings.fit && <p className="tj-note">{settings.fit}</p>}
+      <div className="tj-plate-controls">
+        {rows.map(({ lc, c, name }) => (
+          <div key={name} className="tj-plate-control" title={c?.why}>
+            {lc?.kind === "selector" || c?.position ? (
+              <Selector labels={lc?.labels ?? Array.from({ length: Math.max(3, c?.position ?? 0) }, (_, i) => `${i + 1}`)} value={c?.position} />
+            ) : c?.knob || lc?.kind === "knob" ? (
+              <GBKnob knob={c?.knob} tick="currentColor" />
+            ) : null}
+            <span className="tj-knob-name">{name}</span>
+            <Reading value={c?.position ? lc?.labels?.[c.position - 1] ?? `pos ${c.position}` : c?.knob ? tenLabel(c.knob) : c?.value ?? "—"} src={c?.source} />
+          </div>
+        ))}
+      </div>
+      {showWhy && settings.controls.some((c) => c.why) && (
+        <dl className="tj-plate-why">
+          {rows.filter(({ c }) => c?.why).map(({ c, name }) => (
+            <div key={name}>
+              <dt className="tj-knob-name">{name}</dt>
+              <dd>{c!.why}</dd>
             </div>
           ))}
-        </div>
-        {showWhy && settings.controls.some((c) => c.why) && (
-          <dl className="grid gap-x-6 gap-y-1 border-t border-black/15 pt-2 text-[13px] md:grid-cols-2">
-            {rows.filter(({ c }) => c?.why).map(({ c, name }) => (
-              <div key={name} className="flex gap-2">
-                <dt className="w-28 shrink-0 font-medium text-[#0b2a4a]">{name}</dt>
-                <dd className="text-[#2b2e33]">{c!.why}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-      </div>
+        </dl>
+      )}
     </div>
   );
 }

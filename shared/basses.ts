@@ -14,6 +14,8 @@ export interface BassControl {
 export interface BassLayout {
   match: RegExp;
   label: string;
+  /** Tab label for the user's own bass with this layout. */
+  short: string;
   controls: BassControl[];
   note?: string;
 }
@@ -25,6 +27,7 @@ export const BASS_LAYOUTS: BassLayout[] = [
   {
     match: /stingray|music\s*man|\bray\d/i,
     label: "StingRay HH",
+    short: "Stingray",
     // The user's own bass: three knobs and a 3-way switch (per the user; knob labels assumed).
     controls: [
       { name: "Volume", kind: "knob", hint: "0–10" },
@@ -38,6 +41,7 @@ export const BASS_LAYOUTS: BassLayout[] = [
     // P/J must come before plain P.
     match: /(precision|p\s*bass).*(p\s*\/\s*j|single-coil|bridge)|p\s*\/\s*j/i,
     label: "P/J",
+    short: "P-Bass (rounds)",
     controls: [
       { name: "P volume", kind: "knob", hint: "neck (split-coil) pickup level, 0–10" },
       { name: "J volume", kind: "knob", hint: "bridge (single-coil) pickup level, 0–10" },
@@ -48,6 +52,7 @@ export const BASS_LAYOUTS: BassLayout[] = [
   {
     match: /jazz|j\s*bass/i,
     label: "Jazz",
+    short: "Jazz Bass",
     controls: [
       { name: "Neck volume", kind: "knob", hint: "0–10" },
       { name: "Bridge volume", kind: "knob", hint: "0–10" },
@@ -57,6 +62,7 @@ export const BASS_LAYOUTS: BassLayout[] = [
   {
     match: /precision|p\s*bass/i,
     label: "Precision",
+    short: "P-Bass (flats)",
     controls: [
       { name: "Volume", kind: "knob", hint: "0–10" },
       { name: "Tone", kind: "knob", hint: PASSIVE_TONE },

@@ -1049,7 +1049,9 @@
 
 .tj-tabs {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
   gap: 2px;
   width: 100%;
   height: auto;
@@ -1065,7 +1067,7 @@
   height: auto;
   min-height: 26px;
   padding: 0 10px;
-  white-space: normal;
+  white-space: nowrap;
   text-align: left;
   border: 1px solid var(--tab-border);
   border-bottom: 0;
@@ -1105,9 +1107,62 @@
 }
 
 .tj-bass-setup {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
-  align-items: start;
+  align-items: flex-start;
+}
+
+.tj-plate {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--m-pad);
+  background: var(--muted);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+.tj-plate-title {
+  font: var(--label-font);
+  text-transform: var(--label-transform);
+  letter-spacing: var(--label-tracking);
+}
+
+.tj-plate-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 28px;
+  padding-top: 8px;
+  border-top: 1px dotted var(--m-dots-line);
+  color: var(--muted-foreground);
+}
+
+.tj-plate-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.tj-plate-why {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px dotted var(--m-dots-line);
+  font-size: var(--meta-size);
+}
+
+.tj-plate-why div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 8px;
+}
+
+.tj-plate-why dd {
+  margin: 0;
 }
 
 .tj-fit {
@@ -1119,14 +1174,14 @@
   overflow: visible;
 }
 
-@media (min-width: 900px) {
-  .tj-bass-setup {
-    grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
-  }
+.tj-bass-figure {
+  flex: 1 1 220px;
+  min-width: 0;
+  max-width: 320px;
 }
 
-.tj-bass-figure,
 .tj-bass-plate {
+  flex: 999 1 280px;
   min-width: 0;
 }
 

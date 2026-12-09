@@ -3,7 +3,7 @@ import type { ToneResult } from "../../../shared/types";
 import { layoutForControls } from "../../../shared/basses";
 import { splitTone } from "../../../shared/garageband";
 import { GarageBandAmpPanel } from "./GarageBandAmp";
-import { BassPlate, plateTitle } from "./BassPlate";
+import { BassPlate, plateTitle, tabTitle } from "./BassPlate";
 import { BassIllustration } from "./BassIllustration";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { formatKnob, knobRange, type Knob } from "../../../shared/knob";
@@ -159,8 +159,8 @@ export function ToneCard({
               tabs={
                 <TabsList className="tj-tabs" aria-label="Your basses">
                   {basses.map((b, i) => (
-                    <TabsTrigger key={i} value={i} className="tj-tab">
-                      {plateTitle(b)}
+                    <TabsTrigger key={i} value={i} className="tj-tab" title={plateTitle(b)}>
+                      {tabTitle(b)}
                       {i === 0 && <span className="tj-best">Best</span>}
                     </TabsTrigger>
                   ))}
@@ -176,7 +176,7 @@ export function ToneCard({
                       settings={b}
                     />
                     <div className="tj-bass-plate">
-                      <BassPlate settings={b} showWhy={showWhy} best={i === 0} />
+                      <BassPlate settings={b} showWhy={showWhy} />
                     </div>
                   </div>
                 </TabsContent>

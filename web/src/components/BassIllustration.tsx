@@ -39,6 +39,9 @@ function kindOf(layout?: string): Kind {
 const STRINGS = [64, 78, 92, 106];
 const GAUGE = [2.5, 2.1, 1.75, 1.45];
 const BRIDGE_X = 318;
+/** Drawing is laid out in 0–170; the frame shows extra body above and below it so it isn't a letterbox. */
+const VIEW_Y = -40;
+const VIEW_H = 250;
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 
@@ -379,12 +382,12 @@ export function BassIllustration({ layout, settings, className }: { layout?: str
   return (
     <figure className={cn("flex flex-col gap-2", className)}>
       <div className="relative overflow-hidden rounded-lg ring-1 ring-black/40">
-        <svg viewBox="0 0 400 170" role="img" aria-label={`${layout ?? "Bass"}, ${finish.name}`} className="block h-auto w-full">
+        <svg viewBox={`0 ${VIEW_Y} 400 ${VIEW_H}`} role="img" aria-label={`${layout ?? "Bass"}, ${finish.name}`} className="block h-auto w-full">
           <Defs id={id} finish={finish} />
-          <rect width="400" height="170" fill={`url(#${id}-${finish.body})`} />
+          <rect y={VIEW_Y} width="400" height={VIEW_H} fill={`url(#${id}-${finish.body})`} />
           <Body id={id} kind={kind} finish={finish} pickups={pickups} settings={settings} />
-          <rect width="400" height="170" fill={`url(#${id}-coat)`} pointerEvents="none" />
-          <rect width="400" height="170" fill={`url(#${id}-vignette)`} pointerEvents="none" />
+          <rect y={VIEW_Y} width="400" height={VIEW_H} fill={`url(#${id}-coat)`} pointerEvents="none" />
+          <rect y={VIEW_Y} width="400" height={VIEW_H} fill={`url(#${id}-vignette)`} pointerEvents="none" />
         </svg>
         {config && (
           <span className="absolute top-2 left-2 rounded-md bg-black/65 px-1.5 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-white backdrop-blur-sm">
