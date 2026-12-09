@@ -1,0 +1,263 @@
+/* Studio: the neutral interface. Rounded, grey, no pixel art. Every token set explicitly. */
+
+[data-theme="studio"] {
+  color-scheme: light;
+
+  /* type */
+  --tj-sans: "Geist Variable", sans-serif;
+  --tj-heading: "Geist Variable", sans-serif;
+  --tj-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --label-font: 700 11px/14px var(--tj-sans);
+  --label-transform: uppercase;
+  --label-tracking: 0.04em;
+  --body-size: 14px;
+  --body-line: 20px;
+  --meta-size: 13px;
+  --value-font: 700 13px/16px var(--tj-mono);
+  --value-font-lg: 700 17px/20px var(--tj-mono);
+  --band-font: 700 20px/28px var(--tj-heading);
+  --band-transform: none;
+  --radius: 0.5rem;
+
+  /* layout */
+  --shell-w: 1180px;
+  --aside-w: 300px;
+  --col-pad: 0;
+  --col-gap: 16px;
+  --band-h: 32px;
+  --strip-h: 20px;
+  --btn-h: 28px;
+  --field-h: 30px;
+  --m-head-h: 36px;
+  --m-foot-h: 34px;
+  --m-pad: 12px;
+  --m-radius: 0.5rem;
+  --m-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --m-icon-display: none;
+  --thumb: 56px;
+  --thumb-mat: 0;
+
+  /* palette */
+  --background: #fafafa;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f0f0f0;
+  --secondary-foreground: #171717;
+  --muted: #f0f0f0;
+  --muted-foreground: #5c5c5c;
+  --accent: #f0f0f0;
+  --accent-foreground: #171717;
+  --destructive: #b3261e;
+  --border: #d4d4d4;
+  --input: #a3a3a3;
+  --ring: #525252;
+
+  /* page */
+  --page-bg: #fafafa;
+  --col-bg: transparent;
+  --masthead-bg: #ffffff;
+  --masthead-fg: #171717;
+  --masthead-dim: #5c5c5c;
+  --masthead-rule: 1px solid #d4d4d4;
+  --mark-on: transparent;
+  --mark-off: transparent;
+  --nav-bg: #ffffff;
+  --nav-rule: 1px solid #d4d4d4;
+  --nav-sep: #d4d4d4;
+  --footer-bg: #f0f0f0;
+  --footer-fg: #5c5c5c;
+
+  /* buttons and fields */
+  --btn-bg: #ffffff;
+  --btn-fg: #171717;
+  --btn-border: #d4d4d4;
+  --btn-ico-bg: #f0f0f0;
+  --btn-ico-line: #d4d4d4;
+  --btn-hi: transparent;
+  --btn-active-bg: #171717;
+  --btn-active-fg: #fafafa;
+  --btn-active-border: #171717;
+  --btn-on-bg: #f0f0f0;
+  --btn-on-fg: #171717;
+  --btn-on-border: #171717;
+  --field-bg: #ffffff;
+
+  /* band */
+  --band-ink: #171717;
+  --band-bg: transparent;
+  --count-bg: #f0f0f0;
+  --count-fg: #171717;
+
+  /* module */
+  --m-border: #d4d4d4;
+  --m-frame: transparent;
+  --m-frame-in: transparent;
+  --m-head-bg: #ffffff;
+  --m-head-fg: #171717;
+  --m-head-dim: #5c5c5c;
+  --m-head-top: transparent;
+  --m-head-hi: transparent;
+  --m-head-line: #e5e5e5;
+  --m-icon-bg: transparent;
+  --m-icon-line: #d4d4d4;
+  --m-num-bg: #171717;
+  --m-num-fg: #fafafa;
+  --m-body-bg: #ffffff;
+  --m-body-fg: #171717;
+  --m-link: #171717;
+  --m-foot-bg: #f7f7f7;
+  --m-foot-fg: #5c5c5c;
+  --m-foot-line: #e5e5e5;
+  --m-strip-bg: #f0f0f0;
+  --m-strip-fg: #171717;
+  --m-blush-bg: #f7f7f7;
+  --m-blush-fg: #171717;
+  --m-blush-line: #e5e5e5;
+  --m-dots-line: #d4d4d4;
+
+  /* pieces */
+  --tabs-bg: #f0f0f0;
+  --tab-bg: transparent;
+  --tab-fg: #5c5c5c;
+  --tab-on-bg: #ffffff;
+  --tab-on-fg: #171717;
+  --tab-border: #d4d4d4;
+  --tag-bg: #f0f0f0;
+  --tag-fg: #171717;
+  --thumb-bg: #f0f0f0;
+  --thumb-fg: #171717;
+  --thumb-border: 1px solid #d4d4d4;
+  --cell-bg: #ffffff;
+  --cell-line: #d4d4d4;
+  --cell-dim: #5c5c5c;
+  --cell-fg: #171717;
+  --meter-on: #e28908;
+  --meter-off: #e5e5e5;
+  --warning-bg: #fbf6e8;
+  --warning-fg: #633806;
+  --warning-border: #e0c27a;
+  --warning-head-bg: #e0c27a;
+  --warning-head-fg: #3a2306;
+  --documented-bg: #e5f6ec;
+  --documented-fg: #0e3b22;
+  --best-bg: #171717;
+  --best-fg: #fafafa;
+}
+
+[data-theme="studio"] .tj-mark {
+  display: none;
+}
+
+[data-theme="studio"].dark {
+  color-scheme: dark;
+
+  --background: #171717;
+  --foreground: #f5f5f5;
+  --card: #262626;
+  --card-foreground: #f5f5f5;
+  --popover: #262626;
+  --popover-foreground: #f5f5f5;
+  --primary: #ededed;
+  --primary-foreground: #171717;
+  --secondary: #333333;
+  --secondary-foreground: #f5f5f5;
+  --muted: #333333;
+  --muted-foreground: #b5b5b5;
+  --accent: #333333;
+  --accent-foreground: #f5f5f5;
+  --destructive: #ff8a8a;
+  --border: #404040;
+  --input: #525252;
+  --ring: #a3a3a3;
+
+  --page-bg: #171717;
+  --col-bg: transparent;
+  --masthead-bg: #1f1f1f;
+  --masthead-fg: #f5f5f5;
+  --masthead-dim: #b5b5b5;
+  --masthead-rule: 1px solid #404040;
+  --mark-on: transparent;
+  --mark-off: transparent;
+  --nav-bg: #1f1f1f;
+  --nav-rule: 1px solid #404040;
+  --nav-sep: #404040;
+  --footer-bg: #1f1f1f;
+  --footer-fg: #b5b5b5;
+
+  --btn-bg: #262626;
+  --btn-fg: #f5f5f5;
+  --btn-border: #404040;
+  --btn-ico-bg: #333333;
+  --btn-ico-line: #404040;
+  --btn-hi: transparent;
+  --btn-active-bg: #ededed;
+  --btn-active-fg: #171717;
+  --btn-active-border: #ededed;
+  --btn-on-bg: #333333;
+  --btn-on-fg: #f5f5f5;
+  --btn-on-border: #ededed;
+  --field-bg: #171717;
+
+  --band-ink: #f5f5f5;
+  --band-bg: transparent;
+  --count-bg: #333333;
+  --count-fg: #f5f5f5;
+
+  --m-border: #404040;
+  --m-frame: transparent;
+  --m-frame-in: transparent;
+  --m-head-bg: #262626;
+  --m-head-fg: #f5f5f5;
+  --m-head-dim: #b5b5b5;
+  --m-head-top: transparent;
+  --m-head-hi: transparent;
+  --m-head-line: #333333;
+  --m-icon-bg: transparent;
+  --m-icon-line: #404040;
+  --m-num-bg: #ededed;
+  --m-num-fg: #171717;
+  --m-body-bg: #262626;
+  --m-body-fg: #f5f5f5;
+  --m-link: #f5f5f5;
+  --m-foot-bg: #1f1f1f;
+  --m-foot-fg: #b5b5b5;
+  --m-foot-line: #333333;
+  --m-strip-bg: #333333;
+  --m-strip-fg: #f5f5f5;
+  --m-blush-bg: #1f1f1f;
+  --m-blush-fg: #f5f5f5;
+  --m-blush-line: #333333;
+  --m-dots-line: #404040;
+
+  --tabs-bg: #1f1f1f;
+  --tab-bg: transparent;
+  --tab-fg: #b5b5b5;
+  --tab-on-bg: #262626;
+  --tab-on-fg: #f5f5f5;
+  --tab-border: #404040;
+  --tag-bg: #333333;
+  --tag-fg: #f5f5f5;
+  --thumb-bg: #333333;
+  --thumb-fg: #f5f5f5;
+  --thumb-border: 1px solid #404040;
+  --cell-bg: #171717;
+  --cell-line: #404040;
+  --cell-dim: #b5b5b5;
+  --cell-fg: #f5f5f5;
+  --meter-on: #f5a524;
+  --meter-off: #404040;
+  --warning-bg: #3a2e14;
+  --warning-fg: #f8e7c4;
+  --warning-border: #c4a15a;
+  --warning-head-bg: #c4a15a;
+  --warning-head-fg: #2b1f05;
+  --documented-bg: #143528;
+  --documented-fg: #c8f5d8;
+  --best-bg: #ededed;
+  --best-fg: #171717;
+}

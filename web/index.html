@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        var themes = { kaliber: 1, "signal-index": 1, studio: 1, "heavy-metal": 1 };
+        var theme = "kaliber";
+        var dark = false;
+        try {
+          var prefs = JSON.parse(localStorage.getItem("tone-jones:prefs") || "{}");
+          if (themes[prefs.theme]) theme = prefs.theme;
+          if (prefs.dark === true) dark = true;
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tone Jones</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

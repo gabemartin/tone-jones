@@ -1,0 +1,73 @@
+import type { ReactNode } from "react";
+import { HeadstockMark } from "@/themes/HeadstockMark";
+import { PixelIcon } from "@/components/PixelIcon";
+import { PrefsBar, ThemeSelect, type Prefs } from "./prefs";
+
+export type Page = "library" | "song" | "canvas";
+
+const PAGE_LINE: Record<Page, string> = {
+  library: "Tone library - every saved tone, with the bass and the settings to dial it in",
+  song: "Setup sheet - bass, interface and amp, step by step",
+  canvas: "Canvas - fixtures from disk, no API calls",
+};
+
+export function AppChrome({
+  prefs,
+  set,
+  page,
+  children,
+}: {
+  prefs: Prefs;
+  set: (p: Partial<Prefs>) => void;
+  page: Page;
+  children: ReactNode;
+}) {
+  return (
+    <div className="tj-app">
+      <header className="tj-masthead">
+        <div className="tj-shell tj-masthead-inner">
+          <a className="tj-wordmark" href="#/">
+            <HeadstockMark />
+            <span className="tj-wordmark-text">
+              <span className="tj-wordmark-title">Tone Jones - the good tone provider</span>
+              <span className="tj-wordmark-sub">a.k.a. the bassist's lunchbox. Bass, interface and amp settings for your own gear.</span>
+            </span>
+          </a>
+          <span className="tj-masthead-right">
+            <span className="tj-masthead-note">Saved on this machine</span>
+            <span className="tj-masthead-note">No account, no cloud</span>
+          </span>
+        </div>
+      </header>
+
+      <nav className="tj-nav" aria-label="Pages and display">
+        <div className="tj-shell tj-nav-inner">
+          <div className="tj-nav-group">
+            <a className="tj-nav-btn" href="#/" aria-current={page !== "canvas" ? "page" : undefined}>
+              <span className="tj-nav-ico"><PixelIcon name="note" /></span>
+              <span>Library</span>
+            </a>
+            <a className="tj-nav-btn" href="#/canvas" aria-current={page === "canvas" ? "page" : undefined}>
+              <span className="tj-nav-ico"><PixelIcon name="pin" /></span>
+              <span>Canvas</span>
+            </a>
+          </div>
+          <span className="tj-nav-sep" aria-hidden="true" />
+          <PrefsBar prefs={prefs} set={set} />
+          <ThemeSelect prefs={prefs} set={set} />
+        </div>
+        <div className="tj-shell tj-subbar">
+          <p className="tj-subbar-line">{PAGE_LINE[page]}</p>
+        </div>
+      </nav>
+
+      <main className="tj-shell tj-main">{children}</main>
+
+      <footer className="tj-footer">
+        <div className="tj-shell">
+          Tone Jones keeps every result and image in <code>.cache/</code> on this computer. Settings marked documented cite a source; everything else is a starting point to adjust by ear.
+        </div>
+      </footer>
+    </div>
+  );
+}

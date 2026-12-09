@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/source-sans-3";
+@import "@fontsource-variable/source-serif-4";
+@import "@fontsource/metal-mania/400.css";
+@import "@fontsource/barlow-condensed/500.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "./themes/contract.css";
+@import "./themes/kaliber.css";
+@import "./themes/signal-index.css";
+@import "./themes/studio.css";
+@import "./themes/heavy-metal.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--tj-heading);
+  --font-sans: var(--tj-sans);
+  --font-mono: var(--tj-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+.context-editor .ProseMirror {
+  min-height: 12rem;
+  max-height: 60vh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  padding: 0.5rem 0.75rem;
+  outline: none;
+}
+.context-editor .ProseMirror p { margin: 0.4em 0; }
+.context-editor .ProseMirror h1 { font-size: 1.5rem; font-weight: 700; margin: 0.6em 0 0.3em; }
+.context-editor .ProseMirror h2 { font-size: 1.25rem; font-weight: 600; margin: 0.6em 0 0.3em; }
+.context-editor .ProseMirror h3 { font-size: 1.1rem; font-weight: 600; margin: 0.5em 0 0.25em; }
+.context-editor .ProseMirror ul { list-style: disc; padding-left: 1.25rem; }
+.context-editor .ProseMirror ol { list-style: decimal; padding-left: 1.25rem; }
+.context-editor .ProseMirror blockquote { border-left: 2px solid var(--border); padding-left: 0.75rem; color: var(--muted-foreground); }
+.context-editor .ProseMirror a { text-decoration: underline; text-underline-offset: 2px; }
+.context-editor .ProseMirror pre { background: var(--muted); padding: 0.5rem 0.75rem; border-radius: 0.375rem; overflow-x: auto; }
+.context-editor .ProseMirror code { font-family: ui-monospace, monospace; font-size: 0.9em; }
+.context-editor .ProseMirror img { max-width: 100%; height: auto; border-radius: 0.375rem; }
+.context-editor .ProseMirror img[data-failed] { width: auto; max-width: max-content; opacity: 0.45; outline: 1px dashed var(--muted-foreground); outline-offset: 2px; }
+.context-editor .ProseMirror table { border-collapse: collapse; width: 100%; margin: 0.5rem 0; }
+.context-editor .ProseMirror th,
+.context-editor .ProseMirror td { border: 1px solid var(--border); padding: 0.25rem 0.5rem; vertical-align: top; }
+.context-editor .ProseMirror p.is-editor-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--muted-foreground);
+}

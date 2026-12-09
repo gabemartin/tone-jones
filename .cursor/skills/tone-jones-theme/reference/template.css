@@ -1,0 +1,347 @@
+/*
+  THEME_LABEL. One line on the sources this look is measured from.
+
+  Copy to web/src/themes/THEME_ID.css, replace THEME_ID / THEME_LABEL, fill every
+  token. Lines marked SIZE are set once in the base block; every other token is a
+  color and must also be set in the .dark block. Delete nothing you have not decided.
+*/
+
+/* Optional: pixel or display face with integer metrics. See kaliber.css "Silkscreen Grid".
+@font-face {
+  font-family: "THEME Pixel";
+  src: url("../../../node_modules/@fontsource/<name>/files/<file>.woff2") format("woff2");
+  ascent-override: 100%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+*/
+
+[data-theme="THEME_ID"] {
+  color-scheme: light;
+
+  /* type (SIZE) */
+  --tj-sans: Tahoma, Verdana, sans-serif;            /* body copy; a text face */
+  --tj-heading: var(--tj-sans);                      /* entry titles */
+  --tj-mono: ui-monospace, Menlo, monospace;         /* knob values */
+  --label-font: 700 11px/14px var(--tj-sans);        /* module titles, strips, tags, cells, nav buttons */
+  --label-transform: uppercase;
+  --label-tracking: 0.06em;
+  --body-size: 13px;
+  --body-line: 18px;
+  --meta-size: 12px;
+  --value-font: 700 12px/16px var(--tj-mono);        /* "10 / 10" in cells */
+  --value-font-lg: 700 17px/20px var(--tj-mono);     /* knob readings on the sheet */
+  --band-font: 700 22px/28px var(--tj-heading);      /* column headings */
+  --band-transform: none;
+  --radius: 0;
+
+  /* layout (SIZE) */
+  --shell-w: 1180px;
+  --aside-w: 300px;
+  --col-pad: 0;
+  --col-gap: 12px;
+  --band-h: 32px;
+  --strip-h: 20px;
+  --btn-h: 26px;
+  --field-h: 28px;
+  --m-head-h: 26px;
+  --m-foot-h: 30px;
+  --m-pad: 8px;
+  --m-radius: 0;
+  --m-shadow: none;
+  --m-icon-display: inline-grid;                     /* none to hide the pixel icons */
+  --thumb: 56px;
+  --thumb-mat: 0;
+
+  /* shadcn palette (used by dialog, badges, defaults) */
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #1a1a1a;
+  --primary-foreground: #ffffff;
+  --secondary: #efefef;
+  --secondary-foreground: #1a1a1a;
+  --muted: #efefef;
+  --muted-foreground: #555555;
+  --accent: #efefef;
+  --accent-foreground: #1a1a1a;
+  --destructive: #a43030;
+  --border: #c8c8c8;
+  --input: #9a9a9a;
+  --ring: #d97706;                                    /* focus ring: visible on page and module bodies */
+
+  /* page */
+  --page-bg: #e9e9e9;
+  --col-bg: transparent;
+  --masthead-bg: #1a1a1a;
+  --masthead-fg: #ffffff;
+  --masthead-dim: #bdbdbd;
+  --masthead-rule: 0;
+  --mark-on: #ffffff;                                 /* logo bright dots; hide with .tj-mark { display: none } */
+  --mark-off: #5a5a5a;
+  --nav-bg: #f4f4f4;
+  --nav-rule: 1px solid #c8c8c8;
+  --nav-sep: #9a9a9a;
+  --footer-bg: #e0e0e0;
+  --footer-fg: #333333;
+
+  /* buttons and fields */
+  --btn-bg: #333333;
+  --btn-fg: #ffffff;
+  --btn-border: #000000;
+  --btn-hi: #5a5a5a;                                  /* 1px highlight inside the top edge */
+  --btn-ico-bg: #262626;
+  --btn-ico-line: #5a5a5a;
+  --btn-active-bg: #d97706;                           /* current page, Find tone */
+  --btn-active-fg: #1a1200;
+  --btn-active-border: #8a4b00;
+  --btn-on-bg: #ffffff;                               /* pressed toggles */
+  --btn-on-fg: #1a1a1a;
+  --btn-on-border: #333333;
+  --field-bg: #ffffff;
+
+  /* band */
+  --band-ink: #1a1a1a;
+  --band-bg: transparent;
+  --count-bg: #ffffff;
+  --count-fg: #1a1a1a;
+
+  /* module: default (olive) tone */
+  --m-border: #333333;
+  --m-frame: #ffffff;
+  --m-frame-in: #d0d0d0;
+  --m-head-bg: #333333;
+  --m-head-fg: #ffffff;
+  --m-head-dim: #d6d6d6;
+  --m-head-top: #000000;
+  --m-head-hi: #5a5a5a;
+  --m-head-line: #000000;
+  --m-icon-bg: #262626;
+  --m-icon-line: #5a5a5a;
+  --m-num-bg: #000000;
+  --m-num-fg: #ffffff;
+  --m-body-bg: #ffffff;
+  --m-body-fg: #1a1a1a;
+  --m-link: #b00020;
+  --m-foot-bg: #efefef;
+  --m-foot-fg: #333333;
+  --m-foot-line: #c8c8c8;
+  --m-strip-bg: #555555;
+  --m-strip-fg: #ffffff;
+  --m-blush-bg: #f5f5f5;
+  --m-blush-fg: #1a1a1a;
+  --m-blush-line: #d0d0d0;
+  --m-dots-line: #c8c8c8;
+
+  /* pieces */
+  --tabs-bg: #efefef;
+  --tab-bg: #555555;
+  --tab-fg: #ffffff;
+  --tab-on-bg: #ffffff;
+  --tab-on-fg: #1a1a1a;
+  --tab-border: #333333;
+  --tag-bg: #333333;
+  --tag-fg: #ffffff;
+  --thumb-bg: #ffffff;
+  --thumb-fg: #1a1a1a;
+  --thumb-border: 1px solid #333333;
+  --cell-bg: #ffffff;
+  --cell-line: #c8c8c8;
+  --cell-dim: #555555;
+  --cell-fg: #1a1a1a;
+  --meter-on: #d97706;
+  --meter-off: #d0d0d0;
+  --warning-bg: #fff4df;
+  --warning-fg: #5b3a0a;
+  --warning-border: #d9a65c;
+  --warning-head-bg: #d97706;
+  --warning-head-fg: #1a1200;
+  --documented-bg: #e3efd0;
+  --documented-fg: #2f4a1a;
+  --best-bg: #d97706;
+  --best-fg: #1a1200;
+}
+
+/* rose tone: finder column and song column. Omit tokens that should match olive. */
+[data-theme="THEME_ID"] [data-tone="rose"],
+[data-theme="THEME_ID"] .tj-module[data-tone="rose"] {
+  --band-ink: #7a1f1f;
+  --m-border: #7a1f1f;
+  --m-head-bg: #7a1f1f;
+  --m-head-fg: #ffffff;
+  --m-head-dim: #f0d0d0;
+  --m-head-top: #3b0f0f;
+  --m-head-hi: #9a4a4a;
+  --m-head-line: #3b0f0f;
+  --m-icon-bg: #641a1a;
+  --m-icon-line: #9a4a4a;
+  --m-strip-bg: #7a1f1f;
+  --m-strip-fg: #ffffff;
+  --m-blush-bg: #f8e8e8;
+  --m-blush-fg: #3b0f0f;
+  --m-blush-line: #e6c8c8;
+  --m-foot-bg: #f3e4e4;
+  --m-foot-fg: #3b0f0f;
+  --m-foot-line: #e6c8c8;
+  --tag-bg: #7a1f1f;
+  --tag-fg: #ffffff;
+  --cell-dim: #641a1a;
+  --meter-off: #e6c8c8;
+}
+
+/* ---------- dark: a second palette with the same hierarchy ---------- */
+
+[data-theme="THEME_ID"].dark {
+  color-scheme: dark;
+
+  --background: #161616;
+  --foreground: #ededed;
+  --card: #1f1f1f;
+  --card-foreground: #ededed;
+  --popover: #1f1f1f;
+  --popover-foreground: #ededed;
+  --primary: #ededed;
+  --primary-foreground: #161616;
+  --secondary: #2a2a2a;
+  --secondary-foreground: #ededed;
+  --muted: #2a2a2a;
+  --muted-foreground: #bdbdbd;
+  --accent: #2a2a2a;
+  --accent-foreground: #ededed;
+  --destructive: #ff8a8a;
+  --border: #4a4a4a;
+  --input: #7a7a7a;
+  --ring: #f5a524;
+
+  --page-bg: #0f0f0f;
+  --col-bg: transparent;
+  --masthead-bg: #000000;
+  --masthead-fg: #ededed;
+  --masthead-dim: #a3a3a3;
+  --masthead-rule: 0;
+  --mark-on: #ededed;
+  --mark-off: #4a4a4a;
+  --nav-bg: #161616;
+  --nav-rule: 1px solid #333333;
+  --nav-sep: #4a4a4a;
+  --footer-bg: #000000;
+  --footer-fg: #bdbdbd;
+
+  --btn-bg: #333333;
+  --btn-fg: #ffffff;
+  --btn-border: #000000;
+  --btn-hi: #5a5a5a;
+  --btn-ico-bg: #262626;
+  --btn-ico-line: #5a5a5a;
+  --btn-active-bg: #f5a524;
+  --btn-active-fg: #1a1200;
+  --btn-active-border: #8a4b00;
+  --btn-on-bg: #ededed;
+  --btn-on-fg: #161616;
+  --btn-on-border: #000000;
+  --field-bg: #0f0f0f;
+
+  --band-ink: #ededed;
+  --band-bg: transparent;
+  --count-bg: #0f0f0f;
+  --count-fg: #ededed;
+
+  --m-border: #000000;
+  --m-frame: #4a4a4a;
+  --m-frame-in: #2a2a2a;
+  --m-head-bg: #2e2e2e;
+  --m-head-fg: #ffffff;
+  --m-head-dim: #c9c9c9;
+  --m-head-top: #000000;
+  --m-head-hi: #4a4a4a;
+  --m-head-line: #000000;
+  --m-icon-bg: #262626;
+  --m-icon-line: #4a4a4a;
+  --m-num-bg: #ededed;
+  --m-num-fg: #161616;
+  --m-body-bg: #1f1f1f;
+  --m-body-fg: #ededed;
+  --m-link: #ff6b6b;
+  --m-foot-bg: #262626;
+  --m-foot-fg: #c9c9c9;
+  --m-foot-line: #333333;
+  --m-strip-bg: #3a3a3a;
+  --m-strip-fg: #ffffff;
+  --m-blush-bg: #2a2424;
+  --m-blush-fg: #f0e6e6;
+  --m-blush-line: #3a3030;
+  --m-dots-line: #4a4a4a;
+
+  --tabs-bg: #161616;
+  --tab-bg: #3a3a3a;
+  --tab-fg: #ffffff;
+  --tab-on-bg: #ededed;
+  --tab-on-fg: #161616;
+  --tab-border: #000000;
+  --tag-bg: #3a3a3a;
+  --tag-fg: #ffffff;
+  --thumb-bg: #ededed;
+  --thumb-fg: #161616;
+  --thumb-border: 1px solid #000000;
+  --cell-bg: #161616;
+  --cell-line: #333333;
+  --cell-dim: #bdbdbd;
+  --cell-fg: #ffffff;
+  --meter-on: #f5a524;
+  --meter-off: #333333;
+  --warning-bg: #3a2b12;
+  --warning-fg: #f6e3bf;
+  --warning-border: #8a6a2a;
+  --warning-head-bg: #f5a524;
+  --warning-head-fg: #1a1200;
+  --documented-bg: #2f4a1a;
+  --documented-fg: #dfeecb;
+  --best-bg: #f5a524;
+  --best-fg: #1a1200;
+}
+
+[data-theme="THEME_ID"].dark [data-tone="rose"],
+[data-theme="THEME_ID"].dark .tj-module[data-tone="rose"] {
+  --band-ink: #e89a9a;
+  --m-border: #000000;
+  --m-head-bg: #5a1f1f;
+  --m-head-fg: #ffffff;
+  --m-head-dim: #f0d0d0;
+  --m-head-top: #000000;
+  --m-head-hi: #7a3a3a;
+  --m-head-line: #000000;
+  --m-icon-bg: #4a1a1a;
+  --m-icon-line: #7a3a3a;
+  --m-strip-bg: #5a1f1f;
+  --m-strip-fg: #ffffff;
+  --m-blush-bg: #2a1a1a;
+  --m-blush-fg: #f6e2e2;
+  --m-blush-line: #4a2a2a;
+  --m-foot-bg: #2a1a1a;
+  --m-foot-fg: #f0d0d0;
+  --m-foot-line: #4a2a2a;
+  --tag-bg: #5a1f1f;
+  --tag-fg: #ffffff;
+  --cell-dim: #e8c0c0;
+  --meter-off: #4a2a2a;
+}
+
+/* ---------- character rules: only under [data-theme="THEME_ID"] ---------- */
+
+/* Logo: keep, recolor via --mark-on/--mark-off, or hide. */
+/* [data-theme="THEME_ID"] .tj-mark { display: none; } */
+
+/* Band treatment, e.g. a hard shadow for display type. */
+/* [data-theme="THEME_ID"] .tj-band-text { text-shadow: 2px 2px 0 #000; } */
+
+/* Module head texture, e.g. a steel gradient. Keep --m-head-fg readable over it. */
+/* [data-theme="THEME_ID"] .tj-module-head { background-image: linear-gradient(#444, #222); } */
+
+/* Tabs: square (default), or angled like Kaliber. */
+/* [data-theme="THEME_ID"] .tj-tab { clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 100%, 0 100%); border: 0; padding-right: 14px; } */
+
+/* shadcn buttons inside the app, if the default look does not fit. */
+/* [data-theme="THEME_ID"] [data-slot="button"] { border-radius: 0; font: var(--label-font); text-transform: uppercase; } */

@@ -1,0 +1,200 @@
+{
+  "request": {
+    "song": "Cool Cat",
+    "artist": "Queen",
+    "gear": {
+      "basses": [
+        "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+        "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+        "Fender Jazz Bass: two single-coil pickups",
+        "Sterling by Music Man StingRay: two humbuckers (HH)"
+      ],
+      "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+      "altAmp": "Roland DB-500"
+    }
+  },
+  "result": {
+    "song": "Cool Cat",
+    "artist": "Queen",
+    "tuning": "Standard (E A D G)",
+    "tuningSource": 7,
+    "summary": "Dry, punchy, mostly slapped P-bass (thumb thump with pops) over a drum machine and clean Telecaster, from Hot Space. John Deacon played every instrument except Freddie's electric piano.",
+    "caveat": "Inferred from sources — no documented signal chain exists for this track.",
+    "setup": {
+      "bestBass": "1. Fender Precision Bass (P pickup only, flatwounds): closest to Deacon's thumpy, dry P-bass. ",
+      "pickupsAndTone": "",
+      "dampingAndTechnique": ""
+    },
+    "quickDial": [
+      {
+        "section": "Interface",
+        "parameter": "Focusrite input",
+        "detail": "INST mode on · peaks −12 to −8 dBFS · green halo, never red",
+        "why": "Slap pops are sharp peaks, so you need headroom. Record clean, shape tone in the sim.",
+        "knob": {
+          "unit": "ten",
+          "from": 5,
+          "to": 7
+        }
+      },
+      {
+        "section": "Amp sim",
+        "parameter": "Model / cab",
+        "value": "SVT-style head → 8x10 or 4x12",
+        "detail": "Dynamic mic ~1\" off center + DI path",
+        "why": "Deacon used big stacks (Acoustic 370/371, Sunn 412L). A clean big-cab sound matches."
+      },
+      {
+        "section": "Amp sim",
+        "parameter": "Preamp gain",
+        "detail": "No grit",
+        "why": "Recorded tone is clean and defined.",
+        "knob": {
+          "unit": "ten",
+          "from": 3,
+          "to": 4
+        }
+      },
+      {
+        "section": "Amp sim",
+        "parameter": "Bass",
+        "why": "Thumb thump on the low strings. Flats are already warm.",
+        "knob": {
+          "unit": "ten",
+          "from": 6,
+          "to": 7
+        }
+      },
+      {
+        "section": "Amp sim",
+        "parameter": "Mid",
+        "why": "Slight scoop makes room for the pop and tames P-bass mid honk.",
+        "knob": {
+          "unit": "ten",
+          "from": 4,
+          "to": 5
+        },
+        "detail": "Mid frequency 500–800 Hz"
+      },
+      {
+        "section": "Amp sim",
+        "parameter": "Treble",
+        "detail": "Bright / HF switch off unless pops are dull",
+        "why": "Pops need top-end snap; flats and tone knob already carry some.",
+        "knob": {
+          "unit": "ten",
+          "from": 6,
+          "to": 7
+        }
+      },
+      {
+        "section": "Dynamics",
+        "parameter": "Compressor",
+        "value": "4:1 · atk 15–30 ms · rel 100–150 ms",
+        "detail": "3–5 dB gain reduction · one-knob: 10–11 o'clock",
+        "why": "Slow attack lets the slap transient through while evening out thumb vs pop."
+      },
+      {
+        "section": "Output",
+        "parameter": "Blend",
+        "value": "DI 60% / Amp 40%",
+        "detail": "Peak ≈ −6 dBFS",
+        "why": "DI keeps attack and low end tight; amp layer adds weight."
+      }
+    ],
+    "altAmp": {
+      "name": "Roland DB-500",
+      "caveat": "Approximation from the amp-sim settings — check knob labels on your unit.",
+      "rows": [
+        {
+          "parameter": "Bass",
+          "knob": {
+            "unit": "clock",
+            "from": 11,
+            "to": 1
+          }
+        },
+        {
+          "parameter": "Low Mid",
+          "knob": {
+            "unit": "clock",
+            "from": 10,
+            "to": 11
+          }
+        },
+        {
+          "parameter": "High Mid",
+          "knob": {
+            "unit": "clock",
+            "from": 12,
+            "to": 12
+          }
+        },
+        {
+          "parameter": "Treble",
+          "knob": {
+            "unit": "clock",
+            "from": 1,
+            "to": 2
+          }
+        },
+        {
+          "parameter": "Drive / Gain",
+          "value": "clean",
+          "knob": {
+            "unit": "clock",
+            "from": 9,
+            "to": 10
+          }
+        },
+        {
+          "parameter": "Compressor",
+          "value": "light, 3–5 dB",
+          "knob": {
+            "unit": "clock",
+            "from": 10,
+            "to": 11
+          }
+        },
+        {
+          "parameter": "Master",
+          "value": "To taste"
+        },
+        {
+          "parameter": "Out to Focusrite",
+          "value": "DI/XLR (+ mic'd cab for 60/40 blend)"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "title": "Why Queen's John Deacon is a true bass hero (MusicRadar)",
+        "url": "https://www.musicradar.com/news/queens-john-deacon-is-a-true-bass-hero"
+      },
+      {
+        "title": "John Deacon's Bass Tone (Bassox)",
+        "url": "https://www.bassox.com/john-deacon-bass-tone/"
+      },
+      {
+        "title": "Cool Cat (Queen song) / Hot Space (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Cool_Cat_(Queen_song)"
+      },
+      {
+        "title": "Hot Space - Queen Songs (queensongs.info)",
+        "url": "https://www.queensongs.info/album-data/queen/hot-space"
+      },
+      {
+        "title": "Cool Cat (TheAlmightyGuru)",
+        "url": "https://www.thealmightyguru.com/Wiki/index.php?title=Cool_Cat"
+      },
+      {
+        "title": "Any John Deacon (Queen) fans getting his sound with a Gallien Krueger rig? (TalkBass)",
+        "url": "https://www.talkbass.com/threads/any-john-deacon-queen-fans-getting-his-sound-with-a-gallien-krueger-rig.655774/"
+      },
+      {
+        "title": "TuneLit: Hot Space tunings (Cool Cat: E Standard, measured on the CD)",
+        "url": "https://tunelit.com/bands/queen/hot-space/"
+      }
+    ]
+  }
+}

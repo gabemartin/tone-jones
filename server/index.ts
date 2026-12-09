@@ -1,0 +1,210 @@
+import { mkdir } from "node:fs/promises";
+import express from "express";
+import Anthropic from "@anthropic-ai/sdk";
+import type { ToneRequest, ToneResult } from "../shared/types.js";
+import { deleteCached, getCached, listCached, putCached, seedFromFixtures, updateCached } from "./cache.js";
+import { contextBlocks } from "./context.js";
+import { searchImages } from "./images.js";
+import { anchor, complete, MAX_SEARCHES, prompt, SUBMIT_TOOL } from "./tone-spec.js";
+import { fetchImage, saveUpload, storeImage, UPLOAD_DIR } from "./uploads.js";
+
+const client = new Anthropic();
+const MODEL = "claude-sonnet-5-5";
+
+// USD per million tokens for claude-sonnet-5-5; web search is billed per search ($10 per 1,000).
+const PRICE = { input: 2, output: 10, cacheWrite: 2.5, cacheRead: 0.1, search: 0.01 };
+
+type Tally = { calls: number; input: number; output: number; cacheWrite: number; cacheRead: number; searches: number };
+const newTally = (): Tally => ({ calls: 0, input: 0, output: 0, cacheWrite: 0, cacheRead: 0, searches: 0 });
+
+function addUsage(t: Tally, u: Anthropic.Usage) {
+  t.calls++;
+  t.input += u.input_tokens;
+  t.output += u.output_tokens;
+  t.cacheWrite += u.cache_creation_input_tokens ?? 0;
+  t.cacheRead += u.cache_read_input_tokens ?? 0;
+  t.searches += u.server_tool_use?.web_search_requests ?? 0;
+}
+
+const costOf = (t: Tally) =>
+  (t.input * PRICE.input + t.output * PRICE.output + t.cacheWrite * PRICE.cacheWrite + t.cacheRead * PRICE.cacheRead) / 1e6 +
+  t.searches * PRICE.search;
+
+function logUsage(label: string, t: Tally) {
+  console.log(
+    `[usage] ${label}: ${t.calls} call(s), ${t.input} in / ${t.output} out tokens` +
+      (t.cacheWrite || t.cacheRead ? `, cache ${t.cacheWrite} write / ${t.cacheRead} read` : "") +
+      `, ${t.searches} search(es), $${costOf(t).toFixed(4)}`,
+  );
+}
+
+await seedFromFixtures();
+await mkdir(UPLOAD_DIR, { recursive: true });
+const app = express();
+app.use(express.json({ limit: "5mb" }));
+
+app.post(
+  "/api/uploads",
+  express.raw({ type: ["image/*", "application/octet-stream"], limit: "25mb" }),
+  async (req, res) => {
+    try {
+      res.json({ src: await saveUpload(req.body) });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : "Upload failed" });
+    }
+  },
+);
+app.use("/api/uploads", express.static(UPLOAD_DIR, { maxAge: "1y", immutable: true }));
+
+app.get("/api/tones", async (_req, res) => {
+  res.json(await listCached());
+});
+
+const findSubmit = (msg: Anthropic.Message) =>
+  msg.content.find((b): b is Anthropic.ToolUseBlock => b.type === "tool_use" && b.name === SUBMIT_TOOL.name);
+
+async function generate(
+  body: ToneRequest,
+  prev?: ToneResult,
+  kind: "new" | "refresh" | "context" = prev ? "refresh" : "new",
+): Promise<{ result?: ToneResult; stop_reason?: string | null; cost: number }> {
+  const label = `${kind} "${body.song}" by ${body.artist}`;
+  const tally = newTally();
+  try {
+    return await attempt(body, tally, prev);
+  } finally {
+    logUsage(label, tally);
+  }
+}
+
+async function attempt(body: ToneRequest, tally: Tally, prev?: ToneResult): Promise<{ result?: ToneResult; stop_reason?: string | null; cost: number }> {
+  const content: Anthropic.ContentBlockParam[] = [{ type: "text", text: prompt(body) }, ...(await contextBlocks(body.context))];
+  if (prev) content.push({ type: "text", text: anchor(prev) });
+  const messages: Anthropic.MessageParam[] = [{ role: "user", content }];
+  let msg = await client.messages.create({
+    model: MODEL,
+    max_tokens: 4096,
+    tools: [{ type: "web_search_20250305", name: "web_search", max_uses: MAX_SEARCHES }, SUBMIT_TOOL],
+    messages,
+  });
+  addUsage(tally, msg.usage);
+  let block = findSubmit(msg);
+  if (block && complete(block.input as ToneResult)) return { result: block.input as ToneResult, cost: costOf(tally) };
+  console.warn("incomplete tone attempt 1", msg.stop_reason, JSON.stringify(block?.input ?? msg.content.map((c) => c.type)).slice(0, 800));
+
+  // The model occasionally emits malformed tool input. Retry in the same conversation (keeping the
+  // research already done) with only the submit tool (no further searching).
+  messages.push({ role: "assistant", content: msg.content });
+  const fix = "Your submit_tone_settings input was malformed: `tuning` must be a non-empty string; `setup` must be an object with string fields bestBass, pickupsAndTone, dampingAndTechnique; `bassSettings` must be an array of objects, each with a `controls` array; `garageband` must be an object; `quickDial` and `sources` must be arrays of objects. Call submit_tone_settings again with valid JSON.";
+  messages.push({
+    role: "user",
+    content: block
+      ? [{ type: "tool_result", tool_use_id: block.id, is_error: true, content: fix }]
+      : fix,
+  });
+  msg = await client.messages.create({
+    model: MODEL,
+    max_tokens: 4096,
+    tools: [SUBMIT_TOOL],
+    messages,
+  });
+  addUsage(tally, msg.usage);
+  block = findSubmit(msg);
+  if (block && complete(block.input as ToneResult)) return { result: block.input as ToneResult, cost: costOf(tally) };
+  console.warn("incomplete tone attempt 2", msg.stop_reason, JSON.stringify(block?.input ?? msg.content.map((c) => c.type)).slice(0, 800));
+  return { stop_reason: msg.stop_reason, cost: costOf(tally) };
+}
+
+app.post("/api/tone", async (req, res) => {
+  const { refresh, ...body } = req.body as ToneRequest & { refresh?: boolean };
+  if (!body?.song || !body?.artist) {
+    res.status(400).json({ error: "song and artist are required" });
+    return;
+  }
+  const hit = await getCached(body);
+  const contextChanged = !!hit && (hit.request.context ?? "") !== (body.context ?? "");
+  if (hit && !refresh && !contextChanged) {
+    res.set("X-Cache", "HIT").json(hit.result);
+    return;
+  }
+  try {
+    const kind = !hit ? "new" : refresh ? "refresh" : "context";
+    const { result, stop_reason, cost } = await generate(body, hit?.result, kind);
+    res.set("X-Cost-USD", cost.toFixed(4));
+    if (!result) {
+      res.status(502).json({ error: "Model returned incomplete settings — try again", stop_reason });
+      return;
+    }
+    await putCached(body, result);
+    res.set("X-Cache", "MISS").json(result);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: err instanceof Error ? err.message : "Unknown error" });
+  }
+});
+
+app.get("/api/cache", async (_req, res) => {
+  res.json(await listCached());
+});
+
+app.delete("/api/cache/:key", async (req, res) => {
+  await deleteCached(req.params.key);
+  res.status(204).end();
+});
+
+app.get("/api/images/search", async (req, res) => {
+  const song = String(req.query.song ?? "").trim();
+  const artist = String(req.query.artist ?? "").trim();
+  if (!song || !artist) {
+    res.status(400).json({ error: "song and artist are required" });
+    return;
+  }
+  res.json(await searchImages(song, artist));
+});
+
+function oneKey(key: string | string[] | undefined) {
+  const value = Array.isArray(key) ? key[0] : key;
+  return value && /^[a-z0-9-]+$/.test(value) ? value : null;
+}
+
+app.put("/api/cache/:key/image", async (req, res) => {
+  const key = oneKey(req.params.key);
+  const url = typeof req.body?.url === "string" ? req.body.url.trim() : "";
+  if (!key) {
+    res.status(400).json({ error: "Invalid tone" });
+    return;
+  }
+  if (!url) {
+    res.status(400).json({ error: "url is required" });
+    return;
+  }
+  try {
+    const src = await storeImage(await fetchImage(url));
+    const source = typeof req.body?.source === "string" && req.body.source.trim() ? req.body.source.trim() : "URL";
+    const entry = await updateCached(key, { image: { src, source, sourceUrl: url } });
+    if (!entry) {
+      res.status(404).json({ error: "Tone not found" });
+      return;
+    }
+    res.json(entry);
+  } catch (err) {
+    res.status(400).json({ error: err instanceof Error ? err.message : "Could not save image" });
+  }
+});
+
+app.delete("/api/cache/:key/image", async (req, res) => {
+  const key = oneKey(req.params.key);
+  if (!key) {
+    res.status(400).json({ error: "Invalid tone" });
+    return;
+  }
+  const entry = await updateCached(key, { image: undefined });
+  if (!entry) {
+    res.status(404).json({ error: "Tone not found" });
+    return;
+  }
+  res.json(entry);
+});
+
+const port = Number(process.env.PORT ?? 8787);
+app.listen(port, () => console.log(`API on http://localhost:${port}`));
