@@ -75,7 +75,7 @@ function BassAmpDesignerModule({ tone, num, showWhy, knobStyle, ampView, onAmpVi
       {start && <PatchSteps start={start} plugin="Bass Amp Designer" last="Set the lit controls below." />}
       <SegmentedTabs label="Show Bass Amp Designer as" className="tj-amp-view" value={ampView} onChange={onAmpView} options={AMP_VIEWS} />
       {ampView === "list" ? (
-        <SettingsList rows={gbRows(gb)} showWhy={showWhy} />
+        <SettingsList rows={gbRows(gb)} knobStyle={knobStyle} showWhy={showWhy} />
       ) : (
         <FitWidth natural={1000}>
           <GarageBandAmpPanel gb={gb} showWhy={showWhy} />

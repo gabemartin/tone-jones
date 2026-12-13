@@ -167,7 +167,7 @@ export function gbRows(gb: GarageBandAmp): Row[] {
       group: geq,
       parameter: "Graphic EQ",
       value: gb.graphicEq.on ? ["On", gb.graphicEq.position].filter(Boolean).join(", ") : "Off",
-      bands: gb.graphicEq.on && gb.graphicEq.bands ? GB_EQ_BANDS.map((f, i) => ({ label: `${f} Hz`, value: fmtDb(gb.graphicEq!.bands![i]) })) : undefined,
+      bands: gb.graphicEq.on && gb.graphicEq.bands ? GB_EQ_BANDS.map((f, i) => ({ label: hz(f), value: fmtDb(gb.graphicEq!.bands![i]) })) : undefined,
       why: w.graphicEq,
       source: d.graphicEq,
     },
@@ -182,4 +182,5 @@ export function gbRows(gb: GarageBandAmp): Row[] {
   return rows.filter((r): r is Row => !!r);
 }
 
+const hz = (f: number) => (f >= 1000 ? `${+(f / 1000).toFixed(2)}k` : `${f}`);
 const fmtDb = (v?: number) => (v === undefined ? "0" : v > 0 ? `+${v}` : `${v}`);
