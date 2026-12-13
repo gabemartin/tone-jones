@@ -30,8 +30,8 @@ export function AppChrome({
           <a className="tj-wordmark" href="#/">
             <HeadstockMark />
             <span className="tj-wordmark-text">
-              <span className="tj-wordmark-title">Tone Jones - the good tone provider</span>
-              <span className="tj-wordmark-sub">a.k.a. the bassist's lunchbox. Bass, interface and amp settings for your own gear.</span>
+              <span className="tj-wordmark-title">Tone Jones</span>
+              <span className="tj-wordmark-sub">a.k.a. the good tone provider</span>
             </span>
           </a>
           <span className="tj-masthead-right">
