@@ -74,19 +74,27 @@ export function startingPatch(gb: GarageBandAmp): { patch: GBPatch; change: { me
   return { patch, change };
 }
 
-/** Settings on the instrument itself (tone knob, pickups) belong with the bass, not the amp. */
-const isBass = (r: SettingRow) => /^(bass|instrument|guitar)$/i.test(r.section.trim()) || /tone knob|pickup/i.test(r.parameter);
+/** Settings on the instrument itself (tone knob, pickups) belong with the instrument, not the amp. */
+const isInstrument = (r: SettingRow) => /^(bass|instrument|guitar)$/i.test(r.section.trim()) || /tone knob|pickup/i.test(r.parameter);
 const isInterface = (r: SettingRow) => /interface|input|focusrite|scarlett/i.test(`${r.section} ${r.parameter}`);
+
+/** Sort quickDial rows into: on the instrument, on the Scarlett, and everything else. Same for every part. */
+export function splitRows(tone: ToneResult) {
+  const rows = tone.quickDial ?? [];
+  return {
+    instrumentRows: rows.filter(isInstrument),
+    interfaceRows: rows.filter((r) => !isInstrument(r) && isInterface(r)),
+    rest: rows.filter((r) => !isInstrument(r) && !isInterface(r)),
+  };
+}
 
 /**
  * Split a result into what goes on the Scarlett, what goes on the Bass Amp Designer, and anything
  * else. Results made before the `garageband` field existed get a best-effort mapping from quickDial.
  */
-export function splitTone(tone: ToneResult): { gb: GarageBandAmp; bassRows: SettingRow[]; interfaceRows: SettingRow[]; other: SettingRow[] } {
-  const bassRows = tone.quickDial.filter(isBass);
-  const interfaceRows = tone.quickDial.filter((r) => !isBass(r) && isInterface(r));
-  const rest = tone.quickDial.filter((r) => !isBass(r) && !isInterface(r));
-  if (tone.garageband) return { gb: tone.garageband, bassRows, interfaceRows, other: rest };
+export function splitTone(tone: ToneResult): { gb: GarageBandAmp; other: SettingRow[] } {
+  const { rest } = splitRows(tone);
+  if (tone.garageband) return { gb: tone.garageband, other: rest };
 
   const gb: GarageBandAmp = { derived: true, why: {} };
   const why = gb.why!;
@@ -129,5 +137,5 @@ export function splitTone(tone: ToneResult): { gb: GarageBandAmp; bassRows: Sett
       if (pan) other.push({ section: "Mix", parameter: "Pan", value: pan.replace(/^pan\s*/i, ""), detail: r.detail, why: r.why });
     } else other.push(r);
   }
-  return { gb, bassRows, interfaceRows, other };
+  return { gb, other };
 }

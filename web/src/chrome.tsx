@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { HeadstockMark } from "@/themes/HeadstockMark";
 import { PixelIcon } from "@/components/PixelIcon";
 import { STATIC } from "./mode";
-import { PrefsBar, ThemeSelect, type Prefs } from "./prefs";
+import { ColorModeButton, PrefsBar, ThemeSelect, type Prefs } from "./prefs";
 
 export type Page = "library" | "song" | "canvas";
 
@@ -30,12 +30,15 @@ export function AppChrome({
           <a className="tj-wordmark" href="#/">
             <HeadstockMark />
             <span className="tj-wordmark-text">
-              <span className="tj-wordmark-title">Tone Jones - the good tone provider</span>
-              <span className="tj-wordmark-sub">a.k.a. the bassist's lunchbox. Bass, interface and amp settings for your own gear.</span>
+              <span className="tj-wordmark-title">Tone Jones</span>
+              <span className="tj-wordmark-sub">a.k.a. the good tone provider</span>
             </span>
           </a>
           <span className="tj-masthead-right">
-            <ThemeSelect prefs={prefs} set={set} />
+            <span className="tj-appearance">
+              <ThemeSelect prefs={prefs} set={set} />
+              <ColorModeButton prefs={prefs} set={set} />
+            </span>
           </span>
         </div>
       </header>

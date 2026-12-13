@@ -1,8 +1,11 @@
 /**
- * The physical controls on each kind of bass, so the model can give a setting per control and the
- * UI can draw the control plate. Matched against the bass's free-text name.
+ * The physical controls on each instrument the user owns, so the model can give a setting per
+ * control and the UI can draw the control plate. Matched against the instrument's free-text name.
+ * Adding an instrument = adding one layout here.
  */
-export interface BassControl {
+import type { FamilyId } from "./parts.js";
+
+export interface InstrumentControl {
   name: string;
   kind: "knob" | "selector";
   /** For knobs: how to read 0–10. */
@@ -11,20 +14,22 @@ export interface BassControl {
   labels?: string[];
 }
 
-export interface BassLayout {
+export interface InstrumentLayout {
+  family: FamilyId;
   match: RegExp;
   label: string;
-  /** Tab label for the user's own bass with this layout. */
+  /** Tab label for the user's own instrument with this layout. */
   short: string;
-  controls: BassControl[];
+  controls: InstrumentControl[];
   note?: string;
 }
 
 const ACTIVE = "active boost/cut: 5 = flat (center detent), above 5 boosts, below cuts";
 const PASSIVE_TONE = "passive: 10 = full treble, lower rolls off highs";
 
-export const BASS_LAYOUTS: BassLayout[] = [
+export const LAYOUTS: InstrumentLayout[] = [
   {
+    family: "bass",
     match: /stingray|music\s*man|\bray\d/i,
     label: "StingRay HH",
     short: "Stingray",
@@ -39,6 +44,7 @@ export const BASS_LAYOUTS: BassLayout[] = [
   },
   {
     // P/J must come before plain P.
+    family: "bass",
     match: /(precision|p\s*bass).*(p\s*\/\s*j|single-coil|bridge)|p\s*\/\s*j/i,
     label: "P/J",
     short: "P-Bass (rounds)",
@@ -50,6 +56,7 @@ export const BASS_LAYOUTS: BassLayout[] = [
     note: "Assumes the common two-volume, one-tone P/J layout.",
   },
   {
+    family: "bass",
     match: /jazz|j\s*bass/i,
     label: "Jazz",
     short: "Jazz Bass",
@@ -60,6 +67,7 @@ export const BASS_LAYOUTS: BassLayout[] = [
     ],
   },
   {
+    family: "bass",
     match: /precision|p\s*bass/i,
     label: "Precision",
     short: "P-Bass (flats)",
@@ -68,30 +76,59 @@ export const BASS_LAYOUTS: BassLayout[] = [
       { name: "Tone", kind: "knob", hint: PASSIVE_TONE },
     ],
   },
+  {
+    family: "guitar",
+    match: /tele(caster)?\b/i,
+    label: "Telecaster",
+    short: "Tele",
+    controls: [
+      { name: "Volume", kind: "knob", hint: "0–10" },
+      { name: "Tone", kind: "knob", hint: PASSIVE_TONE },
+      { name: "Pickup selector", kind: "selector", labels: ["Bridge", "Both", "Neck"] },
+    ],
+    note: "Two single-coils. 3-way blade: 1 = bridge pickup, 2 = both, 3 = neck pickup.",
+  },
+  {
+    family: "guitar",
+    match: /les\s*paul|\blp\b/i,
+    label: "Les Paul",
+    short: "Les Paul",
+    controls: [
+      { name: "Neck volume", kind: "knob", hint: "0–10" },
+      { name: "Bridge volume", kind: "knob", hint: "0–10" },
+      { name: "Neck tone", kind: "knob", hint: PASSIVE_TONE },
+      { name: "Bridge tone", kind: "knob", hint: PASSIVE_TONE },
+      { name: "Pickup selector", kind: "selector", labels: ["Rhythm", "Both", "Treble"] },
+    ],
+    note: "Two humbuckers. 3-way toggle: 1 = Rhythm (neck), 2 = both, 3 = Treble (bridge). With both on, the two volumes blend them.",
+  },
 ];
 
-export const layoutFor = (bass: string) => BASS_LAYOUTS.find((l) => l.match.test(bass));
+/** Layouts for one family; all of them when no family is given. */
+export const layoutsOf = (family?: FamilyId) => (family ? LAYOUTS.filter((l) => l.family === family) : LAYOUTS);
+
+export const layoutFor = (name: string, family?: FamilyId) => layoutsOf(family).find((l) => l.match.test(name));
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 
 /** Pick the layout whose control names best match the returned controls; fall back to the name. */
-export function layoutForControls(bass: string, controls: string[]) {
+export function layoutForControls(name: string, controls: string[], family?: FamilyId) {
   const names = new Set(controls.map(norm));
-  let best: BassLayout | undefined;
+  let best: InstrumentLayout | undefined;
   let score = 0;
-  for (const l of BASS_LAYOUTS) {
+  for (const l of layoutsOf(family)) {
     const hits = l.controls.filter((c) => names.has(norm(c.name))).length;
     // Prefer full coverage of the returned controls, then fewer unmatched layout controls.
     const s = hits * 10 - (l.controls.length - hits);
     if (hits > 0 && s > score) { best = l; score = s; }
   }
-  return best ?? layoutFor(bass);
+  return best ?? layoutFor(name, family);
 }
 
-/** One line per bass for the prompt, listing its controls. */
-export function describeControls(bass: string) {
-  const l = layoutFor(bass);
-  if (!l) return "controls unknown: list the ones a bass like this normally has";
+/** One line per instrument for the prompt, listing its controls. */
+export function describeControls(name: string, family: FamilyId = "bass") {
+  const l = layoutFor(name, family);
+  if (!l) return `controls unknown: list the ones a ${family} like this normally has`;
   const parts = l.controls.map((c) =>
     c.kind === "selector" ? `${c.name} (${c.labels!.length}-way: ${c.labels!.map((l, i) => `${i + 1} = ${l}`).join(", ")})` : `${c.name} (${c.hint})`,
   );

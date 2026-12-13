@@ -94,7 +94,7 @@
   --tab-border: var(--border);
   --tag-bg: var(--muted);
   --tag-fg: var(--foreground);
-  --thumb: 56px;
+  --thumb: 64px;
   --thumb-bg: var(--muted);
   --thumb-fg: var(--foreground);
   --thumb-border: 1px solid var(--border);
@@ -208,6 +208,12 @@
   text-align: right;
 }
 
+.tj-appearance {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .tj-mark {
   display: block;
   flex: none;
@@ -263,7 +269,7 @@
   white-space: nowrap;
 }
 
-.tj-nav-btn > span:last-child {
+.tj-nav-btn > .tj-nav-ico + span {
   display: inline-flex;
   align-items: center;
   padding: 0 10px 0 8px;
@@ -275,6 +281,10 @@
   width: calc(var(--btn-h) - 2px);
   background: var(--btn-ico-bg);
   border-right: 1px solid var(--btn-ico-line);
+}
+
+.tj-nav-btn:has(> .tj-nav-ico:only-child) .tj-nav-ico {
+  border-right: none;
 }
 
 .tj-nav-btn:hover {
@@ -691,25 +701,36 @@
 /* ---------- entry ---------- */
 
 .tj-entry-link {
+  --thumb-entry: calc(var(--thumb) * 1.728);
   display: grid;
-  grid-template-columns: var(--thumb) minmax(0, 1fr) auto;
+  grid-template-columns: var(--thumb-entry) minmax(0, 1fr) auto;
   gap: 10px;
   align-items: center;
   color: inherit;
   text-decoration: none;
 }
 
+@media (min-width: 1000px) {
+  .tj-entry .tj-entry-link {
+    --thumb-entry: calc((var(--thumb) + 12px) * 1.728);
+    gap: 12px;
+  }
+}
+
 .tj-thumb {
   display: grid;
   place-items: center;
   box-sizing: border-box;
-  width: var(--thumb);
-  height: var(--thumb);
   overflow: hidden;
   padding: var(--thumb-mat);
   background: var(--thumb-bg);
   color: var(--thumb-fg);
   border: var(--thumb-border);
+}
+
+.tj-entry-link > .tj-thumb {
+  width: var(--thumb-entry);
+  height: var(--thumb-entry);
 }
 
 .tj-thumb img {
@@ -981,6 +1002,22 @@
   font-size: var(--meta-size);
 }
 
+/* Unsourced setting: same slot as .tj-documented, quieter, so it reads as a guess not a fact. */
+.tj-inferred {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 0 4px;
+  border: 1px dashed currentColor;
+  color: var(--muted-foreground);
+  font: var(--label-font);
+  font-weight: 500;
+  text-transform: var(--label-transform);
+  letter-spacing: var(--label-tracking);
+  vertical-align: middle;
+  opacity: 0.8;
+}
+
 .tj-documented {
   display: inline-flex;
   align-items: center;
@@ -1090,6 +1127,140 @@
 
 .tj-tab-panel {
   outline: none;
+}
+
+/* My gear: instruments listed by family, each with an Edit button. */
+.tj-gear-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tj-gear-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tj-gear-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tj-gear-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--m-dots-line);
+}
+
+.tj-gear-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tj-gear-name {
+  font-weight: 600;
+}
+
+.tj-gear-detail {
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+.tj-gear-add {
+  align-self: flex-start;
+}
+
+/* Edit dialog built from field definitions (FieldsDialog). */
+.tj-dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tj-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 62vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.tj-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tj-fieldset-title {
+  margin-bottom: 4px;
+  font: var(--label-font);
+  text-transform: var(--label-transform);
+  letter-spacing: var(--label-tracking);
+}
+
+.tj-req {
+  color: var(--destructive, #c00);
+}
+
+.tj-optional,
+.tj-field-hint {
+  font-size: 0.85em;
+  opacity: 0.65;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.tj-field[aria-invalid] {
+  outline: 2px solid var(--destructive, #c00);
+}
+
+textarea.tj-field {
+  resize: vertical;
+}
+
+.tj-dialog-errors {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.tj-dialog-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tj-dialog-spacer {
+  flex: 1;
+}
+
+/* Segmented choices (part picker, Saved tones filter) reuse the tab parts above. */
+.tj-segmented .tj-tabs {
+  padding-left: 0;
+  padding-right: 0;
+  background: none;
+}
+
+.tj-filter {
+  margin-bottom: 8px;
+}
+
+.tj-tab-count {
+  margin-left: 6px;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
 }
 
 .tj-best {
@@ -1247,6 +1418,20 @@
   color: var(--muted-foreground);
   font: var(--label-font);
   letter-spacing: var(--label-tracking);
+}
+
+.tj-sources-more > summary {
+  cursor: pointer;
+  padding: 8px 12px;
+  color: var(--muted-foreground);
+  font: var(--label-font);
+  text-transform: var(--label-transform);
+  letter-spacing: var(--label-tracking);
+  border-top: 1px solid var(--border);
+}
+
+.tj-sources-more .tj-sources a {
+  opacity: 0.8;
 }
 
 .tj-sources a {

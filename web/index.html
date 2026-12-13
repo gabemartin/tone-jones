@@ -5,11 +5,12 @@
     <script>
       (function () {
         var themes = { kaliber: 1, "signal-index": 1, studio: 1, "heavy-metal": 1, skeuomorphism: 1 };
-        var theme = "kaliber";
+        var theme = "skeuomorphism";
         var dark = false;
         try {
           var prefs = JSON.parse(localStorage.getItem("tone-jones:prefs") || "{}");
-          if (themes[prefs.theme]) theme = prefs.theme;
+          var rev = typeof prefs.rev === "number" ? prefs.rev : 0;
+          if (rev >= 5 && themes[prefs.theme]) theme = prefs.theme;
           if (prefs.dark === true) dark = true;
         } catch (e) {}
         document.documentElement.dataset.theme = theme;

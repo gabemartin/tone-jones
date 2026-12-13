@@ -1,4 +1,5 @@
 import type { CacheEntry } from "../../../shared/types";
+import { partOf, PARTS } from "../../../shared/parts";
 import { provenance, setupPreview, shortDate, toneNumber, verifiedTuning } from "@/setup-preview";
 import { Meter, Module, Strip } from "./Module";
 import { PixelIcon } from "./PixelIcon";
@@ -12,15 +13,18 @@ function initials(song: string) {
 export function SongTile({
   entry,
   number,
+  showWhy = false,
   onPickImage,
   onDelete,
 }: {
   entry: CacheEntry;
   number: number;
+  showWhy?: boolean;
   onPickImage?: (entry: CacheEntry) => void;
   onDelete?: (entry: CacheEntry) => void;
 }) {
   const { song, artist } = entry.request;
+  const part = partOf(entry.request);
   const preview = setupPreview(entry.result);
   const summary = entry.result.summary?.trim();
   const tuning = verifiedTuning(entry.result);
@@ -66,12 +70,13 @@ export function SongTile({
         <span className="tj-entry-text">
           <h3 className="tj-entry-title">{song}</h3>
           <span className="tj-entry-artist">by {artist}</span>
+          <span className="tj-tag tj-part-tag" data-part={part}>{PARTS[part].label}</span>
           {tuning && <span className="tj-tag">{tuning}</span>}
         </span>
         <span className="tj-entry-go" aria-hidden="true"><PixelIcon name="arrow" /></span>
       </a>
 
-      {summary && (
+      {showWhy && summary && (
         <div className="tj-blush">
           <Strip>What it sounds like</Strip>
           <p className="tj-excerpt">{summary}</p>
@@ -81,7 +86,7 @@ export function SongTile({
       {preview && (
         <div className="tj-setup">
           <Strip aside={preview.extra > 0 ? `+${preview.extra} more` : undefined}>Setup</Strip>
-          <p className="tj-setup-bass" title={preview.full !== preview.bass ? preview.full : undefined}>{preview.bass}</p>
+          <p className="tj-setup-bass" title={preview.full !== preview.instrument ? preview.full : undefined}>{preview.instrument}</p>
           {preview.controls.length > 0 && (
             <ul className="tj-cells">
               {preview.controls.map((control) => (

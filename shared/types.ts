@@ -1,9 +1,14 @@
 import type { Knob } from "./knob.js";
+import type { Part } from "./parts.js";
+import type { AmpDesignerSettings, PedalboardSettings } from "./garageband-guitar.js";
 export type { Knob } from "./knob.js";
+export type { Part } from "./parts.js";
 
 export interface GearProfile {
-  /** Every bass you own; the tone's bestBass is chosen from this list. */
+  /** Every bass you own; a bass tone's bestBass is chosen from this list. */
   basses: string[];
+  /** Every guitar you own; rhythm and lead tones pick bestGuitar from this list. */
+  guitars?: string[];
   /** Interface / amp-sim chain, e.g. "Focusrite Scarlett + amp sim" */
   rig: string;
   /** Optional second amp to also get settings for */
@@ -13,6 +18,8 @@ export interface GearProfile {
 export interface ToneRequest {
   song: string;
   artist: string;
+  /** Which part to dial in. Missing on entries saved before parts existed: those are bass. */
+  part?: Part;
   gear: GearProfile;
   /** HTML from the expanded-context editor. Images use local `/api/uploads/` URLs. */
   context?: string;
@@ -85,23 +92,33 @@ export interface GarageBandAmp {
   derived?: boolean;
 }
 
-/** The chosen bass, control by control (named exactly as on its control plate). */
+/** One control on an instrument, named exactly as on its control plate. */
+export interface ControlSetting {
+  control: string;
+  knob?: Knob;
+  /** Selector position, 1-based. */
+  position?: number;
+  /** Short text for anything that is not a knob or selector position. */
+  value?: string;
+  why?: string;
+  /** 1-based index into sources when a source states this setting; absent = inferred. */
+  source?: number;
+}
+
+/** An owned bass, control by control. Read it through instrumentView() rather than directly. */
 export interface BassSettings {
   /** The bass's name as given in the gear list. */
   bass: string;
   /** One short sentence on how well this bass fits the song. */
   fit?: string;
-  controls: {
-    control: string;
-    knob?: Knob;
-    /** Selector position, 1-based. */
-    position?: number;
-    /** Short text for anything that is not a knob or selector position. */
-    value?: string;
-    why?: string;
-    /** 1-based index into sources when a source states this setting; absent = inferred. */
-    source?: number;
-  }[];
+  controls: ControlSetting[];
+}
+
+/** An owned guitar, control by control. Same shape as BassSettings under the guitar's field name. */
+export interface GuitarSettings {
+  guitar: string;
+  fit?: string;
+  controls: ControlSetting[];
 }
 
 export interface Source {
@@ -118,23 +135,35 @@ export interface ImageCandidate {
 }
 
 export interface ToneResult {
+  /** Set client-side from the entry's request (see withPart); missing = bass. */
+  part?: Part;
   song: string;
   artist: string;
   summary: string;
   /** Short disclaimer when settings are inferred rather than documented. */
   caveat?: string;
+  /** Field names depend on the part's family (FAMILIES[..].keys); read them through instrumentView(). */
   setup: {
-    bestBass: string;
     pickupsAndTone: string;
-    dampingAndTechnique: string;
+    bestBass?: string;
+    dampingAndTechnique?: string;
     /** 1-based index into sources when a source names this bass for the song/era. */
     bestBassSource?: number;
+    bestGuitar?: string;
+    pickingAndTechnique?: string;
+    bestGuitarSource?: number;
   };
   /** Knob-by-knob settings for every owned bass, best match first. Older results lack this. */
   bassSettings?: BassSettings[] | BassSettings;
+  /** Knob-by-knob settings for every owned guitar, best match first. */
+  guitarSettings?: GuitarSettings[];
   quickDial: SettingRow[];
-  /** GarageBand Bass Amp Designer settings. Older results lack this. */
+  /** GarageBand Bass Amp Designer settings (bass). Older results lack this. */
   garageband?: GarageBandAmp;
+  /** GarageBand Amp Designer settings (guitar). */
+  ampDesigner?: AmpDesignerSettings;
+  /** GarageBand Pedalboard stompboxes in signal order (guitar). */
+  pedalboard?: PedalboardSettings;
   altAmp?: AltAmp;
   sources: Source[];
   /** Tuning on the recording, e.g. "Standard (EADG)", "Half-step down (Eb Ab Db Gb)". Detail page only. */
@@ -162,4 +191,9 @@ export interface CacheEntry {
   request: ToneRequest;
   result: ToneResult;
   image?: SongImage;
+  /**
+   * Every source any lookup of this song has found, cited or not. Each save keeps the old list and
+   * adds what's new, and Refresh hands it to the model so it builds on it instead of starting over.
+   */
+  library?: Source[];
 }

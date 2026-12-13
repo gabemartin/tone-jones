@@ -127,7 +127,7 @@
   --tab-on-bg: #ffffff;
   --tab-on-fg: #41483a;
   --tab-border: #646e5b;
-  --thumb: 60px;
+  --thumb: 68px;
   --thumb-bg: #ffffff;
   --thumb-fg: #41483a;
   --thumb-border: 1px solid #646e5b;
@@ -466,7 +466,7 @@
   box-shadow: inset 0 1px 0 var(--btn-hi), inset 0 -1px 0 color-mix(in srgb, var(--btn-bg) 80%, black);
 }
 
-[data-theme="kaliber"] .tj-nav-btn > span:last-child {
+[data-theme="kaliber"] .tj-nav-btn > .tj-nav-ico + span {
   padding: 0 8px 0 6px;
 }
 

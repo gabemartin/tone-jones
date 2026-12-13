@@ -1,11 +1,14 @@
 import { mkdir } from "node:fs/promises";
 import express from "express";
 import Anthropic from "@anthropic-ai/sdk";
-import type { ToneRequest, ToneResult } from "../shared/types.js";
+import type { Source, ToneRequest, ToneResult } from "../shared/types.js";
 import { deleteCached, getCached, listCached, putCached, seedFromFixtures, updateCached } from "./cache.js";
 import { contextBlocks } from "./context.js";
 import { searchImages } from "./images.js";
-import { anchor, complete, MAX_SEARCHES, prompt, SUBMIT_TOOL } from "./tone-spec.js";
+import { stabilize } from "./stabilize.js";
+import { anchor, complete, malformedHint, MAX_SEARCHES, prompt, submitTool, SUBMIT_TOOL_NAME } from "./tone-spec.js";
+import { isPart, partOf, PARTS } from "../shared/parts.js";
+import { loadGear, saveGear } from "./gear-store.js";
 import { fetchImage, saveUpload, storeImage, UPLOAD_DIR } from "./uploads.js";
 
 const MISSING_KEY =
@@ -67,46 +70,74 @@ app.post(
 );
 app.use("/api/uploads", express.static(UPLOAD_DIR, { maxAge: "1y", immutable: true }));
 
+app.get("/api/gear", async (_req, res) => {
+  res.json(await loadGear());
+});
+
+app.put("/api/gear", async (req, res) => {
+  const gear = await saveGear(req.body);
+  if (typeof gear === "string") {
+    res.status(400).json({ error: gear });
+    return;
+  }
+  res.json(gear);
+});
+
 app.get("/api/tones", async (_req, res) => {
   res.json(await listCached());
 });
 
+/** Every web search result in a response, cited or not, so the song's source library can keep them. */
+function searchResults(msg: Anthropic.Message): Source[] {
+  return msg.content.flatMap((b) =>
+    b.type === "web_search_tool_result" && Array.isArray(b.content)
+      ? b.content.filter((r) => r.type === "web_search_result" && r.url).map((r) => ({ title: r.title || r.url, url: r.url }))
+      : [],
+  );
+}
+
+type Attempt = { result?: ToneResult; found: Source[]; stop_reason?: string | null; cost: number };
+
 const findSubmit = (msg: Anthropic.Message) =>
-  msg.content.find((b): b is Anthropic.ToolUseBlock => b.type === "tool_use" && b.name === SUBMIT_TOOL.name);
+  msg.content.find((b): b is Anthropic.ToolUseBlock => b.type === "tool_use" && b.name === SUBMIT_TOOL_NAME);
 
 async function generate(
   body: ToneRequest,
   prev?: ToneResult,
   kind: "new" | "refresh" | "context" = prev ? "refresh" : "new",
-): Promise<{ result?: ToneResult; stop_reason?: string | null; cost: number }> {
-  const label = `${kind} "${body.song}" by ${body.artist}`;
+  library: Source[] = [],
+): Promise<Attempt> {
+  const label = `${kind} ${PARTS[partOf(body)].label.toLowerCase()} "${body.song}" by ${body.artist}`;
   const tally = newTally();
   try {
-    return await attempt(body, tally, prev);
+    return await attempt(body, tally, prev, library);
   } finally {
     logUsage(label, tally);
   }
 }
 
-async function attempt(body: ToneRequest, tally: Tally, prev?: ToneResult): Promise<{ result?: ToneResult; stop_reason?: string | null; cost: number }> {
+async function attempt(body: ToneRequest, tally: Tally, prev?: ToneResult, library: Source[] = []): Promise<Attempt> {
+  const part = partOf(body);
+  const tool = submitTool(part);
   const content: Anthropic.ContentBlockParam[] = [{ type: "text", text: prompt(body) }, ...(await contextBlocks(body.context))];
-  if (prev) content.push({ type: "text", text: anchor(prev) });
+  if (prev) content.push({ type: "text", text: anchor(prev, part, library) });
   const messages: Anthropic.MessageParam[] = [{ role: "user", content }];
   let msg = await anthropic().messages.create({
     model: MODEL,
     max_tokens: 4096,
-    tools: [{ type: "web_search_20250305", name: "web_search", max_uses: MAX_SEARCHES }, SUBMIT_TOOL],
+    tools: [{ type: "web_search_20250305", name: "web_search", max_uses: MAX_SEARCHES }, tool],
     messages,
   });
   addUsage(tally, msg.usage);
+  const found = searchResults(msg);
   let block = findSubmit(msg);
-  if (block && complete(block.input as ToneResult)) return { result: block.input as ToneResult, cost: costOf(tally) };
+  if (block && complete(block.input as ToneResult, part)) return { result: block.input as ToneResult, found, cost: costOf(tally) };
   console.warn("incomplete tone attempt 1", msg.stop_reason, JSON.stringify(block?.input ?? msg.content.map((c) => c.type)).slice(0, 800));
 
   // The model occasionally emits malformed tool input. Retry in the same conversation (keeping the
   // research already done) with only the submit tool (no further searching).
   messages.push({ role: "assistant", content: msg.content });
-  const fix = "Your submit_tone_settings input was malformed: `tuning` must be a non-empty string; `setup` must be an object with string fields bestBass, pickupsAndTone, dampingAndTechnique; `bassSettings` must be an array of objects, each with a `controls` array; `garageband` must be an object; `quickDial` and `sources` must be arrays of objects. Call submit_tone_settings again with valid JSON.";
+  const fix = malformedHint(part);
   messages.push({
     role: "user",
     content: block
@@ -116,20 +147,24 @@ async function attempt(body: ToneRequest, tally: Tally, prev?: ToneResult): Prom
   msg = await anthropic().messages.create({
     model: MODEL,
     max_tokens: 4096,
-    tools: [SUBMIT_TOOL],
+    tools: [tool],
     messages,
   });
   addUsage(tally, msg.usage);
   block = findSubmit(msg);
-  if (block && complete(block.input as ToneResult)) return { result: block.input as ToneResult, cost: costOf(tally) };
+  if (block && complete(block.input as ToneResult, part)) return { result: block.input as ToneResult, found, cost: costOf(tally) };
   console.warn("incomplete tone attempt 2", msg.stop_reason, JSON.stringify(block?.input ?? msg.content.map((c) => c.type)).slice(0, 800));
-  return { stop_reason: msg.stop_reason, cost: costOf(tally) };
+  return { found, stop_reason: msg.stop_reason, cost: costOf(tally) };
 }
 
 app.post("/api/tone", async (req, res) => {
   const { refresh, ...body } = req.body as ToneRequest & { refresh?: boolean };
   if (!body?.song || !body?.artist) {
     res.status(400).json({ error: "song and artist are required" });
+    return;
+  }
+  if (body.part !== undefined && !isPart(body.part)) {
+    res.status(400).json({ error: `part must be one of ${Object.keys(PARTS).join(", ")}` });
     return;
   }
   const hit = await getCached(body);
@@ -144,14 +179,21 @@ app.post("/api/tone", async (req, res) => {
   }
   try {
     const kind = !hit ? "new" : refresh ? "refresh" : "context";
-    const { result, stop_reason, cost } = await generate(body, hit?.result, kind);
+    const { result, found, stop_reason, cost } = await generate(body, hit?.result, kind, hit?.library);
     res.set("X-Cost-USD", cost.toFixed(4));
     if (!result) {
       res.status(502).json({ error: "Model returned incomplete settings — try again", stop_reason });
       return;
     }
-    await putCached(body, result);
-    res.set("X-Cache", "MISS").json(result);
+    // Refresh keeps every setting the new answer doesn't cite a source for, so two refreshes agree.
+    let saved = result;
+    if (kind === "refresh" && hit) {
+      const { result: merged, changed } = stabilize(hit.result, result, partOf(body));
+      saved = merged;
+      console.log(`[refresh] "${body.song}": ${changed.length ? `changed with a source: ${changed.join("; ")}` : "no sourced changes, kept the previous settings"}`);
+    }
+    await putCached(body, saved, found);
+    res.set("X-Cache", "MISS").json(saved);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: err instanceof Error ? err.message : "Unknown error" });

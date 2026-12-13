@@ -1,6 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
-import type { CacheEntry, GearProfile } from "../../shared/types";
-import { DEFAULT_GEAR } from "./gear";
+import type { CacheEntry } from "../../shared/types";
+import { toGearProfile, type Gear } from "../../shared/gear";
+import { DEFAULT_SETUP } from "../../shared/default-gear";
+import { DEFAULT_PART, PART_IDS, PARTS, partField, partOf, withPart, type Part } from "../../shared/parts";
+import { SegmentedTabs } from "@/components/SegmentedTabs";
+import { GearPanel } from "@/components/GearPanel";
 import { ToneCard } from "@/components/ToneCard";
 import { ContextEditor } from "@/components/ContextEditor";
 import { SongTile } from "@/components/SongTile";
@@ -50,7 +54,8 @@ function Main({ prefs, hash }: { prefs: Prefs; hash: string }) {
   const [context, setContext] = useState("");
   const [contextOpen, setContextOpen] = useState(false);
   const [contextBusy, setContextBusy] = useState(false);
-  const [gear, setGear] = useState<GearProfile>(DEFAULT_GEAR);
+  const [gear, setGear] = useState<Gear>(DEFAULT_SETUP);
+  const [part, setPart] = useState<Part>(DEFAULT_PART);
   const [saved, setSaved] = useState<CacheEntry[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -59,7 +64,8 @@ function Main({ prefs, hash }: { prefs: Prefs; hash: string }) {
   const loadSaved = (): Promise<CacheEntry[]> =>
     fetch(STATIC ? `${import.meta.env.BASE_URL}catalog/tones.json` : "/api/cache")
       .then((r) => r.json())
-      .then((list: CacheEntry[]) => {
+      .then((raw: CacheEntry[]) => {
+        const list = raw.map(withPart);
         setSaved(list);
         return list;
       })
@@ -70,7 +76,16 @@ function Main({ prefs, hash }: { prefs: Prefs; hash: string }) {
 
   useEffect(() => {
     loadSaved();
+    if (!STATIC) fetch("/api/gear").then((r) => (r.ok ? r.json() : null)).then((g: Gear | null) => g && setGear(g)).catch(() => {});
   }, []);
+
+  /** Save My gear on the server, so the import scripts and the next visit see it too. */
+  async function saveGear(next: Gear) {
+    const res = await fetch("/api/gear", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(next) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error ?? "Could not save gear");
+    setGear(data as Gear);
+  }
 
   // Stable catalogue numbers: the oldest saved tone is 0001.
   const numbers = useMemo(() => {
@@ -89,7 +104,7 @@ function Main({ prefs, hash }: { prefs: Prefs; hash: string }) {
     const next = entry.request.context ?? "";
     setSong(entry.request.song);
     setArtist(entry.request.artist);
-    setGear(entry.request.gear);
+    setPart(partOf(entry.request));
     setContext(next);
     setContextOpen(next.trim().length > 0);
   }, [entry]);
@@ -106,14 +121,14 @@ function Main({ prefs, hash }: { prefs: Prefs; hash: string }) {
       const res = await fetch("/api/tone", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ song, artist, gear, context }),
+        body: JSON.stringify({ song, artist, ...partField(part), gear: toGearProfile(gear), context }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Request failed");
       const list = await loadSaved();
       const gearJson = JSON.stringify(gear);
       const found = list
-        .filter((item) => item.request.song === song && item.request.artist === artist)
+        .filter((item) => item.request.song === song && item.request.artist === artist && partOf(item.request) === part)
         .sort((a, b) => (JSON.stringify(b.request.gear) === gearJson ? 1 : 0) - (JSON.stringify(a.request.gear) === gearJson ? 1 : 0) || b.createdAt.localeCompare(a.createdAt))[0];
       if (found) location.hash = `#/song/${found.key}`;
     } catch (err) {
@@ -183,9 +198,12 @@ function Main({ prefs, hash }: { prefs: Prefs; hash: string }) {
           contextBusy={contextBusy}
           setContextBusy={setContextBusy}
           gear={gear}
-          setGear={setGear}
+          onGearChange={saveGear}
+          part={part}
+          setPart={setPart}
           saved={saved}
           numbers={numbers}
+          showWhy={prefs.showWhy}
           loading={loading}
           error={error}
           onSubmit={run}
@@ -210,9 +228,12 @@ function Home({
   contextBusy,
   setContextBusy,
   gear,
-  setGear,
+  onGearChange,
+  part,
+  setPart,
   saved,
   numbers,
+  showWhy,
   loading,
   error,
   onSubmit,
@@ -229,16 +250,22 @@ function Home({
   setContextOpen: (v: boolean) => void;
   contextBusy: boolean;
   setContextBusy: (v: boolean) => void;
-  gear: GearProfile;
-  setGear: (g: GearProfile) => void;
+  gear: Gear;
+  onGearChange: (g: Gear) => Promise<void>;
+  part: Part;
+  setPart: (p: Part) => void;
   saved: CacheEntry[] | null;
   numbers: Map<string, number>;
+  showWhy: boolean;
   loading: boolean;
   error: string | null;
   onSubmit: () => void;
   onPickImage?: (entry: CacheEntry) => void;
   onDelete?: (entry: CacheEntry) => void;
 }) {
+  const [filter, setFilter] = useState<Part | "all">("all");
+  const shown = (saved ?? []).filter((item) => filter === "all" || partOf(item.request) === filter);
+  const countOf = (p: Part) => (saved ?? []).filter((item) => partOf(item.request) === p).length;
   return (
     <div className={STATIC ? "tj-cols tj-cols-single" : "tj-cols"}>
       {!STATIC && <div className="tj-col tj-col-aside" data-tone="rose">
@@ -258,6 +285,10 @@ function Home({
               </>
             }
           >
+            <div className="tj-label">
+              <span>Part</span>
+              <SegmentedTabs label="Part" value={part} onChange={setPart} options={PART_IDS.map((p) => ({ value: p, label: PARTS[p].label }))} />
+            </div>
             <label className="tj-label">
               <span>Song</span>
               <input className="tj-field" value={song} onChange={(e) => setSong(e.target.value)} required />
@@ -295,24 +326,7 @@ function Home({
               <span className="tj-module-aside tj-details-state" aria-hidden="true" />
             </summary>
             <div className="tj-module-body tj-gear">
-              {gear.basses.map((bass, i) => (
-                <label key={i} className="tj-label">
-                  <span>Bass {i + 1}</span>
-                  <input
-                    className="tj-field"
-                    value={bass}
-                    onChange={(e) => setGear({ ...gear, basses: gear.basses.map((item, j) => (j === i ? e.target.value : item)) })}
-                  />
-                </label>
-              ))}
-              <label className="tj-label">
-                <span>Rig</span>
-                <input className="tj-field" value={gear.rig} onChange={(e) => setGear({ ...gear, rig: e.target.value })} />
-              </label>
-              <label className="tj-label">
-                <span>Alt amp</span>
-                <input className="tj-field" value={gear.altAmp ?? ""} onChange={(e) => setGear({ ...gear, altAmp: e.target.value })} />
-              </label>
+              <GearPanel gear={gear} onChange={onGearChange} />
             </div>
           </details>
         </form>
@@ -320,8 +334,8 @@ function Home({
 
         <Module tone="rose" icon="list" title="How this works" bodyClassName="tj-module-body-flush">
           <ol className="tj-sources tj-steps">
-            <li><span className="tj-source-num">01</span><span>Type a song and artist. Open <b>My gear</b> once so the answer fits your basses and amp.</span></li>
-            <li><span className="tj-source-num">02</span><span>You get the best bass for the song, every knob on it, the interface gain and a GarageBand amp. Each is marked documented or inferred.</span></li>
+            <li><span className="tj-source-num">01</span><span>Pick a part, then type a song and artist. Open <b>My gear</b> once so the answer fits your basses, guitars and amp.</span></li>
+            <li><span className="tj-source-num">02</span><span>You get the best bass or guitar for the part, every knob on it, the interface gain and GarageBand settings. Each is marked documented or inferred.</span></li>
             <li><span className="tj-source-num">03</span><span>Results are saved here. <b>Refresh</b> on a tone asks again with your latest context.</span></li>
           </ol>
         </Module>
@@ -342,11 +356,24 @@ function Home({
             <p className="tj-lead">Search for a song on the left. The result is saved here with the bass and the settings to play it.</p>
           </Module>
         ) : (
-          <div className="tj-index-list">
-            {saved.map((item) => (
-              <SongTile key={item.key} entry={item} number={numbers.get(item.key) ?? 0} onPickImage={onPickImage} onDelete={onDelete} />
-            ))}
-          </div>
+          <>
+            <SegmentedTabs
+              label="Filter saved tones by part"
+              className="tj-filter"
+              value={filter}
+              onChange={setFilter}
+              options={[{ value: "all" as const, label: "All", count: saved.length }, ...PART_IDS.map((p) => ({ value: p, label: PARTS[p].label, count: countOf(p) }))]}
+            />
+            {shown.length === 0 ? (
+              <p className="tj-note">No {filter === "all" ? "" : `${PARTS[filter].label.toLowerCase()} `}tones saved yet.</p>
+            ) : (
+              <div className="tj-index-list">
+                {shown.map((item) => (
+                  <SongTile key={item.key} entry={item} number={numbers.get(item.key) ?? 0} showWhy={showWhy} onPickImage={onPickImage} onDelete={onDelete} />
+                ))}
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>
@@ -391,6 +418,7 @@ function SongPage({
       </div>
       <ToneCard
         tone={entry.result}
+        library={entry.library}
         number={number}
         showWhy={prefs.showWhy}
         knobStyle={prefs.knobStyle}

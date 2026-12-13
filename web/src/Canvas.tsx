@@ -3,6 +3,7 @@ import type { CacheEntry, ToneResult } from "../../shared/types";
 import { ToneCard } from "@/components/ToneCard";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Prefs } from "./prefs";
+import { partOf, PARTS } from "../../shared/parts";
 
 // Every fixtures/*.json shows up here, hot-reloaded on save. No API calls.
 const modules = import.meta.glob<{ request: CacheEntry["request"]; result: ToneResult }>("../../fixtures/*.json", {
@@ -11,8 +12,8 @@ const modules = import.meta.glob<{ request: CacheEntry["request"]; result: ToneR
 });
 const fixtures = Object.entries(modules).map(([path, f]) => ({
   id: path.split("/").pop()!.replace(".json", ""),
-  label: `${f.result.song} — ${f.result.artist}`,
-  result: f.result,
+  label: `${f.result.song} — ${f.result.artist}${partOf(f.request) === "bass" ? "" : ` (${PARTS[partOf(f.request)].label})`}`,
+  result: { ...f.result, part: partOf(f.request) },
 }));
 
 export function Canvas({ prefs }: { prefs: Prefs }) {

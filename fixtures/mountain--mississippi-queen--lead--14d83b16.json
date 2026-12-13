@@ -1,0 +1,238 @@
+{
+  "request": {
+    "song": "Mississippi Queen",
+    "artist": "Mountain",
+    "part": "lead",
+    "gear": {
+      "basses": [
+        "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+        "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+        "Fender Jazz Bass: two single-coil pickups",
+        "Sterling by Music Man StingRay: two humbuckers (HH)"
+      ],
+      "guitars": [
+        "Squier Telecaster: two single-coil pickups (standard)",
+        "Epiphone Les Paul: two humbuckers (standard)"
+      ],
+      "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+      "altAmp": "Roland DB-500"
+    },
+    "context": ""
+  },
+  "result": {
+    "song": "Mississippi Queen",
+    "artist": "Mountain",
+    "tuning": "Standard (E A D G B E)",
+    "summary": "A thick, snarling single-coil lead pushed hard through a loud tube head and a wall of 4x12s, with the grit coming from the amp and an aggressive pick hand rather than pedals.",
+    "caveat": "The guitar and amp are documented; the Amp Designer and pedal values are inferred to get close to a P-90 into a cranked Sunn head.",
+    "setup": {
+      "bestGuitar": "2. Epiphone Les Paul: its bridge humbucker gets closest to the fat, gritty bridge P-90 of West's Les Paul Junior.",
+      "pickupsAndTone": "Toggle to Treble (bridge), bridge tone wide open, bridge volume on 10 for the solo; back the volume to 7-9 for the dirtier rhythm feel.",
+      "pickingAndTechnique": "Dig in hard with the pick for extra bite, wide finger vibrato on held notes, and keep idle strings muted so the gain doesn't feed back.",
+      "bestGuitarSource": 1
+    },
+    "guitarSettings": [
+      {
+        "guitar": "Epiphone Les Paul",
+        "fit": "Closest: a bridge humbucker with the tone open gets near a P-90's midrange snarl.",
+        "controls": [
+          {
+            "control": "Neck volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Inactive with the toggle on Treble; leave it up."
+          },
+          {
+            "control": "Bridge volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "West's volume on 10 gives the extra blast for the lead.",
+            "source": 1
+          },
+          {
+            "control": "Neck tone",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Inactive on Treble."
+          },
+          {
+            "control": "Bridge tone",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "West kept his tone controls fully open.",
+            "source": 1
+          },
+          {
+            "control": "Pickup selector",
+            "position": 3,
+            "why": "Bridge pickup only, like the Junior's single bridge P-90.",
+            "source": 1
+          }
+        ]
+      },
+      {
+        "guitar": "Squier Telecaster",
+        "fit": "Brighter and thinner; let the amp's mids and a little drive fill it out.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Full volume for the lead push.",
+            "source": 1
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 8,
+              "to": 9
+            },
+            "why": "Slightly off full to tame the Tele bridge's spike."
+          },
+          {
+            "control": "Pickup selector",
+            "position": 1,
+            "why": "Bridge single-coil is the nearest to a bridge P-90."
+          }
+        ]
+      }
+    ],
+    "ampDesigner": {
+      "amp": "Vintage British Stack",
+      "cabinet": "Vintage British 4x12",
+      "eqType": "British Bright",
+      "mic": "Dynamic 57",
+      "micPosition": "slightly off-center, close",
+      "gain": {
+        "unit": "ten",
+        "from": 7,
+        "to": 7.5
+      },
+      "bass": {
+        "unit": "ten",
+        "from": 6,
+        "to": 6
+      },
+      "mids": {
+        "unit": "ten",
+        "from": 7,
+        "to": 7
+      },
+      "treble": {
+        "unit": "ten",
+        "from": 6,
+        "to": 6
+      },
+      "presence": {
+        "unit": "ten",
+        "from": 5,
+        "to": 5
+      },
+      "master": {
+        "unit": "ten",
+        "from": 7,
+        "to": 7
+      },
+      "output": {
+        "unit": "ten",
+        "from": 5,
+        "to": 5
+      },
+      "reverb": {
+        "on": false
+      },
+      "fx": {
+        "on": false
+      },
+      "why": {
+        "amp": "A loud, open tube stack stands in for the Sunn Coliseum head.",
+        "cabinet": "West ran four 4x12 cabinets.",
+        "mic": "A close 57 keeps the mids forward.",
+        "gain": "Amp-driven grit, not fuzz.",
+        "mids": "Mids push the single-coil snarl.",
+        "master": "Cranked-head feel.",
+        "reverb": "The record is dry."
+      },
+      "documented": {
+        "cabinet": 1
+      }
+    },
+    "pedalboard": [
+      {
+        "pedal": "Vintage Drive",
+        "controls": [
+          {
+            "control": "Drive",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 3
+            }
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 6
+            }
+          },
+          {
+            "control": "Level",
+            "knob": {
+              "unit": "ten",
+              "from": 7,
+              "to": 7
+            }
+          }
+        ],
+        "why": "A low-drive boost stands in for a P.A. head run flat out."
+      }
+    ],
+    "quickDial": [
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo input gain",
+        "knob": {
+          "unit": "clock",
+          "from": 11,
+          "to": 12
+        },
+        "detail": "INST on",
+        "why": "Hot but clean into GarageBand; peaks just short of red."
+      },
+      {
+        "section": "Mix",
+        "parameter": "Pan",
+        "value": "Slightly left",
+        "why": "Inferred: leaves the center for bass and vocals."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Leslie West Decodes His \"Mississippi Queen\" Tone (Guitar Player)",
+        "url": "https://www.guitarplayer.com/players/leslie-west-decodes-his-mississippi-queen-tone"
+      },
+      {
+        "title": "The trailblazing tone of Leslie West on Mississippi Queen (Rocksmith+)",
+        "url": "https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates/33ZEJPBG3ThJryMNBTbKxJ/the-trailblazing-tone-of-leslie-west-on-mississippi-queen"
+      }
+    ]
+  }
+}

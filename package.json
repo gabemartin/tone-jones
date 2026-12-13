@@ -9,6 +9,7 @@
     "build": "vite build",
     "build:pages": "VITE_STATIC=1 vite build --base=/tone-jones/",
     "export:catalog": "tsx scripts/export-catalog.ts",
+    "check:keys": "tsx scripts/check-keys.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
