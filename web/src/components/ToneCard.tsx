@@ -11,7 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { type KnobStyle } from "./KnobDial";
 import { Band, Meter, Module, Strip } from "./Module";
 import { PixelIcon } from "./PixelIcon";
-import { provenance, toneNumber } from "@/setup-preview";
+import { provenance, toneNumber, tuningLabel } from "@/setup-preview";
 import type { AmpView } from "@/prefs";
 
 export type { KnobStyle };
@@ -23,21 +23,15 @@ const ILLUSTRATIONS: Partial<Record<FamilyId, ComponentType<{ className?: string
 
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** Tuning isn't researched: unsourced means assumed (usually standard), shown quietly. */
-function Tuning({ tuning, source }: { tuning?: string; source?: number }) {
-  const label = tuning?.replace(/^unverified:\s*/i, "").trim();
+/** Every tone shows its tuning; a green check when a source states it. */
+function Tuning({ tone }: { tone: ToneResult }) {
+  const label = tuningLabel(tone);
   if (!label) return null;
   return (
     <p className="tj-tuning">
       <span className="tj-tuning-label">Tuning</span>
-      {source ? (
-        <>
-          <span className="tj-tag" data-verified="">{label}</span>
-          <SourceTag n={source} />
-        </>
-      ) : (
-        <span className="tj-tag" title="Assumed, not looked up">{label}</span>
-      )}
+      <span className="tj-tag" data-verified={tone.tuningSource ? "" : undefined}>{label}</span>
+      <SourceTag n={tone.tuningSource} />
     </p>
   );
 }
@@ -106,7 +100,7 @@ export function ToneCard({
         <Module tone="rose" icon="note" title={number ? `Tone ${toneNumber(number)}` : "Tone"} aside={tone.artist} footer={actions}>
           {media}
           <p className="tj-sheet-artist"><span className="tj-sheet-song">{tone.song}</span> by {tone.artist}</p>
-          <Tuning tuning={tone.tuning} source={tone.tuningSource} />
+          <Tuning tone={tone} />
           {tone.caveat && <p className="tj-caveat">{tone.caveat}</p>}
         </Module>
 

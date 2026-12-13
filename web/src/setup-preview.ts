@@ -78,9 +78,9 @@ export function provenance(tone: ToneResult) {
 export const toneNumber = (n: number) => String(n).padStart(4, "0");
 
 /** Short tuning text for tags; null when the tuning is unverified or missing. */
-export function verifiedTuning(tone: ToneResult): string | null {
-  const label = tone.tuning?.replace(/^unverified:\s*/i, "").trim();
-  return label && tone.tuningSource ? label : null;
+/** The tuning label without the legacy "Unverified:" prefix. Its source (if any) is tone.tuningSource. */
+export function tuningLabel(tone: ToneResult): string | null {
+  return tone.tuning?.replace(/^unverified:\s*/i, "").trim() || null;
 }
 
 export function shortDate(iso: string) {
