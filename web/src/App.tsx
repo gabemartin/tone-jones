@@ -109,7 +109,9 @@ function Main({ prefs, hash }: { prefs: Prefs; hash: string }) {
     setContextOpen(next.trim().length > 0);
   }, [entry]);
 
-  function replace(next: CacheEntry) {
+  /** Swap in an updated entry from the server (e.g. a new image), stamped with its part like the list is. */
+  function replace(updated: CacheEntry) {
+    const next = withPart(updated);
     setSaved((cur) => (cur ?? []).map((item) => (item.key === next.key ? next : item)));
     setPickerFor(null);
   }
