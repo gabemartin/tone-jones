@@ -1,6 +1,7 @@
 import { formatKnob } from "../../../shared/knob";
 import type { Row } from "../../../shared/garageband-guitar";
 import { SourceTag } from "./KnobRow";
+import { KnobGlyph } from "./KnobGlyph";
 
 /** Rows in order, bucketed by their group heading (first appearance wins the order). */
 function groupRows(rows: Row[]): [string, Row[]][] {
@@ -22,7 +23,7 @@ export function SettingsList({ rows, showWhy }: { rows: Row[]; showWhy: boolean 
       {groupRows(rows).map(([group, items]) => (
         <section key={group} className="tj-settings-group">
           {group && <h4 className="tj-settings-head">{group}</h4>}
-          <dl>
+          <dl className={items.some((r) => r.knob) ? "tj-set-dials" : undefined}>
             {items.map((r) => {
               const f = r.knob ? formatKnob(r.knob) : { primary: r.value ?? "", secondary: "" };
               return (
@@ -35,6 +36,7 @@ export function SettingsList({ rows, showWhy }: { rows: Row[]; showWhy: boolean 
                     <span className="tj-set-value">{f.primary}</span>
                     {f.secondary && <span className="tj-set-alt">{f.secondary}</span>}
                   </dd>
+                  {r.knob ? <KnobGlyph knob={r.knob} size={36} /> : <span aria-hidden />}
                   {r.bands && (
                     <ul className="tj-set-bands">
                       {r.bands.map((b) => (
