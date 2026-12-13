@@ -12,6 +12,7 @@ import { type KnobStyle } from "./KnobDial";
 import { Band, Meter, Module, Strip } from "./Module";
 import { PixelIcon } from "./PixelIcon";
 import { provenance, toneNumber } from "@/setup-preview";
+import type { AmpView } from "@/prefs";
 
 export type { KnobStyle };
 
@@ -46,6 +47,8 @@ export function ToneCard({
   library = [],
   showWhy = false,
   knobStyle = "range",
+  ampView = "graphic",
+  onAmpView = () => {},
   media,
   actions,
   number,
@@ -55,6 +58,8 @@ export function ToneCard({
   library?: Source[];
   showWhy?: boolean;
   knobStyle?: KnobStyle;
+  ampView?: AmpView;
+  onAmpView?: (view: AmpView) => void;
   /** Cover art slot, rendered inside the first module. */
   media?: ReactNode;
   /** Buttons for this entry (image, refresh, delete). Omitted on Canvas. */
@@ -181,7 +186,7 @@ export function ToneCard({
 
         {family.plugins.map((id) => {
           const RigModule = RIG_MODULES[id];
-          return <RigModule key={id} tone={tone} num={step()} showWhy={showWhy} knobStyle={knobStyle} />;
+          return <RigModule key={id} tone={tone} num={step()} showWhy={showWhy} knobStyle={knobStyle} ampView={ampView} onAmpView={onAmpView} />;
         })}
 
         {extras.length > 0 && (

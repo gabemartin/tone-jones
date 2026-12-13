@@ -15,7 +15,7 @@ import { Canvas } from "./Canvas";
 import { AppChrome } from "./chrome";
 import { Button } from "@/components/ui/button";
 import { STATIC } from "./mode";
-import { usePrefs, type Prefs } from "./prefs";
+import { usePrefs, type Prefs, type SetPrefs } from "./prefs";
 
 function useHash() {
   const [hash, setHash] = useState(location.hash);
@@ -43,12 +43,12 @@ export function App() {
   const page = canvas ? "canvas" : hash.startsWith("#/song/") ? "song" : "library";
   return (
     <AppChrome prefs={prefs} set={set} page={page}>
-      {canvas ? <Canvas prefs={prefs} /> : <Main prefs={prefs} hash={hash} />}
+      {canvas ? <Canvas prefs={prefs} setPrefs={set} /> : <Main prefs={prefs} setPrefs={set} hash={hash} />}
     </AppChrome>
   );
 }
 
-function Main({ prefs, hash }: { prefs: Prefs; hash: string }) {
+function Main({ prefs, setPrefs, hash }: { prefs: Prefs; setPrefs: SetPrefs; hash: string }) {
   const [song, setSong] = useState("");
   const [artist, setArtist] = useState("");
   const [context, setContext] = useState("");
@@ -178,6 +178,7 @@ function Main({ prefs, hash }: { prefs: Prefs; hash: string }) {
       {hashKey ? (
         <SongPage
           prefs={prefs}
+          setPrefs={setPrefs}
           saved={saved}
           entry={entry}
           number={entry ? numbers.get(entry.key) : undefined}
@@ -384,6 +385,7 @@ function Home({
 
 function SongPage({
   prefs,
+  setPrefs,
   saved,
   entry,
   number,
@@ -394,6 +396,7 @@ function SongPage({
   onDelete,
 }: {
   prefs: Prefs;
+  setPrefs: SetPrefs;
   saved: CacheEntry[] | null;
   entry: CacheEntry | null;
   number?: number;
@@ -424,6 +427,8 @@ function SongPage({
         number={number}
         showWhy={prefs.showWhy}
         knobStyle={prefs.knobStyle}
+        ampView={prefs.ampView}
+        onAmpView={(ampView) => setPrefs({ ampView })}
           media={
           <figure className="tj-cover">
             <div className="tj-cover-frame">

@@ -12,12 +12,15 @@ export const THEMES = [
 ] as const;
 
 export type ThemeId = (typeof THEMES)[number]["id"];
-export type Prefs = { dark: boolean; knobStyle: KnobStyle; showWhy: boolean; theme: ThemeId };
+/** How amp plug-ins with a drawn faceplate show: the faceplate, or a plain list of settings. */
+export type AmpView = "graphic" | "list";
+export type Prefs = { dark: boolean; knobStyle: KnobStyle; showWhy: boolean; theme: ThemeId; ampView: AmpView };
+export type SetPrefs = (p: Partial<Prefs>) => void;
 
 const KEY = "tone-jones:prefs";
 /** Bump when the default theme changes, so a saved copy of the old default is replaced once. */
 const REV = 5;
-const DEFAULTS: Prefs = { dark: false, knobStyle: "range", showWhy: false, theme: "skeuomorphism" };
+const DEFAULTS: Prefs = { dark: false, knobStyle: "range", showWhy: false, theme: "skeuomorphism", ampView: "graphic" };
 
 function isTheme(value: unknown): value is ThemeId {
   return THEMES.some((theme) => theme.id === value);
@@ -40,6 +43,7 @@ function fromStored(raw: StoredPrefs): Prefs {
     dark: typeof raw.dark === "boolean" ? raw.dark : DEFAULTS.dark,
     knobStyle: raw.knobStyle === "dial" || raw.knobStyle === "range" ? raw.knobStyle : DEFAULTS.knobStyle,
     showWhy: typeof raw.showWhy === "boolean" ? raw.showWhy : DEFAULTS.showWhy,
+    ampView: raw.ampView === "list" || raw.ampView === "graphic" ? raw.ampView : DEFAULTS.ampView,
     theme: rev >= REV && isTheme(raw.theme) ? raw.theme : DEFAULTS.theme,
   };
 }

@@ -1,13 +1,15 @@
 import type { ReactNode } from "react";
 import type { ToneResult } from "../../../shared/types";
 import type { PluginId } from "../../../shared/parts";
-import { splitTone, startingPatch } from "../../../shared/garageband";
+import { gbRows, splitTone, startingPatch } from "../../../shared/garageband";
 import { adStartingPatch, ampDesignerRows, pedalRows } from "../../../shared/garageband-guitar";
 import { GarageBandAmpPanel } from "./GarageBandAmp";
 import { KnobRow, SourceTag } from "./KnobRow";
 import type { KnobStyle } from "./KnobDial";
 import { Module, Strip } from "./Module";
 import { FitWidth } from "./FitWidth";
+import { SegmentedTabs } from "./SegmentedTabs";
+import type { AmpView } from "@/prefs";
 
 /**
  * One tone-sheet module per GarageBand plug-in. The sheet renders a family's plug-ins from
@@ -20,7 +22,15 @@ export interface RigModuleProps {
   num: string;
   showWhy: boolean;
   knobStyle: KnobStyle;
+  /** Faceplate or plain list, for plug-ins drawn as a faceplate. Remembered in prefs. */
+  ampView: AmpView;
+  onAmpView: (view: AmpView) => void;
 }
+
+const AMP_VIEWS = [
+  { value: "graphic" as const, label: "Graphic" },
+  { value: "list" as const, label: "List" },
+];
 
 const title = (num: string, text: string) => (
   <>
@@ -46,7 +56,7 @@ function PatchSteps({ start, plugin, last }: { start: { patch: { name: string; c
   );
 }
 
-function BassAmpDesignerModule({ tone, num, showWhy, knobStyle }: RigModuleProps) {
+function BassAmpDesignerModule({ tone, num, showWhy, knobStyle, ampView, onAmpView }: RigModuleProps) {
   const { gb, other } = splitTone(tone);
   const start = startingPatch(gb);
   return (
@@ -62,9 +72,14 @@ function BassAmpDesignerModule({ tone, num, showWhy, knobStyle }: RigModuleProps
         </p>
       )}
       {start && <PatchSteps start={start} plugin="Bass Amp Designer" last="Set the lit controls below." />}
-      <FitWidth natural={1000}>
-        <GarageBandAmpPanel gb={gb} showWhy={showWhy} />
-      </FitWidth>
+      <SegmentedTabs label="Show Bass Amp Designer as" className="tj-amp-view" value={ampView} onChange={onAmpView} options={AMP_VIEWS} />
+      {ampView === "list" ? (
+        <KnobRow rows={gbRows(gb)} knobStyle={knobStyle} showWhy={showWhy} />
+      ) : (
+        <FitWidth natural={1000}>
+          <GarageBandAmpPanel gb={gb} showWhy={showWhy} />
+        </FitWidth>
+      )}
       {other.length > 0 && (
         <div className="tj-divider">
           <Strip>Also in GarageBand</Strip>

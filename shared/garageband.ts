@@ -1,5 +1,6 @@
 import { knobRange, type Knob } from "./knob.js";
-import type { GarageBandAmp, GBControl, SettingRow, ToneResult } from "./types.js";
+import { GB_EQ_BANDS, type GarageBandAmp, type GBControl, type SettingRow, type ToneResult } from "./types.js";
+import type { Row } from "./garageband-guitar.js";
 
 /** GarageBand knobs read 0–10; convert any knob (clock or ten) to that scale. */
 export function toTen(k: Knob): Knob {
@@ -139,3 +140,44 @@ export function splitTone(tone: ToneResult): { gb: GarageBandAmp; other: Setting
   }
   return { gb, other };
 }
+
+/** Bass Amp Designer settings as plain rows, in panel order, skipping controls the result left out. */
+export function gbRows(gb: GarageBandAmp): Row[] {
+  const w = gb.why ?? {};
+  const d = gb.documented ?? {};
+  const onOff = (v?: boolean) => (v === undefined ? undefined : v ? "On" : "Off");
+  const rows: (Row | false)[] = [
+    (gb.amp || gb.directBox !== undefined) && { parameter: "Model", value: modelName(gb), source: d.amp },
+    !!gb.amp && { parameter: "Amp", value: menuName(gb.amp), why: w.amp, source: d.amp },
+    !!gb.cabinet && { parameter: "Cabinet", value: menuName(gb.cabinet), why: w.cabinet, source: d.cabinet },
+    !!gb.mic && { parameter: "Mic", value: gb.mic, why: w.mic, source: d.mic },
+    gb.directBox !== undefined && { parameter: "Amp / Direct Box", value: `${100 - gb.directBox}% amp · ${gb.directBox}% DI`, why: w.blend, source: d.blend },
+    !!gb.channel && { parameter: "Channel", value: gb.channel, why: w.channel, source: d.channel },
+    gb.bright !== undefined && { parameter: "Bright", value: onOff(gb.bright), why: w.bright, source: d.bright },
+    !!gb.gain && { parameter: "Gain", knob: gb.gain, why: w.gain, source: d.gain },
+    !!gb.eq && { parameter: "EQ", value: onOff(gb.eq.on), why: w.eq, source: d.eq },
+    !!gb.eq?.bass && { parameter: "Bass", knob: gb.eq.bass, why: w.bass, source: d.bass },
+    !!gb.eq?.mid && { parameter: "Mid", knob: gb.eq.mid, why: w.mid, source: d.mid },
+    !!gb.eq?.midFreq && { parameter: "Mid frequency (1 · 2 · 3)", value: String(gb.eq.midFreq), why: w.midFreq, source: d.midFreq },
+    !!gb.eq?.treble && { parameter: "Treble", knob: gb.eq.treble, why: w.treble, source: d.treble },
+    gb.eq?.low !== undefined && { parameter: "Low", value: onOff(gb.eq.low), why: w.low, source: d.low },
+    gb.eq?.high !== undefined && { parameter: "High", value: onOff(gb.eq.high), why: w.high, source: d.high },
+    !!gb.graphicEq && {
+      parameter: "Graphic EQ",
+      value: gb.graphicEq.on ? ["On", gb.graphicEq.position].filter(Boolean).join(", ") : "Off",
+      detail: gb.graphicEq.on && gb.graphicEq.bands ? GB_EQ_BANDS.map((f, i) => `${f} Hz ${fmtDb(gb.graphicEq!.bands![i])}`).join(" · ") : undefined,
+      why: w.graphicEq,
+      source: d.graphicEq,
+    },
+    !!gb.compressor && { parameter: "Compressor", value: [onOff(gb.compressor.on), gb.compressor.on && gb.compressor.mode].filter(Boolean).join(", "), why: w.compressor, source: d.compressor },
+    !!gb.compressor?.comp && { parameter: "Comp", knob: gb.compressor.comp, why: w.comp, source: d.comp },
+    !!gb.compressor?.gain && { parameter: "Comp gain", knob: gb.compressor.gain, why: w.compGain, source: d.compGain },
+    !!gb.master && { parameter: "Master", knob: gb.master, why: w.master, source: d.master },
+    !!gb.di?.boost && { parameter: "DI boost", knob: gb.di.boost, why: w.diBoost, source: d.diBoost },
+    gb.di?.hfCut !== undefined && { parameter: "DI HF cut", value: onOff(gb.di.hfCut), why: w.diHfCut, source: d.diHfCut },
+    (gb.di?.toneOn !== undefined || !!gb.di?.tone) && { parameter: "DI tone", value: [onOff(gb.di?.toneOn), gb.di?.tone && `shape ${gb.di.tone}`].filter(Boolean).join(", "), why: w.diTone, source: d.diTone },
+  ];
+  return rows.filter((r): r is Row => !!r);
+}
+
+const fmtDb = (v?: number) => (v === undefined ? "0" : v > 0 ? `+${v}` : `${v}`);

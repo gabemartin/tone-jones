@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { CacheEntry, ToneResult } from "../../shared/types";
 import { ToneCard } from "@/components/ToneCard";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { Prefs } from "./prefs";
+import type { Prefs, SetPrefs } from "./prefs";
 import { partOf, PARTS } from "../../shared/parts";
 
 // Every fixtures/*.json shows up here, hot-reloaded on save. No API calls.
@@ -16,7 +16,7 @@ const fixtures = Object.entries(modules).map(([path, f]) => ({
   result: { ...f.result, part: partOf(f.request) },
 }));
 
-export function Canvas({ prefs }: { prefs: Prefs }) {
+export function Canvas({ prefs, setPrefs }: { prefs: Prefs; setPrefs: SetPrefs }) {
   const [id, setId] = useState(fixtures[0]?.id);
   const current = fixtures.find((f) => f.id === id);
 
@@ -31,7 +31,7 @@ export function Canvas({ prefs }: { prefs: Prefs }) {
           </TabsList>
         </Tabs>
       )}
-      {current ? <ToneCard tone={current.result} showWhy={prefs.showWhy} knobStyle={prefs.knobStyle} /> : <p className="tj-note">No fixtures found.</p>}
+      {current ? <ToneCard tone={current.result} showWhy={prefs.showWhy} knobStyle={prefs.knobStyle} ampView={prefs.ampView} onAmpView={(ampView) => setPrefs({ ampView })} /> : <p className="tj-note">No fixtures found.</p>}
     </>
   );
 }

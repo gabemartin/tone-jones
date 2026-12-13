@@ -1269,6 +1269,11 @@ textarea.tj-field {
 }
 
 /* Segmented choices (part picker, Saved tones filter) reuse the tab parts above. */
+/* Graphic / List switch above a drawn amp faceplate */
+.tj-amp-view {
+  margin-bottom: 10px;
+}
+
 .tj-segmented .tj-tabs {
   padding-left: 0;
   padding-right: 0;
