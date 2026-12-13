@@ -10,6 +10,7 @@ Every surface is built from the same parts, so a theme only has to paint them on
 | Strip, blush, cells, tag, meter | `tj-strip`, `tj-blush`, `tj-cells`, `tj-tag`, `tj-meter` | Pieces inside a module body |
 | Field, button | `tj-field`, `[data-slot=button]` | Controls |
 | Segmented choice | `tj-segmented` (+ `tj-tabs` / `tj-tab` / `tj-tab-count`), `tj-filter` | Part picker and Saved tones filter; painted by the tab rules |
+| Gear list and edit dialog | `tj-gear-panel`, `tj-gear-item`, `tj-dialog-form`, `tj-fieldset`, `tj-field-hint` | My gear and its Edit/Add dialog |
 | Part tag | `tj-tag tj-part-tag[data-part="bass|rhythm|lead"]` | Which part a saved tone is for |
 
 `contract.css` lays these out and declares every token with a neutral default. Themes override tokens under `[data-theme="…"]` and may add rules. Bass drawings, the control plate and the GarageBand panel are never themed; they are the user's real gear.

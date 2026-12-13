@@ -56,16 +56,19 @@ npx tsx .cursor/skills/tone-jones-import/scripts/brief.ts "Witchy Woman" "Eagles
 npx tsx .cursor/skills/tone-jones-import/scripts/save.ts <key>
 ```
 
-Add `--part rhythm` or `--part lead` to `brief.ts` for a guitar part. `save.ts` refuses to write until the entry matches the schema. Finished examples: `fixtures/eagles--witchy-woman--3bf89146.json` (bass) and `fixtures/mountain--mississippi-queen--lead--0e8c6097.json` (lead).
+Add `--part rhythm` or `--part lead` to `brief.ts` for a guitar part. `save.ts` refuses to write until the entry matches the schema. Finished examples: `fixtures/eagles--witchy-woman--3bf89146.json` (bass) and `fixtures/mountain--mississippi-queen--lead--14d83b16.json` (lead).
 
 ## Make it yours
 
-Edit `DEFAULT_GEAR` in `web/src/gear.ts` so the answers match your basses, guitars and amp. Changing the gear a part uses changes that part's cache key, so a song is generated again for the new rig. Bass keys hash only the bass gear, so editing guitars never touches saved bass tones.
+Open **My gear** in the app to edit, add or remove basses and guitars and to set your rig. Each instrument has required fields (make, model, pickups, controls; new ones also need strings and scale) and optional context (electronics, setup, notes, finish, year). Your gear is saved in `.cache/gear.json`, which the import scripts read too; `shared/default-gear.ts` is the starting list.
+
+Only sound fields are sent with a lookup. Changing them changes that part's cache key, so a song is generated again for the new rig; finish and year never do. Bass keys hash only the bass gear, so editing guitars never touches saved bass tones.
 
 Parts and instruments are data, not code paths:
 
 - `shared/parts.ts`: every part (bass, rhythm, lead), its instrument family, and the GarageBand plug-ins it uses. Add a part here.
-- `shared/instruments.ts`: the control layout of each instrument you own. Add a bass or guitar here.
+- `shared/instruments.ts`: control layouts (Precision, P/J, Jazz, StingRay, Telecaster, Les Paul). Add one here to get a drawn control plate; otherwise pick Other in My gear and describe the controls.
+- `shared/gear.ts`: the instrument fields. The edit dialog, validation and the lookup text all come from `INSTRUMENT_FIELDS`, so a new field is one entry.
 - `shared/garageband-guitar.ts`: Amp Designer and Pedalboard names, copied from GarageBand's own files.
 - `web/src/components/RigModules.tsx`: one tone-sheet module per plug-in. Swap one for a richer view without touching data code.
 

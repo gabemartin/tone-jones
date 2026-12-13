@@ -10,7 +10,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { ToneRequest } from "../../../../shared/types.ts";
-import { cache, DEFAULT_GEAR, DRAFTS, draftPaths, latestFor, parts, spec, writeJson, type DraftRequest, type Kind } from "./lib.ts";
+import { cache, CURRENT_GEAR, DRAFTS, draftPaths, latestFor, parts, spec, writeJson, type DraftRequest, type Kind } from "./lib.ts";
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(name);
@@ -26,7 +26,7 @@ if (!song?.trim() || !artist?.trim() || !parts.isPart(partArg)) {
 }
 const part = partArg;
 
-// Refresh re-sends the saved request (its gear and context); a new search uses DEFAULT_GEAR, as the home page does.
+// Refresh re-sends the saved request (its gear and context); a new search uses the gear from My gear, as the home page does.
 const saved = refresh ? await latestFor(song.trim(), artist.trim(), part) : null;
 if (refresh && !saved) {
   console.error(`Nothing saved for the ${part} part of "${song}" by ${artist} to refresh. Run without --refresh.`);
@@ -34,7 +34,7 @@ if (refresh && !saved) {
 }
 const request: ToneRequest = saved
   ? { ...saved.request }
-  : { song: song.trim(), artist: artist.trim(), ...parts.partField(part), gear: DEFAULT_GEAR, context: "" };
+  : { song: song.trim(), artist: artist.trim(), ...parts.partField(part), gear: CURRENT_GEAR, context: "" };
 if (contextFile) request.context = await readFile(path.resolve(contextFile), "utf8");
 
 const hit = await cache.getCached(request);

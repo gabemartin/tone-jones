@@ -1092,6 +1092,123 @@
   outline: none;
 }
 
+/* My gear: instruments listed by family, each with an Edit button. */
+.tj-gear-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tj-gear-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tj-gear-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tj-gear-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--m-dots-line);
+}
+
+.tj-gear-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tj-gear-name {
+  font-weight: 600;
+}
+
+.tj-gear-detail {
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+.tj-gear-add {
+  align-self: flex-start;
+}
+
+/* Edit dialog built from field definitions (FieldsDialog). */
+.tj-dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tj-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 62vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.tj-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tj-fieldset-title {
+  margin-bottom: 4px;
+  font: var(--label-font);
+  text-transform: var(--label-transform);
+  letter-spacing: var(--label-tracking);
+}
+
+.tj-req {
+  color: var(--destructive, #c00);
+}
+
+.tj-optional,
+.tj-field-hint {
+  font-size: 0.85em;
+  opacity: 0.65;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.tj-field[aria-invalid] {
+  outline: 2px solid var(--destructive, #c00);
+}
+
+textarea.tj-field {
+  resize: vertical;
+}
+
+.tj-dialog-errors {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.tj-dialog-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tj-dialog-spacer {
+  flex: 1;
+}
+
 /* Segmented choices (part picker, Saved tones filter) reuse the tab parts above. */
 .tj-segmented .tj-tabs {
   padding-left: 0;

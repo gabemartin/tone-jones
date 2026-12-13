@@ -17,7 +17,10 @@ export const spec = await load<typeof import("../../../../server/tone-spec.ts")>
 export const cache = await load<typeof import("../../../../server/cache.ts")>("server/cache.ts");
 export const instruments = await load<typeof import("../../../../shared/instruments.ts")>("shared/instruments.ts");
 export const parts = await load<typeof import("../../../../shared/parts.ts")>("shared/parts.ts");
-export const { DEFAULT_GEAR } = await load<typeof import("../../../../web/src/gear.ts")>("web/src/gear.ts");
+const { toGearProfile } = await load<typeof import("../../../../shared/gear.ts")>("shared/gear.ts");
+const { loadGear } = await load<typeof import("../../../../server/gear-store.ts")>("server/gear-store.ts");
+/** The gear saved in My gear (.cache/gear.json), or the defaults: what the home page sends. */
+export const CURRENT_GEAR = toGearProfile(await loadGear());
 
 export const DRAFTS = path.join(ROOT, ".cache/drafts");
 export const draftPaths = (key: string) => ({

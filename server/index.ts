@@ -7,6 +7,7 @@ import { contextBlocks } from "./context.js";
 import { searchImages } from "./images.js";
 import { anchor, complete, malformedHint, MAX_SEARCHES, prompt, submitTool, SUBMIT_TOOL_NAME } from "./tone-spec.js";
 import { isPart, partOf, PARTS } from "../shared/parts.js";
+import { loadGear, saveGear } from "./gear-store.js";
 import { fetchImage, saveUpload, storeImage, UPLOAD_DIR } from "./uploads.js";
 
 const MISSING_KEY =
@@ -67,6 +68,19 @@ app.post(
   },
 );
 app.use("/api/uploads", express.static(UPLOAD_DIR, { maxAge: "1y", immutable: true }));
+
+app.get("/api/gear", async (_req, res) => {
+  res.json(await loadGear());
+});
+
+app.put("/api/gear", async (req, res) => {
+  const gear = await saveGear(req.body);
+  if (typeof gear === "string") {
+    res.status(400).json({ error: gear });
+    return;
+  }
+  res.json(gear);
+});
 
 app.get("/api/tones", async (_req, res) => {
   res.json(await listCached());

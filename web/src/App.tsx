@@ -1,8 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
-import type { CacheEntry, GearProfile } from "../../shared/types";
-import { DEFAULT_PART, FAMILIES, PART_IDS, PARTS, partField, partOf, withPart, type Part } from "../../shared/parts";
-import { DEFAULT_GEAR } from "./gear";
+import type { CacheEntry } from "../../shared/types";
+import { toGearProfile, type Gear } from "../../shared/gear";
+import { DEFAULT_SETUP } from "../../shared/default-gear";
+import { DEFAULT_PART, PART_IDS, PARTS, partField, partOf, withPart, type Part } from "../../shared/parts";
 import { SegmentedTabs } from "@/components/SegmentedTabs";
+import { GearPanel } from "@/components/GearPanel";
 import { ToneCard } from "@/components/ToneCard";
 import { ContextEditor } from "@/components/ContextEditor";
 import { SongTile } from "@/components/SongTile";
@@ -52,7 +54,7 @@ function Main({ prefs, hash }: { prefs: Prefs; hash: string }) {
   const [context, setContext] = useState("");
   const [contextOpen, setContextOpen] = useState(false);
   const [contextBusy, setContextBusy] = useState(false);
-  const [gear, setGear] = useState<GearProfile>(DEFAULT_GEAR);
+  const [gear, setGear] = useState<Gear>(DEFAULT_SETUP);
   const [part, setPart] = useState<Part>(DEFAULT_PART);
   const [saved, setSaved] = useState<CacheEntry[] | null>(null);
   const [loading, setLoading] = useState(false);
@@ -74,7 +76,16 @@ function Main({ prefs, hash }: { prefs: Prefs; hash: string }) {
 
   useEffect(() => {
     loadSaved();
+    if (!STATIC) fetch("/api/gear").then((r) => (r.ok ? r.json() : null)).then((g: Gear | null) => g && setGear(g)).catch(() => {});
   }, []);
+
+  /** Save My gear on the server, so the import scripts and the next visit see it too. */
+  async function saveGear(next: Gear) {
+    const res = await fetch("/api/gear", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(next) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error ?? "Could not save gear");
+    setGear(data as Gear);
+  }
 
   // Stable catalogue numbers: the oldest saved tone is 0001.
   const numbers = useMemo(() => {
@@ -93,8 +104,6 @@ function Main({ prefs, hash }: { prefs: Prefs; hash: string }) {
     const next = entry.request.context ?? "";
     setSong(entry.request.song);
     setArtist(entry.request.artist);
-    // Entries saved before guitars existed have none in their gear: keep the defaults for those.
-    setGear({ ...DEFAULT_GEAR, ...entry.request.gear });
     setPart(partOf(entry.request));
     setContext(next);
     setContextOpen(next.trim().length > 0);
@@ -112,7 +121,7 @@ function Main({ prefs, hash }: { prefs: Prefs; hash: string }) {
       const res = await fetch("/api/tone", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ song, artist, ...partField(part), gear, context }),
+        body: JSON.stringify({ song, artist, ...partField(part), gear: toGearProfile(gear), context }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Request failed");
@@ -189,7 +198,7 @@ function Main({ prefs, hash }: { prefs: Prefs; hash: string }) {
           contextBusy={contextBusy}
           setContextBusy={setContextBusy}
           gear={gear}
-          setGear={setGear}
+          onGearChange={saveGear}
           part={part}
           setPart={setPart}
           saved={saved}
@@ -218,7 +227,7 @@ function Home({
   contextBusy,
   setContextBusy,
   gear,
-  setGear,
+  onGearChange,
   part,
   setPart,
   saved,
@@ -239,8 +248,8 @@ function Home({
   setContextOpen: (v: boolean) => void;
   contextBusy: boolean;
   setContextBusy: (v: boolean) => void;
-  gear: GearProfile;
-  setGear: (g: GearProfile) => void;
+  gear: Gear;
+  onGearChange: (g: Gear) => Promise<void>;
   part: Part;
   setPart: (p: Part) => void;
   saved: CacheEntry[] | null;
@@ -314,27 +323,7 @@ function Home({
               <span className="tj-module-aside tj-details-state" aria-hidden="true" />
             </summary>
             <div className="tj-module-body tj-gear">
-              {Object.values(FAMILIES).flatMap(({ gearKey, noun }) => {
-                const list = gear[gearKey] ?? [];
-                return list.map((name, i) => (
-                  <label key={`${gearKey}-${i}`} className="tj-label">
-                    <span>{noun.charAt(0).toUpperCase() + noun.slice(1)} {i + 1}</span>
-                    <input
-                      className="tj-field"
-                      value={name}
-                      onChange={(e) => setGear({ ...gear, [gearKey]: list.map((item, j) => (j === i ? e.target.value : item)) })}
-                    />
-                  </label>
-                ));
-              })}
-              <label className="tj-label">
-                <span>Rig</span>
-                <input className="tj-field" value={gear.rig} onChange={(e) => setGear({ ...gear, rig: e.target.value })} />
-              </label>
-              <label className="tj-label">
-                <span>Alt amp</span>
-                <input className="tj-field" value={gear.altAmp ?? ""} onChange={(e) => setGear({ ...gear, altAmp: e.target.value })} />
-              </label>
+              <GearPanel gear={gear} onChange={onGearChange} />
             </div>
           </details>
         </form>
