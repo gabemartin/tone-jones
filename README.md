@@ -64,6 +64,18 @@ Edit `DEFAULT_GEAR` in `web/src/gear.ts` so the answers match your basses and am
 
 Themes live in `web/src/themes/`. Read `web/src/themes/README.md` to add one. In Cursor, the `tone-jones-theme` skill (`.cursor/skills/tone-jones-theme`) walks through that.
 
+## Publish to GitHub Pages
+
+The public site is a read-only catalog: the songs already saved, with no tone finder and no API. It is built from `web/public/catalog/`, not from the live `.cache/` folder.
+
+One time, in the GitHub repo: Settings, then Pages, then set Source to **GitHub Actions**. After that, every push to `main` publishes https://gabemartin.github.io/tone-jones/.
+
+To add a song to the live site:
+
+1. Add the song locally.
+2. Run `npm run export:catalog`.
+3. Commit `web/public/catalog/` and push.
+
 ## Security
 
 This server is for you, on this computer.
@@ -78,6 +90,8 @@ This server is for you, on this computer.
 | --- | --- |
 | `npm run dev` | API and web app together |
 | `npm run build` | Static build in `dist/` |
+| `npm run export:catalog` | Copy saved tones and images into `web/public/catalog/` |
+| `npm run build:pages` | Read-only catalog build for GitHub Pages |
 | `npm run typecheck` | `tsc --noEmit` |
 
 ## License

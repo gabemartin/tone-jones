@@ -17,8 +17,8 @@ export function SongTile({
 }: {
   entry: CacheEntry;
   number: number;
-  onPickImage: (entry: CacheEntry) => void;
-  onDelete: (entry: CacheEntry) => void;
+  onPickImage?: (entry: CacheEntry) => void;
+  onDelete?: (entry: CacheEntry) => void;
 }) {
   const { song, artist } = entry.request;
   const preview = setupPreview(entry.result);
@@ -42,14 +42,20 @@ export function SongTile({
             <Meter value={share} label={`${p.documented} of ${p.total} settings documented`} />
             <span className="tj-foot-text">{p.total ? `${p.documented}/${p.total} documented` : "Legacy result"}</span>
           </span>
-          <span className="tj-foot-actions">
-            <button type="button" className="tj-icon-btn" aria-label={entry.image ? `Change image for ${song}` : `Pick image for ${song}`} title={entry.image ? "Change image" : "Pick image"} onClick={() => onPickImage(entry)}>
-              <PixelIcon name="image" />
-            </button>
-            <button type="button" className="tj-icon-btn tj-icon-btn-danger" aria-label={`Delete ${song}`} title="Delete" onClick={() => onDelete(entry)}>
-              <PixelIcon name="trash" />
-            </button>
-          </span>
+          {(onPickImage || onDelete) && (
+            <span className="tj-foot-actions">
+              {onPickImage && (
+                <button type="button" className="tj-icon-btn" aria-label={entry.image ? `Change image for ${song}` : `Pick image for ${song}`} title={entry.image ? "Change image" : "Pick image"} onClick={() => onPickImage(entry)}>
+                  <PixelIcon name="image" />
+                </button>
+              )}
+              {onDelete && (
+                <button type="button" className="tj-icon-btn tj-icon-btn-danger" aria-label={`Delete ${song}`} title="Delete" onClick={() => onDelete(entry)}>
+                  <PixelIcon name="trash" />
+                </button>
+              )}
+            </span>
+          )}
         </>
       }
     >

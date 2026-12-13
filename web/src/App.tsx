@@ -10,6 +10,7 @@ import { PixelIcon } from "@/components/PixelIcon";
 import { Canvas } from "./Canvas";
 import { AppChrome } from "./chrome";
 import { Button } from "@/components/ui/button";
+import { STATIC } from "./mode";
 import { usePrefs, type Prefs } from "./prefs";
 
 function useHash() {
@@ -56,7 +57,7 @@ function Main({ prefs, hash }: { prefs: Prefs; hash: string }) {
   const [pickerFor, setPickerFor] = useState<CacheEntry | null>(null);
 
   const loadSaved = (): Promise<CacheEntry[]> =>
-    fetch("/api/cache")
+    fetch(STATIC ? `${import.meta.env.BASE_URL}catalog/tones.json` : "/api/cache")
       .then((r) => r.json())
       .then((list: CacheEntry[]) => {
         setSaved(list);
@@ -188,11 +189,11 @@ function Main({ prefs, hash }: { prefs: Prefs; hash: string }) {
           loading={loading}
           error={error}
           onSubmit={run}
-          onPickImage={setPickerFor}
-          onDelete={remove}
+          onPickImage={STATIC ? undefined : setPickerFor}
+          onDelete={STATIC ? undefined : remove}
         />
       )}
-      <ImagePicker entry={pickerFor} onClose={() => setPickerFor(null)} onSaved={replace} />
+      {!STATIC && <ImagePicker entry={pickerFor} onClose={() => setPickerFor(null)} onSaved={replace} />}
     </>
   );
 }
@@ -235,12 +236,12 @@ function Home({
   loading: boolean;
   error: string | null;
   onSubmit: () => void;
-  onPickImage: (entry: CacheEntry) => void;
-  onDelete: (entry: CacheEntry) => void;
+  onPickImage?: (entry: CacheEntry) => void;
+  onDelete?: (entry: CacheEntry) => void;
 }) {
   return (
-    <div className="tj-cols">
-      <div className="tj-col tj-col-aside" data-tone="rose">
+    <div className={STATIC ? "tj-cols tj-cols-single" : "tj-cols"}>
+      {!STATIC && <div className="tj-col tj-col-aside" data-tone="rose">
         <Band tone="rose">Find a tone</Band>
         <form className="tj-finder" autoComplete="off" onSubmit={(e) => { e.preventDefault(); if (!contextBusy) onSubmit(); }}>
           <Module
@@ -324,7 +325,7 @@ function Home({
             <li><span className="tj-source-num">03</span><span>Results are saved here. <b>Refresh</b> on a tone asks again with your latest context.</span></li>
           </ol>
         </Module>
-      </div>
+      </div>}
 
       <div className="tj-col tj-col-main" data-tone="olive">
         <Band tone="olive" aside={saved && <span className="tj-band-count">{saved.length}<span className="sr-only"> saved</span></span>}>
@@ -393,11 +394,13 @@ function SongPage({
         number={number}
         showWhy={prefs.showWhy}
         knobStyle={prefs.knobStyle}
-        media={
+          media={
           <figure className="tj-cover">
             <div className="tj-cover-frame">
               {entry.image ? (
                 <img src={entry.image.src} alt="" width={entry.image.width} height={entry.image.height} />
+              ) : STATIC ? (
+                <div className="tj-cover-empty" />
               ) : (
                 <button type="button" className="tj-cover-empty" onClick={() => onPickImage(entry)}>
                   <PixelIcon name="image" size={14} />
@@ -409,11 +412,13 @@ function SongPage({
           </figure>
         }
         actions={
-          <>
-            <Button type="button" onClick={() => onPickImage(entry)}><PixelIcon name="image" /> Image</Button>
-            <Button type="button" disabled={loading} onClick={() => onRefresh(entry)}><PixelIcon name="refresh" /> {loading ? "Refreshing…" : "Refresh"}</Button>
-            <Button type="button" variant="destructive" onClick={() => onDelete(entry)}><PixelIcon name="trash" /> Delete</Button>
-          </>
+          STATIC ? undefined : (
+            <>
+              <Button type="button" onClick={() => onPickImage(entry)}><PixelIcon name="image" /> Image</Button>
+              <Button type="button" disabled={loading} onClick={() => onRefresh(entry)}><PixelIcon name="refresh" /> {loading ? "Refreshing…" : "Refresh"}</Button>
+              <Button type="button" variant="destructive" onClick={() => onDelete(entry)}><PixelIcon name="trash" /> Delete</Button>
+            </>
+          )
         }
       />
     </>

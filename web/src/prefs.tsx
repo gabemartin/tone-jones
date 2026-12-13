@@ -72,7 +72,6 @@ export function PrefsBar({ prefs, set }: { prefs: Prefs; set: (p: Partial<Prefs>
 export function ThemeSelect({ prefs, set }: { prefs: Prefs; set: (p: Partial<Prefs>) => void }) {
   return (
     <label className="tj-theme">
-      <span className="tj-theme-label">Theme selecta</span>
       <span className="tj-theme-field">
         <select
           className="tj-select"

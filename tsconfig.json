@@ -20,6 +20,7 @@
   },
   "include": [
     "shared",
+    "scripts",
     "server",
     "web",
     "vite.config.ts"

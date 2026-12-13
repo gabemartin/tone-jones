@@ -8,13 +8,12 @@ What the DOM looks like, which class or attribute to target for character rules,
 .tj-app
   header.tj-masthead > .tj-shell.tj-masthead-inner
     a.tj-wordmark > svg.tj-mark (.tj-mark-on / .tj-mark-off rects) + .tj-wordmark-text (.tj-wordmark-title, .tj-wordmark-sub)
-    .tj-masthead-right > .tj-masthead-note*
+    .tj-masthead-right > label.tj-theme > .tj-theme-field > select.tj-select
   nav.tj-nav
     .tj-shell.tj-nav-inner
       .tj-nav-group > a.tj-nav-btn[aria-current=page]  (icon box .tj-nav-ico + label)
       .tj-nav-sep
       .tj-prefs > button.tj-nav-btn[aria-pressed]
-      label.tj-theme > .tj-theme-label + .tj-theme-field > select.tj-select
     .tj-shell.tj-subbar > p.tj-subbar-line
   main.tj-shell.tj-main
   footer.tj-footer

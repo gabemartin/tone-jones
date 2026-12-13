@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { HeadstockMark } from "@/themes/HeadstockMark";
 import { PixelIcon } from "@/components/PixelIcon";
+import { STATIC } from "./mode";
 import { PrefsBar, ThemeSelect, type Prefs } from "./prefs";
 
 export type Page = "library" | "song" | "canvas";
@@ -34,8 +35,7 @@ export function AppChrome({
             </span>
           </a>
           <span className="tj-masthead-right">
-            <span className="tj-masthead-note">Saved on this machine</span>
-            <span className="tj-masthead-note">No account, no cloud</span>
+            <ThemeSelect prefs={prefs} set={set} />
           </span>
         </div>
       </header>
@@ -47,14 +47,15 @@ export function AppChrome({
               <span className="tj-nav-ico"><PixelIcon name="note" /></span>
               <span>Library</span>
             </a>
-            <a className="tj-nav-btn" href="#/canvas" aria-current={page === "canvas" ? "page" : undefined}>
-              <span className="tj-nav-ico"><PixelIcon name="pin" /></span>
-              <span>Canvas</span>
-            </a>
+            {!STATIC && (
+              <a className="tj-nav-btn" href="#/canvas" aria-current={page === "canvas" ? "page" : undefined}>
+                <span className="tj-nav-ico"><PixelIcon name="pin" /></span>
+                <span>Canvas</span>
+              </a>
+            )}
           </div>
           <span className="tj-nav-sep" aria-hidden="true" />
           <PrefsBar prefs={prefs} set={set} />
-          <ThemeSelect prefs={prefs} set={set} />
         </div>
         <div className="tj-shell tj-subbar">
           <p className="tj-subbar-line">{PAGE_LINE[page]}</p>
@@ -65,7 +66,9 @@ export function AppChrome({
 
       <footer className="tj-footer">
         <div className="tj-shell">
-          Tone Jones keeps every result and image in <code>.cache/</code> on this computer. Settings marked documented cite a source; everything else is a starting point to adjust by ear.
+          {STATIC
+            ? "Settings marked documented cite a source; everything else is a starting point to adjust by ear."
+            : <>Tone Jones keeps every result and image in <code>.cache/</code> on this computer. Settings marked documented cite a source; everything else is a starting point to adjust by ear.</>}
         </div>
       </footer>
     </div>

@@ -1,0 +1,5004 @@
+[
+  {
+    "key": "aerosmith--sweet-emotion--3bf89146",
+    "createdAt": "2026-12-12T19:39:00.092Z",
+    "request": {
+      "song": "Sweet Emotion",
+      "artist": "Aerosmith",
+      "gear": {
+        "basses": [
+          "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+          "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+          "Fender Jazz Bass: two single-coil pickups",
+          "Sterling by Music Man StingRay: two humbuckers (HH)"
+        ],
+        "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+        "altAmp": "Roland DB-500"
+      }
+    },
+    "result": {
+      "song": "Sweet Emotion",
+      "artist": "Aerosmith",
+      "tuning": "Standard (E A D G)",
+      "summary": "Round, woody and slightly gritty rock bass: a Jazz Bass into a modified Ampeg B-15, with a direct feed from the amp head blended with an RE20 on the cab. A bass marimba doubled the riff to add wooden punch and attack.",
+      "setup": {
+        "bestBass": "3. Fender Jazz Bass. Hamilton says his early-60s stack-knob Jazz is the bass he used on Sweet Emotion, so this is the closest match.",
+        "bestBassSource": 3,
+        "pickupsAndTone": "On the Jazz Bass, set the neck pickup to 10 and the bridge to about 7-8 so both pickups are on. Set the tone to about 7-8 for a round sound with a little bite. This is inferred, because no source gives his knob positions or strings for the 1975 session.",
+        "dampingAndTechnique": "Play fingerstyle. The intro figure is played with the 2nd finger at the 12th fret, rolling smoothly across to the G string. Keep the notes short and dry with a firm attack. The marimba doubling added the percussive point on each note, so dig in a little harder to imitate it."
+      },
+      "bassSettings": [
+        {
+          "bass": "Fender Jazz Bass",
+          "fit": "Closest match: it is the same type of bass Hamilton says he used on the record.",
+          "controls": [
+            {
+              "control": "Neck volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The neck pickup supplies the round, woody low end."
+            },
+            {
+              "control": "Bridge volume",
+              "knob": {
+                "unit": "ten",
+                "from": 7,
+                "to": 8
+              },
+              "why": "Blending in the bridge adds the midrange definition for the riff."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 7,
+                "to": 8
+              },
+              "why": "This keeps some bite while taking off the harsh top."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass (P/J)",
+          "fit": "Good: the split-coil gives thick lows, and the bridge single-coil adds Jazz-style definition.",
+          "controls": [
+            {
+              "control": "P volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The split-coil carries the weight and warmth."
+            },
+            {
+              "control": "J volume",
+              "knob": {
+                "unit": "ten",
+                "from": 5,
+                "to": 6
+              },
+              "why": "A little bridge pickup adds the Jazz-like midrange clarity."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 7,
+                "to": 7
+              },
+              "why": "This rounds off the top end for the woody sound."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass (split-coil only)",
+          "fit": "Decent: it is thick and warm, but it lacks the Jazz's midrange definition.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Run it full for a strong signal into the amp."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 7
+              },
+              "why": "The flatwounds are already dark, so only roll off a little."
+            }
+          ]
+        },
+        {
+          "bass": "Sterling by Music Man StingRay",
+          "fit": "Furthest away: it is brighter and more modern, so tame the treble.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 8,
+                "to": 9
+              },
+              "why": "Keep it high but below clipping so the interface input stays clean."
+            },
+            {
+              "control": "Treble",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              },
+              "why": "Cutting the treble avoids the glassy active top end."
+            },
+            {
+              "control": "Bass",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 6
+              },
+              "why": "A small boost adds some of the B-15's warmth."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 2,
+              "why": "Both humbuckers give a fuller midrange, closer to the Jazz with both pickups on."
+            }
+          ]
+        }
+      ],
+      "garageband": {
+        "amp": "Flip Top Amp",
+        "cabinet": "Flip Top 1x15\"",
+        "mic": "Dynamic 421",
+        "bright": false,
+        "channel": "II",
+        "gain": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "eq": {
+          "on": true,
+          "bass": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          },
+          "mid": {
+            "unit": "ten",
+            "from": 5,
+            "to": 6
+          },
+          "treble": {
+            "unit": "ten",
+            "from": 4,
+            "to": 5
+          },
+          "midFreq": 2
+        },
+        "graphicEq": {
+          "on": true,
+          "position": "post",
+          "bands": [
+            2,
+            1,
+            1,
+            0,
+            1,
+            0,
+            -3
+          ]
+        },
+        "compressor": {
+          "on": true,
+          "mode": "soft",
+          "comp": {
+            "unit": "ten",
+            "from": 4,
+            "to": 4
+          },
+          "gain": {
+            "unit": "ten",
+            "from": 4,
+            "to": 5
+          }
+        },
+        "master": {
+          "unit": "ten",
+          "from": 6,
+          "to": 6
+        },
+        "directBox": 50,
+        "why": {
+          "amp": "The Flip Top is GarageBand's B-15-style amp, and the record used a modified B-15.",
+          "cabinet": "The B-15 is a 1x15 cab.",
+          "mic": "GarageBand has no RE20, so the 421 is the closest wide-range dynamic mic.",
+          "channel": "These basses are passive or moderate output, so use II and make up the level with gain.",
+          "gain": "Messina says the modified B-15 gave some good grit, so push the gain to a moderate level.",
+          "bright": "Keep the sound dark and round.",
+          "eq": "This is a gentle warm shape.",
+          "graphicEq": "A small low and 250 Hz lift with the top rolled off, in the spirit of Messina's habit of adding low end and 250 Hz.",
+          "compressor": "A soft, slow compressor keeps the riff even without squashing it.",
+          "master": "A moderate master avoids clipping the output.",
+          "blend": "Messina combined a direct feed from the amp head with an RE20 on the cab, so blend them about 50/50."
+        },
+        "documented": {
+          "amp": 1
+        }
+      },
+      "quickDial": [
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo input mode",
+          "value": "INST",
+          "why": "Bass plugs straight into the instrument input."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo gain",
+          "knob": {
+            "unit": "clock",
+            "from": 11,
+            "to": 1
+          },
+          "detail": "Green halo, only occasional yellow",
+          "why": "This avoids clipping and keeps the amp sim's grit controlled."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Air mode",
+          "value": "Off",
+          "why": "The record is dark and round, so skip the added top end."
+        },
+        {
+          "section": "Mix",
+          "parameter": "Pan",
+          "value": "Center",
+          "detail": "Bass sits dead center",
+          "why": "Bass and drums were kept in the center of the mix.",
+          "source": 4
+        }
+      ],
+      "altAmp": {
+        "name": "Roland DB-500",
+        "rows": [
+          {
+            "parameter": "Input gain",
+            "knob": {
+              "unit": "clock",
+              "from": 11,
+              "to": 12
+            },
+            "value": "Set so peaks just flicker the clip LED",
+            "detail": "Use a little drive for B-15-style grit"
+          },
+          {
+            "parameter": "Bass",
+            "knob": {
+              "unit": "clock",
+              "from": 12,
+              "to": 1
+            },
+            "value": "Slight boost"
+          },
+          {
+            "parameter": "Low mid / Mid",
+            "knob": {
+              "unit": "clock",
+              "from": 12,
+              "to": 1
+            },
+            "value": "Flat to slight boost",
+            "detail": "Pick a frequency around 250-500 Hz if selectable"
+          },
+          {
+            "parameter": "High mid",
+            "knob": {
+              "unit": "clock",
+              "from": 11,
+              "to": 12
+            },
+            "value": "Flat to slightly cut"
+          },
+          {
+            "parameter": "Treble",
+            "knob": {
+              "unit": "clock",
+              "from": 10,
+              "to": 11
+            },
+            "value": "Cut a little for a dark, round tone"
+          },
+          {
+            "parameter": "Compressor",
+            "knob": {
+              "unit": "clock",
+              "from": 10,
+              "to": 11
+            },
+            "value": "Light"
+          },
+          {
+            "parameter": "Master",
+            "knob": {
+              "unit": "clock",
+              "from": 10,
+              "to": 12
+            },
+            "value": "Set to taste"
+          }
+        ],
+        "caveat": "The DB-500 control names and layout here are from general knowledge, not verified against its manual."
+      },
+      "caveat": "The amp, mic and DI chain are documented, but strings, knob positions and EQ are inferred.",
+      "sources": [
+        {
+          "title": "Classic Tracks: Aerosmith \"Walk This Way\" (Mix Online)",
+          "url": "https://www.mixonline.com/recording/classic-tracks-aerosmith-walk-way-429406"
+        },
+        {
+          "title": "Interview with Jay Messina (Gearspace)",
+          "url": "https://gearspace.com/board/interviews/1408849-interview-jay-messina.html"
+        },
+        {
+          "title": "Aerosmith's Tom Hamilton interview (MusicRadar)",
+          "url": "https://www.musicradar.com/news/aerosmiths-tom-hamilton-i-think-that-nowadays-weve-all-become-a-little-better-at-having-respect-for-each-others-soft-spots"
+        },
+        {
+          "title": "Recording Engineer Jay Messina, page 2 (Sound & Vision)",
+          "url": "https://www.soundandvision.com/content/recording-engineer-jay-messina-page-2"
+        },
+        {
+          "title": "Tom Hamilton reveals the inspiration behind Sweet Emotion (Guitar World)",
+          "url": "https://www.guitarworld.com/features/tom-hamilton-reveals-the-inspiration-behind-sweet-emotion"
+        }
+      ]
+    },
+    "image": {
+      "src": "catalog/images/be9f6109b923a2a2093b23ca9557eb436ee4f41f.webp",
+      "width": 1200,
+      "height": 1200,
+      "source": "iTunes",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ad/c4/6f/adc46ff2-77c1-8a5b-562a-f5bca4ad3d1c/23UMGIM63562.rgb.jpg/1200x1200bb.jpg"
+    }
+  },
+  {
+    "key": "mountain--mississippi-queen--3bf89146",
+    "createdAt": "2026-12-09T12:03:06.931Z",
+    "request": {
+      "song": "Mississippi Queen",
+      "artist": "Mountain",
+      "gear": {
+        "basses": [
+          "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+          "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+          "Fender Jazz Bass: two single-coil pickups",
+          "Sterling by Music Man StingRay: two humbuckers (HH)"
+        ],
+        "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+        "altAmp": "Roland DB-500"
+      }
+    },
+    "result": {
+      "song": "Mississippi Queen",
+      "artist": "Mountain",
+      "tuning": "Standard (E A D G)",
+      "summary": "A thick, snarling, full-time tube-overdriven tone with heavy neck-humbucker wool and biting upper-mid bark. Felix Pappalardi locks into Corky Laing's cowbell-counted stomp, leaving crisp holes under Leslie West's Les Paul Junior riff before answering with gritty, singing blues fills.",
+      "caveat": "Pappalardi's exact Record Plant studio chain for this track isn't logged separately from his 1970–71 Mountain rig (a modified Gibson EB-1/EB-0 straight into cranked Sunn tube stacks), so the GarageBand settings translate his 1971 Sounds interview settings onto Bass Amp Designer.",
+      "setup": {
+        "bestBass": "4 Sterling by Music Man StingRay (two humbuckers, HH): Pappalardi played a short-scale Gibson EB-1 or EB-0 with a hot neck humbucker, which you don't own; soloing the StingRay's neck humbucker (position 3) with Bass slightly boosted and Treble near flat is the closest match to that thick, high-output neck-humbucker drive.",
+        "pickupsAndTone": "Select position 3 (neck humbucker only), set Volume to 8–10 so you can clean up slightly from the bass as Pappalardi did, nudge Bass to 6 for Gibson-style low-mid weight, and keep Treble around 5–6 so the overdrive barks without harsh active clank.",
+        "dampingAndTechnique": "Play with a medium-heavy pick between the pickups for the barking attack that cuts through the fuzz, and mute hard with both your fretting fingers and picking palm during the riff's stops so the cranked amp stays dead quiet in the vocal gaps. Dig in with wide blues bends and finger vibrato on the upper-register fills."
+      },
+      "bassSettings": [
+        {
+          "bass": "Sterling by Music Man StingRay: two humbuckers (HH)",
+          "fit": "Closest match: soloing the neck humbucker puts a hot, thick bucker near the neck like Pappalardi's Gibson EB-1/EB-0.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 8,
+                "to": 10
+              },
+              "why": "Full output drives the amp hard, with room to roll back slightly for dynamics as Pappalardi described."
+            },
+            {
+              "control": "Treble",
+              "knob": {
+                "unit": "ten",
+                "from": 5,
+                "to": 6
+              },
+              "why": "Flat to a hair boosted keeps upper-harmonic bite for the fuzz without glassy active zing."
+            },
+            {
+              "control": "Bass",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 6
+              },
+              "why": "A small boost thickens the neck humbucker toward a mahogany Gibson's heavy fundamental."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 3,
+              "why": "The neck humbucker alone mimics the single neck mudbucker on an EB-1 or EB-0."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+          "fit": "Strong runner-up: the split-coil with roundwounds snarls nicely under heavy tube drive, though leaner than a neck humbucker.",
+          "controls": [
+            {
+              "control": "P volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The split-coil carries the thick, punchy core that takes overdrive best."
+            },
+            {
+              "control": "J volume",
+              "knob": {
+                "unit": "ten",
+                "from": 0,
+                "to": 2
+              },
+              "why": "Off or barely cracked open so the bridge pickup doesn't thin out the wooly neck growl."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 7,
+                "to": 9
+              },
+              "why": "Mostly open so the roundwounds feed enough harmonic grit into the cranked amp."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+          "fit": "Gets the heavy, short-decay vintage weight, though flatwounds have less chainsaw sizzle on top than the record.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Wide open to push the tube preamp as hard as a passive pickup can."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Full treble preserves every bit of upper-mid bark that flatwounds have."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Jazz Bass: two single-coil pickups",
+          "fit": "Furthest match: single-coils are cleaner and scoopier than a Gibson humbucker, so solo the neck pickup to thicken it up.",
+          "controls": [
+            {
+              "control": "Neck volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The neck pickup gives the fattest, roundest drive voice on a Jazz Bass."
+            },
+            {
+              "control": "Bridge volume",
+              "knob": {
+                "unit": "ten",
+                "from": 0,
+                "to": 2
+              },
+              "why": "Kept off or nearly off to avoid phasey mid scoop when both pickups are full."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 7,
+                "to": 8
+              },
+              "why": "Leaves plenty of bite for the overdrive while trimming single-coil glassiness."
+            }
+          ]
+        }
+      ],
+      "garageband": {
+        "amp": "Classic Amp",
+        "cabinet": "Flip Top 1x15\"",
+        "mic": "Dynamic 421",
+        "channel": "I",
+        "bright": true,
+        "gain": {
+          "unit": "ten",
+          "from": 8,
+          "to": 9
+        },
+        "eq": {
+          "on": true,
+          "bass": {
+            "unit": "ten",
+            "from": 2,
+            "to": 3
+          },
+          "mid": {
+            "unit": "ten",
+            "from": 7,
+            "to": 8
+          },
+          "midFreq": 2,
+          "treble": {
+            "unit": "ten",
+            "from": 8,
+            "to": 9
+          }
+        },
+        "graphicEq": {
+          "on": true,
+          "position": "pre",
+          "bands": [
+            -4,
+            -1,
+            2,
+            3,
+            3,
+            2,
+            -2
+          ]
+        },
+        "compressor": {
+          "on": true,
+          "mode": "soft",
+          "comp": {
+            "unit": "ten",
+            "from": 3,
+            "to": 4
+          },
+          "gain": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          }
+        },
+        "master": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "directBox": 0,
+        "documented": {
+          "gain": 2,
+          "bass": 2,
+          "mid": 2,
+          "treble": 2
+        },
+        "why": {
+          "amp": "The 1969 all-tube Classic head is the closest match in GarageBand to Pappalardi's cranked late-60s Sunn tube heads.",
+          "cabinet": "A vintage 15\" cabinet approximates the looser cone breakup of his Sunn 2x15 enclosures.",
+          "mic": "The 421 captures wide-range punch with an upper-mid lift akin to JBL D140 15s.",
+          "channel": "Channel I (0 dB) matches the active StingRay and lets passive basses hit the preamp harder for grit.",
+          "bright": "Bright on echoes the top-end amp mod Pappalardi said Mountain's tech added for bark and attack.",
+          "gain": "Pappalardi ran his amp wide open on 10 for full-time tube distortion.",
+          "eq": "Bass cut with mids and treble pushed translates his 'bass off, treble and contour full' Sunn setup.",
+          "bass": "Pappalardi kept amp bass completely off so the heavy neck pickup wouldn't fart out under distortion.",
+          "mid": "Pappalardi ran his contour full up, keeping the distortion vocal and thick.",
+          "midFreq": "The middle band focuses the push in the meaty growl register.",
+          "treble": "Pappalardi kept amp treble full up to pull bite and snarl out of a dark neck humbucker.",
+          "graphicEq": "Pre-EQ trims 40 Hz mud before distortion, thickens 250–1560 Hz like a Gibson mudbucker, and shaves 6.6 kHz fizz.",
+          "compressor": "Tube saturation already compresses heavily, so only light leveling is needed.",
+          "comp": "Low compression adds a touch of sustain without flattening bass-volume dynamics.",
+          "compGain": "Unity makeup gain keeps output balanced.",
+          "compMode": "Soft mode preserves pick attack and tube-like sag.",
+          "master": "Moderate output level keeps the channel fader out of digital clipping.",
+          "blend": "Set to 0 (all amp) because Pappalardi's sound came entirely from overdriven tube amps and 15\" speakers with no clean DI."
+        }
+      },
+      "quickDial": [
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo input",
+          "value": "INST mode on",
+          "why": "Sets the high-impedance instrument input for electric bass."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo Gain",
+          "knob": {
+            "unit": "clock",
+            "from": 10,
+            "to": 12
+          },
+          "detail": "Halo stays green, especially on the hot StingRay",
+          "why": "Leaves clean converter headroom so distortion comes from the amp sim, not interface clipping."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo Air",
+          "value": "Off",
+          "why": "Keeps harsh high-frequency sheen off the overdrive."
+        },
+        {
+          "section": "Mix",
+          "parameter": "Pan",
+          "value": "Center",
+          "why": "Locks the bass in the center with the kick drums under Leslie West's guitar."
+        }
+      ],
+      "altAmp": {
+        "name": "Roland DB-500",
+        "rows": [
+          {
+            "parameter": "MANUAL button & Input",
+            "value": "MANUAL lit; LOW jack for StingRay, HIGH for passive Fenders"
+          },
+          {
+            "parameter": "TYPE switch",
+            "value": "Tube Drive"
+          },
+          {
+            "parameter": "GAIN",
+            "value": "Cranked for sustained COSM tube overdrive",
+            "knob": {
+              "unit": "ten",
+              "from": 8,
+              "to": 9
+            }
+          },
+          {
+            "parameter": "SHAPE switch",
+            "value": "On (emulates a 15\" speaker's mid/high response)"
+          },
+          {
+            "parameter": "BASS",
+            "value": "Cut to keep the overdriven neck pickup tight",
+            "knob": {
+              "unit": "ten",
+              "from": 2,
+              "to": 3
+            }
+          },
+          {
+            "parameter": "MIDDLE LEVEL & FREQUENCY",
+            "value": "Boosted around center frequency for vocal bark",
+            "knob": {
+              "unit": "ten",
+              "from": 7,
+              "to": 8
+            }
+          },
+          {
+            "parameter": "TREBLE",
+            "value": "Pushed high for bite and harmonic snarl",
+            "knob": {
+              "unit": "ten",
+              "from": 8,
+              "to": 9
+            }
+          },
+          {
+            "parameter": "COMPRESSION",
+            "value": "Light tube-style compression",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            }
+          },
+          {
+            "parameter": "D-CHORUS INTENSITY",
+            "value": "Off"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Mix: Classic Tracks – Mountain's \"Mississippi Queen\" (Record Plant NYC, Bob d'Orleans, live basic tracks)",
+          "url": "https://www.mixonline.com/recording/classic-tracks/classic-tracks-mountains-mississippi-queen-372638"
+        },
+        {
+          "title": "Sounds (Nov 20, 1971): Felix Pappalardi interview (\"amp's always on 10, bass is completely off and treble is always full, conture's completely full\")",
+          "url": "https://geirmykl.wordpress.com/2018/02/11/article-about-felix-pappalardi-mountain-from-sounds-november-20-1971/"
+        },
+        {
+          "title": "Guitar World: Mountain's Felix Pappalardi and Leslie West on \"Mississippi Queen\" (Gibson EB-1 & EB-0, modified Sunn amps)",
+          "url": "https://www.guitarworld.com/features/mountain-mississippi-queen-on-TV-1970"
+        },
+        {
+          "title": "MusicRadar: Leslie West on recording \"Mississippi Queen\" for Climbing! (1970)",
+          "url": "https://www.musicradar.com/news/mountain-mississippi-queen-leslie-west-interview"
+        },
+        {
+          "title": "Equipboard: Felix Pappalardi (Gibson EB-1, Gibson EB-0, picks)",
+          "url": "https://equipboard.com/pros/felix-pappalardi"
+        },
+        {
+          "title": "Roland DB-500 Owner's Manual (Tube Drive mode, 15\" Shape switch, 3-band EQ)",
+          "url": "https://www.cosmosmusic.com/upload/board/board_pds_manual/DB-500_e1.pdf"
+        }
+      ]
+    },
+    "image": {
+      "src": "catalog/images/10fb8ec53b7dfb60ae38983bc007f8aa07ef2b29.webp",
+      "source": "iTunes",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/4a/d1/69/4ad169cb-96d8-3143-1d32-8a169d633f07/196292512618.jpg/1200x1200bb.jpg",
+      "width": 1200,
+      "height": 1200
+    }
+  },
+  {
+    "key": "yes--close-to-the-edge--3bf89146",
+    "createdAt": "2026-12-09T11:50:52.487Z",
+    "request": {
+      "song": "Close To The Edge",
+      "artist": "Yes",
+      "gear": {
+        "basses": [
+          "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+          "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+          "Fender Jazz Bass: two single-coil pickups",
+          "Sterling by Music Man StingRay: two humbuckers (HH)"
+        ],
+        "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+        "altAmp": "Roland DB-500"
+      }
+    },
+    "result": {
+      "song": "Close To The Edge",
+      "artist": "Yes",
+      "tuning": "Standard (E A D G)",
+      "summary": "A deep, cavernous low end with a bright, clanky pick 'click' on top: Chris Squire's Rickenbacker, recorded at Advision in 1972 as a clean DI blended with a trebly, slightly distorted amp. Parts of the song switch to or double with a mellower, mid-heavy fretless.",
+      "caveat": "No source gives Squire's exact settings for this track; the DI-plus-distorted-amp blend comes from engineer Eddy Offord describing Yes sessions of the era, and every knob here is inferred from it.",
+      "setup": {
+        "bestBass": "3 Fender Jazz Bass (two single-coils): Squire played a Rickenbacker (RM1999/4001), which you don't own; a Jazz with roundwounds and the bridge pickup leading is the closest of your basses to its bright, growly clank over a solid low end.",
+        "pickupsAndTone": "Bridge volume at 10 and neck volume at 7-8 so the bridge's nasal bite leads but the neck still fills in the bottom, with the tone at 8-10 to keep all the top end. Fresh roundwounds matter: Squire used standard-gauge Rotosound Swing Bass roundwounds.",
+        "dampingAndTechnique": "Play with a heavy pick, close to the bridge, and let the side of your thumb hit the string right after the pick, as Squire described, so you get the sharp attack followed by a rounder tone. Let the opening runs ring hard, and mute with the fretting hand between the staccato 'heartbeat' notes around the seven-minute mark."
+      },
+      "bassSettings": [
+        {
+          "bass": "Fender Jazz Bass",
+          "fit": "Closest: bridge-led single-coils with roundwounds get the Rickenbacker's bright growl and clank.",
+          "controls": [
+            {
+              "control": "Neck volume",
+              "knob": {
+                "unit": "ten",
+                "from": 7,
+                "to": 8
+              },
+              "why": "Slightly under the bridge so the low end stays full without going boomy."
+            },
+            {
+              "control": "Bridge volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The bridge pickup supplies the nasal, trebly bite of the Rickenbacker's attack."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 8,
+                "to": 10
+              },
+              "why": "Keeps the top end open for the pick click."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass (P/J)",
+          "fit": "Close: the J adds bite over the P's thick low end, though it's a little rounder than the record.",
+          "controls": [
+            {
+              "control": "P volume",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 7
+              },
+              "why": "Pulled back so the split-coil's thump doesn't bury the attack."
+            },
+            {
+              "control": "J volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The bridge single-coil gives the clanky edge the record needs."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 9,
+                "to": 10
+              },
+              "why": "Fully open to keep the treble Squire's sound depends on."
+            }
+          ]
+        },
+        {
+          "bass": "Sterling by Music Man StingRay",
+          "fit": "Usable: both humbuckers with a treble boost are bright and punchy, but smoother and less growly than a Rickenbacker.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 8,
+                "to": 8
+              },
+              "why": "Strong output without slamming the interface input."
+            },
+            {
+              "control": "Treble",
+              "knob": {
+                "unit": "ten",
+                "from": 7,
+                "to": 8
+              },
+              "why": "A boost brings out the pick click."
+            },
+            {
+              "control": "Bass",
+              "knob": {
+                "unit": "ten",
+                "from": 5,
+                "to": 6
+              },
+              "why": "Flat to a touch up keeps the deep low end without mud."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 2,
+              "why": "Both humbuckers together come closest to the Rickenbacker's two-pickup blend."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass (split-coil P only)",
+          "fit": "Furthest: flatwounds kill the bright clank, so it only gets the low half of the sound.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Full output for a strong signal into the amp."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Wide open to claw back as much top end as flatwounds allow."
+            }
+          ]
+        }
+      ],
+      "garageband": {
+        "amp": "Classic Amp",
+        "cabinet": "Classic 8x10\"",
+        "mic": "Dynamic 421",
+        "channel": "II",
+        "bright": true,
+        "gain": {
+          "unit": "ten",
+          "from": 6,
+          "to": 7
+        },
+        "eq": {
+          "on": true,
+          "bass": {
+            "unit": "ten",
+            "from": 4,
+            "to": 5
+          },
+          "mid": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          },
+          "treble": {
+            "unit": "ten",
+            "from": 7,
+            "to": 8
+          },
+          "midFreq": 3
+        },
+        "graphicEq": {
+          "on": true,
+          "position": "post",
+          "bands": [
+            2,
+            0,
+            -2,
+            -1,
+            2,
+            5,
+            2
+          ]
+        },
+        "compressor": {
+          "on": true,
+          "mode": "hard",
+          "comp": {
+            "unit": "ten",
+            "from": 6,
+            "to": 7
+          },
+          "gain": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          }
+        },
+        "master": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "directBox": 45,
+        "documented": {
+          "blend": 3
+        },
+        "why": {
+          "amp": "The Classic tube head can be pushed into the gritty, trebly edge Offord got from a guitar-style amp.",
+          "cabinet": "The 8x10 keeps a tight, punchy amp signal while the direct box carries the deep lows.",
+          "mic": "The 421's wide range and slight treble lift help the pick click cut.",
+          "channel": "Channel II suits the passive basses; switch to I for the active StingRay.",
+          "bright": "Bright on adds the upper-mid sparkle that defines Squire's attack.",
+          "gain": "Enough gain for light grit on the amp side, as Offord described.",
+          "eq": "Low end trimmed and treble pushed on the amp, since the direct box supplies the bottom.",
+          "bass": "Slightly under center so the amp side stays all click and presence.",
+          "mid": "A small boost keeps the notes defined in a dense mix.",
+          "treble": "Boosted for the bright, clanky attack.",
+          "midFreq": "The highest mid frequency puts the boost in the upper mids where the attack lives.",
+          "graphicEq": "A lift around 3.9 kHz echoes Offord boosting about 4-5 kHz, with a small 250 Hz cut to clear mud.",
+          "compressor": "Firm compression keeps the busy runs even and loud in the mix.",
+          "comp": "Fairly heavy, so the attack pops but the level stays steady.",
+          "compMode": "Hard gives the tighter level control a dense prog mix needs.",
+          "master": "A moderate level leaves headroom.",
+          "blend": "Close to half and half, because the record mixes a clean DI for the lows with a distorted amp for the top."
+        }
+      },
+      "quickDial": [
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo input",
+          "value": "INST mode on",
+          "why": "A bass needs the instrument-level input."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo Gain",
+          "knob": {
+            "unit": "clock",
+            "from": 11,
+            "to": 1
+          },
+          "detail": "Halo green, no red on hard pick attacks",
+          "why": "Pick attacks spike, so leave headroom to avoid clipping."
+        },
+        {
+          "section": "Mix",
+          "parameter": "Pan",
+          "value": "Center",
+          "why": "The main bass sits in the middle of the mix."
+        }
+      ],
+      "altAmp": {
+        "name": "Roland DB-500",
+        "caveat": "I couldn't verify the DB-500's exact control layout, so treat this as a general conversion.",
+        "rows": [
+          {
+            "parameter": "Gain",
+            "value": "Push until hard pick attacks just grit up",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 7
+            }
+          },
+          {
+            "parameter": "Bass",
+            "value": "Flat to slightly cut",
+            "knob": {
+              "unit": "ten",
+              "from": 4,
+              "to": 5
+            }
+          },
+          {
+            "parameter": "Middle",
+            "value": "Slight boost, upper-mid frequency if selectable",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 6
+            }
+          },
+          {
+            "parameter": "Treble",
+            "value": "Boost for the pick click",
+            "knob": {
+              "unit": "ten",
+              "from": 7,
+              "to": 8
+            }
+          },
+          {
+            "parameter": "Compressor",
+            "value": "On, fairly firm"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "YesWorld: Close To The Edge (recorded at Advision Studios, Chris Squire on bass)",
+          "url": "https://portal.yesworld.com/discography/close-to-the-edge/"
+        },
+        {
+          "title": "Rickresource forum: Close To The Edge bass tracking analysis (Rickenbacker plus fretless, by ear)",
+          "url": "https://www.rickresource.com/forum/viewtopic.php?t=403355"
+        },
+        {
+          "title": "Rickresource forum: Eddy Offord quote (DI for lows mixed with trebly, distorted amp; boosted ~4-5 kHz)",
+          "url": "https://www.rickresource.com/forum/viewtopic.php?t=417709"
+        },
+        {
+          "title": "Guitar World: Squire's Roundabout tone (Herco heavy picks, thumb follow-through, Rotosound)",
+          "url": "https://www.guitarworld.com/features/chris-squire-bassine-on-roundabout"
+        },
+        {
+          "title": "Rick Suchow: A Wonderous Journey (1964 Rickenbacker RM1999, Rotosound Swing Bass standard gauge)",
+          "url": "https://ricksuchow.com/a-wonderous-journey"
+        },
+        {
+          "title": "Premier Guitar: Squackett interview (Marshall 100 W, stereo-wired basses, string gauges)",
+          "url": "https://www.premierguitar.com/artists/interview-steve-hackett-and-chris-squire-in-harmony-with-squackett"
+        }
+      ]
+    },
+    "image": {
+      "src": "catalog/images/21c406ef757c2447174bd5cb5f734b45120c8052.webp",
+      "source": "iTunes",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/94/d8/a2/94d8a2bf-797b-c9d2-1602-671c0b79a765/603497886074.jpg/1200x1200bb.jpg",
+      "width": 1200,
+      "height": 1200
+    }
+  },
+  {
+    "key": "talking-heads--psycho-killer--3bf89146",
+    "createdAt": "2026-12-09T11:45:31.530Z",
+    "request": {
+      "song": "Psycho Killer",
+      "artist": "Talking Heads",
+      "gear": {
+        "basses": [
+          "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+          "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+          "Fender Jazz Bass: two single-coil pickups",
+          "Sterling by Music Man StingRay: two humbuckers (HH)"
+        ],
+        "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+        "altAmp": "Roland DB-500"
+      }
+    },
+    "result": {
+      "song": "Psycho Killer",
+      "artist": "Talking Heads",
+      "tuning": "Standard (E A D G)",
+      "summary": "A dry, punchy, mid-forward bass with a clear attack on every note: Tina Weymouth's short-scale Fender drives the open-A eighth-note pulse with short, even notes and no room sound. It was cut live at tiny Sundragon Studios through a clean, transformerless console, so the bass sounds close and present rather than boomy.",
+      "caveat": "The bass amp, strings and EQ for this track aren't documented, so every knob is inferred from the bass used and the recorded sound.",
+      "setup": {
+        "bestBass": "1 Fender Precision Bass (split-coil P only, flatwounds): Weymouth played a split-coil Fender on the debut (her Mustang, per engineer Ed Stasium; her Precision and Musicmaster, by her own account), and your P with the tone mostly open is the closest match to that punchy single-pickup sound.",
+        "pickupsAndTone": "Use the split-coil P pickup with volume at 10 and the tone at 8-9: the record has a clear, slightly clanky attack, so keep most of the highs and only shave the very top to calm the flatwounds' finger noise.",
+        "dampingAndTechnique": "Fingerpick the open-A eighth notes evenly with alternating index and middle fingers over the end of the pickup, and stop each note just before the next so the pulse stays short and tight. Weymouth also plays some lower notes with her thumb; on the fretted notes, release pressure without lifting off the string to cut them off cleanly.",
+        "bestBassSource": 2
+      },
+      "bassSettings": [
+        {
+          "bass": "Fender Precision Bass (split-coil P only)",
+          "fit": "Closest match: a split-coil Fender with the tone open is the same family of sound as her Mustang and Precision.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Full output gives a strong, even signal for the steady pulse."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 8,
+                "to": 9
+              },
+              "why": "Mostly open keeps the attack the record has, since flats are already dark."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass (P/J)",
+          "fit": "Very close: the split-coil carries the same punch, with a touch of bridge pickup for the Mustang's tighter attack.",
+          "controls": [
+            {
+              "control": "P volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The split-coil gives the punchy core of the sound."
+            },
+            {
+              "control": "J volume",
+              "knob": {
+                "unit": "ten",
+                "from": 1,
+                "to": 2
+              },
+              "why": "A little bridge pickup adds the tight definition of a short-scale Mustang."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 7
+              },
+              "why": "Lower than on the flatwound P to tame brighter strings while keeping the attack."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Jazz Bass",
+          "fit": "Reasonably close: both pickups with the neck favored get near the punch, though a little more scooped and hi-fi.",
+          "controls": [
+            {
+              "control": "Neck volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The neck pickup supplies the body of the note."
+            },
+            {
+              "control": "Bridge volume",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 7
+              },
+              "why": "Some bridge pickup adds mid punch, close to a mid-body split-coil."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 7
+              },
+              "why": "Trims the zing so the notes stay punchy rather than glassy."
+            }
+          ]
+        },
+        {
+          "bass": "Sterling by Music Man StingRay",
+          "fit": "Workable: both humbuckers with flat EQ get the punch, but it's bigger and more modern than the record.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 7,
+                "to": 8
+              },
+              "why": "Keeps the active output from overdriving the input."
+            },
+            {
+              "control": "Treble",
+              "knob": {
+                "unit": "ten",
+                "from": 4,
+                "to": 4
+              },
+              "why": "A slight cut takes off the modern sizzle the record doesn't have."
+            },
+            {
+              "control": "Bass",
+              "knob": {
+                "unit": "ten",
+                "from": 5,
+                "to": 5
+              },
+              "why": "Flat keeps the low end tight for the eighth-note pulse."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 2,
+              "why": "Both humbuckers give a balanced, punchy voice closest to a single mid-body pickup."
+            }
+          ]
+        }
+      ],
+      "garageband": {
+        "amp": "Flip Top Amp",
+        "cabinet": "Flip Top 1x15\"",
+        "mic": "Dynamic 421",
+        "channel": "II",
+        "bright": false,
+        "gain": {
+          "unit": "ten",
+          "from": 3,
+          "to": 4
+        },
+        "eq": {
+          "on": true,
+          "bass": {
+            "unit": "ten",
+            "from": 5,
+            "to": 6
+          },
+          "mid": {
+            "unit": "ten",
+            "from": 6,
+            "to": 7
+          },
+          "treble": {
+            "unit": "ten",
+            "from": 5,
+            "to": 6
+          },
+          "midFreq": 2
+        },
+        "graphicEq": {
+          "on": true,
+          "position": "post",
+          "bands": [
+            0,
+            1,
+            -2,
+            2,
+            2,
+            0,
+            -2
+          ]
+        },
+        "compressor": {
+          "on": true,
+          "mode": "soft",
+          "comp": {
+            "unit": "ten",
+            "from": 3,
+            "to": 4
+          },
+          "gain": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          }
+        },
+        "master": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "directBox": 50,
+        "why": {
+          "amp": "The B-15-style Flip Top gives a clean, focused 70s studio bass.",
+          "cabinet": "A single 15\" keeps the low end round but tight.",
+          "mic": "The 421 adds a slight treble lift for the clear attack.",
+          "channel": "Channel II suits the passive basses; switch to I for the active StingRay.",
+          "bright": "Bright off keeps the top natural; the attack comes from the treble and mids.",
+          "gain": "Low gain keeps it clean, as on the record.",
+          "eq": "A mid push and neutral lows give the dry, present sound.",
+          "bass": "Near flat keeps the open-A pulse tight, not boomy.",
+          "mid": "A mid boost puts the punch of each note forward.",
+          "treble": "About flat keeps the pick-like clarity of the attack.",
+          "midFreq": "The middle setting centers the boost on note definition.",
+          "graphicEq": "Cuts 250 Hz mud and lifts 625 Hz-1.5 kHz for punch, rolling off the top hiss.",
+          "compressor": "Light compression keeps the eighth notes even.",
+          "comp": "A small amount evens the pulse without flattening the attack.",
+          "compGain": "Unity-ish makeup keeps the level steady.",
+          "compMode": "Soft keeps the attack natural.",
+          "master": "A moderate level leaves headroom.",
+          "blend": "An even amp/DI blend gives the close, dry studio sound."
+        }
+      },
+      "quickDial": [
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo input",
+          "value": "INST mode on",
+          "why": "A bass needs the instrument-level input."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo Gain",
+          "knob": {
+            "unit": "clock",
+            "from": 11,
+            "to": 1
+          },
+          "detail": "Halo stays green, no red on peaks",
+          "why": "Gives a clean level without clipping on the open A."
+        },
+        {
+          "section": "Mix",
+          "parameter": "Pan",
+          "value": "Center",
+          "why": "The bass sits in the middle of the mix."
+        }
+      ],
+      "altAmp": {
+        "name": "Roland DB-500",
+        "caveat": "I couldn't verify the DB-500's exact control layout, so treat this as a general conversion.",
+        "rows": [
+          {
+            "parameter": "Gain",
+            "value": "Clean; peaks just below the clip light",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            }
+          },
+          {
+            "parameter": "Bass",
+            "value": "About flat",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 6
+            }
+          },
+          {
+            "parameter": "Mids",
+            "value": "Slight boost for punch",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 7
+            }
+          },
+          {
+            "parameter": "Treble",
+            "value": "About flat for a clear attack",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 6
+            }
+          },
+          {
+            "parameter": "Compressor",
+            "value": "Light, if available"
+          },
+          {
+            "parameter": "Effects",
+            "value": "Off"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Mix Classic Tracks: \"Psycho Killer\" (Ed Stasium: \"Tina was definitely using her Mustang bass\"; Sundragon, Roger Mayer console)",
+          "url": "https://www.mixonline.com/recording/classic-tracks/classic-tracks-talking-heads-psycho-killer-365291"
+        },
+        {
+          "title": "Reverb / Tony Bacon 1988 interview (Weymouth: Precision and Musicmaster on the first album)",
+          "url": "https://reverb.com/news/you-just-do-it-talking-heads-tina-weymouth-on-the-secret-of-great-basslines-bacons-archive"
+        },
+        {
+          "title": "Tape Op: Ed Stasium sets the record straight (Weymouth on every track; intro extended at her suggestion)",
+          "url": "https://tapeop.com/blog/2018/10/31/thoughts-tony-bongiovi-back-power-station"
+        },
+        {
+          "title": "Talking Bass: Psycho Killer lesson (thumb on lower notes, fingers on higher)",
+          "url": "https://www.talkingbass.net/the-psycho-killer-bass-line-isnt-as-simple-as-you-think-heres-why/"
+        },
+        {
+          "title": "Far Out: Weymouth's Fender Mustang heavily featured on the debut",
+          "url": "https://faroutmagazine.co.uk/talking-heads-tina-weymouth-bassist/"
+        }
+      ]
+    },
+    "image": {
+      "src": "catalog/images/96aa8388bee6dabfbee782943235356c2905a3db.webp",
+      "source": "iTunes",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2004/m08/d17/h21/s06.xwrnkppg.jpg/1200x1200bb.jpg",
+      "width": 1200,
+      "height": 1192
+    }
+  },
+  {
+    "key": "heart--magic-man--3bf89146",
+    "createdAt": "2026-12-09T11:38:59.351Z",
+    "request": {
+      "song": "Magic Man",
+      "artist": "Heart",
+      "gear": {
+        "basses": [
+          "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+          "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+          "Fender Jazz Bass: two single-coil pickups",
+          "Sterling by Music Man StingRay: two humbuckers (HH)"
+        ],
+        "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+        "altAmp": "Roland DB-500"
+      }
+    },
+    "result": {
+      "song": "Magic Man",
+      "artist": "Heart",
+      "tuning": "Unverified: Standard (E A D G)",
+      "summary": "A clear, punchy flatwound P-Bass pulse: Steve Fossen's \"chunk-chunk\" eighth-note pairs on G lock with the drums under the Les Pauls and the Moog solo. It is warm and round but defined enough that every attack reads, recorded through an all-tube console.",
+      "caveat": "Only the bass is documented (Fossen's 1959 flatwound P-Bass); the amp, DI and every dial position are inferred.",
+      "setup": {
+        "bestBass": "1 Fender Precision Bass (split-coil P only, flatwounds): Fossen recorded Dreamboat Annie on a 1959 Precision with flatwound strings, so this is a direct match for the record.",
+        "pickupsAndTone": "Play the split-coil P with Volume at 10 and Tone at 6-7, which keeps the flatwound warmth but leaves the clear attack Fossen was proud of on this album.",
+        "dampingAndTechnique": "Fingerpick firmly just behind the pickup and play the eighth-note pairs short: lift the fretting hand slightly after each pair so the notes stop crisply and the \"chunk-chunk\" gap stays open. Rest your palm lightly near the bridge if open strings ring under the pulse.",
+        "bestBassSource": 1
+      },
+      "bassSettings": [
+        {
+          "bass": "Fender Precision Bass (split-coil P only)",
+          "fit": "Exact match: a P-Bass with flatwounds is what Fossen used on the record.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Full output gives a strong, even signal for the steady pulse."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 7
+              },
+              "why": "Mostly open keeps the attack clear while flats keep it round."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass (P/J)",
+          "fit": "Very close: the split-coil alone gives the same voice, but roundwounds need the tone a little lower.",
+          "controls": [
+            {
+              "control": "P volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The split-coil carries the whole P-Bass character of the record."
+            },
+            {
+              "control": "J volume",
+              "knob": {
+                "unit": "ten",
+                "from": 0,
+                "to": 0
+              },
+              "why": "The bridge pickup adds a nasal edge the record doesn't have."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 5,
+                "to": 6
+              },
+              "why": "A bit lower than the flatwound P to tame brighter strings."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Jazz Bass",
+          "fit": "Reasonably close: the neck pickup is round and clear, though thinner in the low mids than a P.",
+          "controls": [
+            {
+              "control": "Neck volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The neck pickup sits nearest a P pickup's position and sound."
+            },
+            {
+              "control": "Bridge volume",
+              "knob": {
+                "unit": "ten",
+                "from": 0,
+                "to": 0
+              },
+              "why": "Soloing the neck keeps the tone thick and P-like."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 5,
+                "to": 6
+              },
+              "why": "Takes off the roundwound sizzle while keeping definition."
+            }
+          ]
+        },
+        {
+          "bass": "Sterling by Music Man StingRay",
+          "fit": "Furthest from the record: the active humbuckers are brighter and more modern, but the neck pickup with treble cut gets reasonably close.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 7,
+                "to": 8
+              },
+              "why": "Healthy level without overdriving the input."
+            },
+            {
+              "control": "Treble",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              },
+              "why": "Cutting treble removes the StingRay's modern clank."
+            },
+            {
+              "control": "Bass",
+              "knob": {
+                "unit": "ten",
+                "from": 5,
+                "to": 6
+              },
+              "why": "Flat to a slight boost adds the warm low end of a P."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 3,
+              "why": "The neck humbucker is the roundest voice, closest to a P."
+            }
+          ]
+        }
+      ],
+      "garageband": {
+        "amp": "Flip Top Amp",
+        "cabinet": "Flip Top 1x15\"",
+        "mic": "Condenser 87",
+        "channel": "II",
+        "bright": false,
+        "gain": {
+          "unit": "ten",
+          "from": 3,
+          "to": 4
+        },
+        "eq": {
+          "on": true,
+          "bass": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          },
+          "mid": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          },
+          "treble": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          },
+          "midFreq": 2
+        },
+        "graphicEq": {
+          "on": false
+        },
+        "compressor": {
+          "on": true,
+          "mode": "soft",
+          "comp": {
+            "unit": "ten",
+            "from": 4,
+            "to": 4
+          },
+          "gain": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          }
+        },
+        "master": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "directBox": 60,
+        "why": {
+          "amp": "The Flip Top's B-15-style tube voice suits a mid-70s bass recorded through an all-tube console.",
+          "cabinet": "A single 15\" gives a round, vintage low end.",
+          "mic": "The 87 condenser is transparent and keeps the clear attack.",
+          "channel": "Channel II suits the passive basses; switch to I for the active StingRay.",
+          "bright": "Bright off keeps the flatwound warmth.",
+          "gain": "Low-moderate gain adds tube warmth with no grit.",
+          "eq": "A gentle low and mid push keeps the pulse solid under two Les Pauls.",
+          "bass": "A slight boost gives the eighth notes weight.",
+          "mid": "A small mid boost makes each attack read in the mix.",
+          "treble": "Flat treble keeps the clarity Fossen described without adding string noise.",
+          "midFreq": "The middle setting focuses the boost on note definition.",
+          "compressor": "Light compression keeps the repeated pairs even.",
+          "comp": "A moderate amount evens the notes without squashing them.",
+          "compMode": "Soft keeps the pick-like attack natural.",
+          "master": "A moderate level leaves headroom.",
+          "blend": "Leaning toward the direct box mimics a bass taken mostly straight into the console."
+        }
+      },
+      "quickDial": [
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo input",
+          "value": "INST mode on",
+          "why": "A bass needs the instrument-level input."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo Gain",
+          "knob": {
+            "unit": "clock",
+            "from": 11,
+            "to": 1
+          },
+          "detail": "Halo stays green, no red on peaks",
+          "why": "Gives a clean level without clipping."
+        },
+        {
+          "section": "Mix",
+          "parameter": "Pan",
+          "value": "Center",
+          "why": "Bass sits in the middle of the mix."
+        }
+      ],
+      "altAmp": {
+        "name": "Roland DB-500",
+        "caveat": "I couldn't verify the DB-500's exact control layout, so treat this as a general conversion.",
+        "rows": [
+          {
+            "parameter": "Gain",
+            "value": "Set so peaks just reach the clip light",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            }
+          },
+          {
+            "parameter": "Bass",
+            "value": "Slight boost for weight",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 6
+            }
+          },
+          {
+            "parameter": "Middle",
+            "value": "Slight boost so attacks read",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 6
+            }
+          },
+          {
+            "parameter": "Treble",
+            "value": "Flat for clarity",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 5
+            }
+          },
+          {
+            "parameter": "Compressor",
+            "value": "Light, if available"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Classic Rock Revisited: Steve Fossen interview (\"I had a 1959 Fender precision bass with flat wound strings. I used that on Dreamboat Annie\"; all-tube board)",
+          "url": "http://www.classicrockrevisited.com/show_interview.php?id=960"
+        },
+        {
+          "title": "VWMusic: Steve Fossen interview (Magic Man first song recorded; 1959 P for most cuts; UA tube console, Ampex MM1000)",
+          "url": "https://vwmusicrocks.com/2021/06/09/an-interview-with-steve-fossen-of-heart/"
+        },
+        {
+          "title": "Wikipedia: Dreamboat Annie (Can-Base, Vancouver, July-August 1975; produced by Mike Flicker; Fossen on bass, track 1)",
+          "url": "https://en.wikipedia.org/wiki/Dreamboat_Annie"
+        },
+        {
+          "title": "For Bass Players Only: Steve Fossen feature (\"I came up with the 'chunk-chunk' vibe of the whole song\")",
+          "url": "https://forbassplayersonly.com/steve-fossen-exclusive-fbpo-feature/"
+        },
+        {
+          "title": "Mix: Classic Tracks, Heart's \"Barracuda\" (Can-Base tube console from United Studio A)",
+          "url": "https://www.mixonline.com/recording/classic-tracks/classic-tracks-hearts-barracuda-372340"
+        },
+        {
+          "title": "SongParts: Magic Man (\"Key: G minor\", no tuning stated)",
+          "url": "https://songparts.com/songs/heart/magic-man"
+        },
+        {
+          "title": "BigBassTabs: Magic Man bass tab",
+          "url": "https://www.bigbasstabs.com/heart_bass_tabs/magic_man.html"
+        }
+      ]
+    },
+    "image": {
+      "src": "catalog/images/49145c23dbd1c72a6e331bc6d234b98a5fec13be.webp",
+      "source": "Deezer",
+      "sourceUrl": "https://cdn-images.dzcdn.net/images/cover/341b84af36fd6e2d3abe35161ec27cd8/1000x1000-000000-80-0-0.jpg",
+      "width": 1000,
+      "height": 1000
+    }
+  },
+  {
+    "key": "eagles--witchy-woman--3bf89146",
+    "createdAt": "2026-12-09T11:05:00.000Z",
+    "request": {
+      "song": "Witchy Woman",
+      "artist": "Eagles",
+      "gear": {
+        "basses": [
+          "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+          "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+          "Fender Jazz Bass: two single-coil pickups",
+          "Sterling by Music Man StingRay: two humbuckers (HH)"
+        ],
+        "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+        "altAmp": "Roland DB-500"
+      }
+    },
+    "result": {
+      "song": "Witchy Woman",
+      "artist": "Eagles",
+      "tuning": "Standard (E A D G)",
+      "tuningSource": 4,
+      "summary": "A round, woody, thumpy tone with short notes and little top end. Randy Meisner locks to Don Henley's tom-tom pattern in G minor, sitting low and steady under the Les Pauls.",
+      "setup": {
+        "bestBass": "1 Fender Precision Bass (split-coil P only, flatwounds): Meisner said he played a Höfner violin bass on sessions in this era, and a P with flats and the tone rolled down is the closest of your basses to that dark, woody thump.",
+        "pickupsAndTone": "Use the split-coil P pickup with volume at 10 and tone at about 2-3 to take off the highs and get closer to a Höfner's hollow, short-scale sound. The bass used on this exact track isn't documented, so this is inferred.",
+        "dampingAndTechnique": "Fingerpick over the end of the neck for a round attack and keep the notes short: let the fretting hand lift between notes so each one stops before the next, following the tom pattern. Rest your palm lightly near the bridge if the notes ring too long."
+      },
+      "bassSettings": [
+        {
+          "bass": "Fender Precision Bass (split-coil P only)",
+          "fit": "Closest match: flatwounds and a rolled-off tone get near the Höfner's dark, short-decay thump.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Full output gives a strong, even signal into the amp."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 2,
+                "to": 3
+              },
+              "why": "A low tone setting mimics the Höfner's lack of top end."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass (P/J)",
+          "fit": "Very close: the split-coil alone gives the same voice, but roundwounds will need the tone lower.",
+          "controls": [
+            {
+              "control": "P volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The split-coil carries the round, thick core of the sound."
+            },
+            {
+              "control": "J volume",
+              "knob": {
+                "unit": "ten",
+                "from": 0,
+                "to": 0
+              },
+              "why": "The bridge pickup adds bite the record doesn't have."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 1,
+                "to": 2
+              },
+              "why": "Lower than on the flatwound P to tame brighter strings."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Jazz Bass",
+          "fit": "Reasonably close: the neck pickup with the tone down is warm, though thinner and less thumpy than the record.",
+          "controls": [
+            {
+              "control": "Neck volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The neck pickup is the roundest, closest to a Höfner."
+            },
+            {
+              "control": "Bridge volume",
+              "knob": {
+                "unit": "ten",
+                "from": 0,
+                "to": 0
+              },
+              "why": "Soloing the neck pickup keeps the tone dark and woody."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 2,
+                "to": 3
+              },
+              "why": "Rolls off the highs for the muted, round sound."
+            }
+          ]
+        },
+        {
+          "bass": "Sterling by Music Man StingRay",
+          "fit": "Furthest from the record: it is active and bright, but the neck humbucker with the treble cut gets reasonably round.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 7,
+                "to": 8
+              },
+              "why": "Healthy level without overdriving the input."
+            },
+            {
+              "control": "Treble",
+              "knob": {
+                "unit": "ten",
+                "from": 2,
+                "to": 3
+              },
+              "why": "Cutting treble removes the StingRay's clank."
+            },
+            {
+              "control": "Bass",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 6
+              },
+              "why": "A slight boost adds the thump the Höfner has."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 3,
+              "why": "The neck humbucker is the warmest, roundest voice."
+            }
+          ]
+        }
+      ],
+      "garageband": {
+        "amp": "Flip Top Amp",
+        "cabinet": "Flip Top 1x15\"",
+        "mic": "Condenser 87",
+        "channel": "II",
+        "bright": false,
+        "gain": {
+          "unit": "ten",
+          "from": 4,
+          "to": 5
+        },
+        "eq": {
+          "on": true,
+          "bass": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          },
+          "mid": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          },
+          "treble": {
+            "unit": "ten",
+            "from": 3,
+            "to": 4
+          },
+          "midFreq": 2
+        },
+        "graphicEq": {
+          "on": false
+        },
+        "compressor": {
+          "on": true,
+          "mode": "soft",
+          "comp": {
+            "unit": "ten",
+            "from": 4,
+            "to": 4
+          },
+          "gain": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          }
+        },
+        "master": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "directBox": 40,
+        "why": {
+          "amp": "The Flip Top is a B-15-style tube combo, a natural fit for a warm early-70s studio bass.",
+          "cabinet": "A single 15\" gives a round, vintage low end.",
+          "mic": "The 87 condenser is transparent and keeps the woody warmth.",
+          "channel": "Channel II suits the passive basses; switch to I for the active StingRay.",
+          "bright": "Bright off keeps the tone dark, as on the record.",
+          "gain": "Moderate gain adds tube warmth without grit.",
+          "eq": "A little low and mid push keeps the bass audible under two Les Pauls without adding top.",
+          "bass": "A slight boost adds thump to match the toms.",
+          "mid": "A small mid boost helps the notes cut through the guitars.",
+          "treble": "Cut to keep it dark and round.",
+          "midFreq": "The middle setting focuses the boost where the note definition is.",
+          "compressor": "Light compression keeps the steady pattern even.",
+          "comp": "A moderate amount evens the notes without squashing them.",
+          "compMode": "Soft keeps the attack natural.",
+          "master": "A moderate level leaves headroom.",
+          "blend": "Some direct signal tightens the short notes."
+        }
+      },
+      "quickDial": [
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo input",
+          "value": "INST mode on",
+          "why": "A bass needs the instrument-level input."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo Gain",
+          "knob": {
+            "unit": "clock",
+            "from": 11,
+            "to": 1
+          },
+          "detail": "Halo stays green, no red on peaks",
+          "why": "Gives a clean level without clipping."
+        },
+        {
+          "section": "Mix",
+          "parameter": "Pan",
+          "value": "Center",
+          "why": "Bass sits in the middle of the mix."
+        }
+      ],
+      "altAmp": {
+        "name": "Roland DB-500",
+        "caveat": "I couldn't verify the DB-500's exact control layout, so treat this as a general conversion.",
+        "rows": [
+          {
+            "parameter": "Gain",
+            "value": "Set so peaks just reach the clip light",
+            "knob": {
+              "unit": "ten",
+              "from": 4,
+              "to": 5
+            }
+          },
+          {
+            "parameter": "Bass",
+            "value": "Slight boost for thump",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 6
+            }
+          },
+          {
+            "parameter": "Mids",
+            "value": "Slight boost to cut through guitars",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 6
+            }
+          },
+          {
+            "parameter": "Treble",
+            "value": "Cut for the dark sound",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            }
+          },
+          {
+            "parameter": "Compressor",
+            "value": "Light, if available"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Randy Meisner Retrospective: Randy's Basses",
+          "url": "https://randymeisnerretrospective.com/2023/01/26/randys-basses/"
+        },
+        {
+          "title": "Randy Meisner Retrospective: Beat Instrumental interview, 1973 (Höfner on sessions)",
+          "url": "https://randymeisnerretrospective.com/2024/01/20/interview-with-randy-meisner-from-beat-instrumental-magazine-1973/"
+        },
+        {
+          "title": "AllMusic: Eagles (1972), recorded at Olympic Sound Studios, produced by Glyn Johns",
+          "url": "https://www.allmusic.com/album/eagles-mw0000189885"
+        },
+        {
+          "title": "SongParts: Witchy Woman (\"Key: G minor, Tuning: Standard\")",
+          "url": "https://songparts.com/songs/eagles/witchy-woman"
+        },
+        {
+          "title": "BigBassTabs: Witchy Woman bass tab",
+          "url": "https://www.bigbasstabs.com/eagles_bass_tabs/witchy_woman.html"
+        }
+      ],
+      "caveat": "The bass on this track isn't documented; Meisner used a Höfner on sessions in this era, so every setting is inferred to approximate it."
+    },
+    "image": {
+      "src": "catalog/images/d167296c2195237de551b7572f7cd6242fbaa8cd.webp",
+      "source": "Deezer",
+      "sourceUrl": "https://cdn-images.dzcdn.net/images/artist/178be204025c8d38a72113564b647baf/1000x1000-000000-80-0-0.jpg",
+      "width": 1000,
+      "height": 1000
+    }
+  },
+  {
+    "key": "u2--desire--3bf89146",
+    "createdAt": "2026-12-07T19:58:32.564Z",
+    "request": {
+      "song": "Desire",
+      "artist": "U2",
+      "gear": {
+        "basses": [
+          "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+          "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+          "Fender Jazz Bass: two single-coil pickups",
+          "Sterling by Music Man StingRay: two humbuckers (HH)"
+        ],
+        "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+        "altAmp": "Roland DB-500"
+      }
+    },
+    "result": {
+      "song": "Desire",
+      "artist": "U2",
+      "tuning": "Half-step down (Eb Ab Db Gb)",
+      "tuningSource": 5,
+      "summary": "A thick, heavy, mid-forward bass that drives the Bo Diddley-style groove, with solid low end and a little grit and pick attack. No documented rig for this specific track turned up, so the settings are inferred from Clayton's general P-bass, pick and SVT-style approach.",
+      "setup": {
+        "bestBass": "1. Fender Precision Bass (split-coil P only, flatwounds): the closest match because Clayton was photographed with a P-Bass on the Rattle and Hum tour, and the single split-coil pickup gives the thick, mid-heavy punch the track needs.",
+        "bestBassSource": 1,
+        "pickupsAndTone": "Volume at 10 and Tone at about 7. The flatwounds are already dark, so keep some top end for the attack and let the amp's mids do the work instead of rolling the Tone knob down.",
+        "dampingAndTechnique": "Play steady, driving eighth-note lines near the bridge side of the P pickup, with a medium pick (a 1.0 mm Tortex-style pick is a documented 1980s Clayton choice) or heavy fingerstyle. Mute with the fretting hand and keep notes short and even so the groove locks to the drums. This is inferred from his style, not documented for this track."
+      },
+      "bassSettings": [
+        {
+          "bass": "Fender Precision Bass (split-coil P only, flatwounds)",
+          "fit": "Closest match: thick P-style mids and a Clayton-era instrument, though flatwounds are a little darker than the record.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Full output pushes the amp input for a thick, slightly driven tone."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 7,
+                "to": 7
+              },
+              "why": "Trims clank while keeping enough top end for the pick attack."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass (P/J)",
+          "fit": "Very close: the P gives body and a touch of J adds bite and definition.",
+          "controls": [
+            {
+              "control": "P volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The split-coil pickup carries the thick midrange body."
+            },
+            {
+              "control": "J volume",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              },
+              "why": "A little bridge pickup adds pick definition without thinning the tone."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 7
+              },
+              "why": "Tames the extra top end from the J pickup."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Jazz Bass",
+          "fit": "Decent: snappier and more scooped than the record, so lean on the neck pickup for thickness.",
+          "controls": [
+            {
+              "control": "Neck volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The neck pickup gives the fattest, most P-like body."
+            },
+            {
+              "control": "Bridge volume",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              },
+              "why": "A little bridge pickup adds attack and mid focus."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 6
+              },
+              "why": "Softens the Jazz Bass's brighter, thinner top end."
+            }
+          ]
+        },
+        {
+          "bass": "Sterling by Music Man StingRay",
+          "fit": "Furthest from the record: its hi-fi, scooped, aggressive voice needs the neck pickup and cut highs to get close.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 8,
+                "to": 9
+              },
+              "why": "Strong output drives the amp while leaving some headroom."
+            },
+            {
+              "control": "Treble",
+              "knob": {
+                "unit": "ten",
+                "from": 4,
+                "to": 4
+              },
+              "why": "Cutting treble removes the StingRay's glassy edge."
+            },
+            {
+              "control": "Bass",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 6
+              },
+              "why": "A small boost adds weight at the bottom."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 3,
+              "why": "The neck humbucker gives the roundest, thickest tone on this bass."
+            }
+          ]
+        }
+      ],
+      "garageband": {
+        "amp": "Classic Amp",
+        "cabinet": "Classic 8x10\"",
+        "mic": "Dynamic 421",
+        "channel": "II",
+        "bright": false,
+        "gain": {
+          "unit": "ten",
+          "from": 6,
+          "to": 6
+        },
+        "eq": {
+          "on": true,
+          "bass": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          },
+          "mid": {
+            "unit": "ten",
+            "from": 6,
+            "to": 7
+          },
+          "midFreq": 2,
+          "treble": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          }
+        },
+        "graphicEq": {
+          "on": false
+        },
+        "compressor": {
+          "on": true,
+          "mode": "hard",
+          "comp": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          },
+          "gain": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          }
+        },
+        "master": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "directBox": 30,
+        "why": {
+          "amp": "An SVT-style tube head is the classic U2 bass amp type; this is inferred, not sourced for this track.",
+          "cabinet": "The 8x10 gives the big, solid low end.",
+          "mic": "The 421 is wide-range with a slight treble lift, which suits the pick attack.",
+          "channel": "The P and J basses are passive, so Channel II; use Channel I for the StingRay.",
+          "bright": "Leaving Bright off keeps the tone thick and dark.",
+          "gain": "Moderate gain adds warmth and grit without distortion.",
+          "eq": "A slight mid push, with bass and treble kept modest.",
+          "midFreq": "Setting 2 puts the mid boost in the low-mid punch area.",
+          "compressor": "Firm compression evens out the steady eighth notes.",
+          "master": "A medium master level leaves headroom.",
+          "blend": "Mostly amp with a little direct signal for definition."
+        }
+      },
+      "quickDial": [
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo input",
+          "value": "INST on",
+          "why": "Instrument mode is needed for a passive bass."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo gain",
+          "knob": {
+            "unit": "clock",
+            "from": 12,
+            "to": 2
+          },
+          "detail": "StingRay: about 10-12 o'clock",
+          "why": "Aim for green with only occasional amber on the loudest notes."
+        },
+        {
+          "section": "Mix",
+          "parameter": "Bass track pan",
+          "value": "Center",
+          "why": "Bass sits in the middle of the mix."
+        }
+      ],
+      "altAmp": {
+        "name": "Roland DB-500",
+        "caveat": "The DB-500's control names and ranges here are from memory and not checked against the manual, so match them by ear.",
+        "rows": [
+          {
+            "parameter": "Gain",
+            "value": "Moderate",
+            "knob": {
+              "unit": "clock",
+              "from": 11,
+              "to": 12
+            },
+            "detail": "Warm, slightly driven"
+          },
+          {
+            "parameter": "Compressor",
+            "value": "Mild",
+            "knob": {
+              "unit": "clock",
+              "from": 10,
+              "to": 11
+            }
+          },
+          {
+            "parameter": "Bass",
+            "value": "Flat",
+            "knob": {
+              "unit": "clock",
+              "from": 12,
+              "to": 12
+            }
+          },
+          {
+            "parameter": "Low Mid",
+            "value": "Slight boost",
+            "knob": {
+              "unit": "clock",
+              "from": 1,
+              "to": 2
+            }
+          },
+          {
+            "parameter": "High Mid",
+            "value": "Flat",
+            "knob": {
+              "unit": "clock",
+              "from": 12,
+              "to": 12
+            }
+          },
+          {
+            "parameter": "Treble",
+            "value": "Slight cut",
+            "knob": {
+              "unit": "clock",
+              "from": 10,
+              "to": 11
+            }
+          },
+          {
+            "parameter": "Master",
+            "value": "Set to taste",
+            "knob": {
+              "unit": "clock",
+              "from": 11,
+              "to": 12
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Equipboard: U2 Rattle And Hum gear (Adam Clayton P-Bass and Telecaster Bass)",
+          "url": "https://equipboard.com/albums/u2-rattle-and-hum"
+        },
+        {
+          "title": "Equipboard: Adam Clayton (Dunlop Tortex 1.0 mm pick; early SVT 8x10 DI + MD421 note)",
+          "url": "https://equipboard.com/pros/adam-clayton?hide_incorrect_submissions=true&page=2&sort=new"
+        },
+        {
+          "title": "Desire (U2 song) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Desire_(U2_song)"
+        },
+        {
+          "title": "Hot Press: The U2 Covers - Desire",
+          "url": "https://www.hotpress.com/culture/the-u2-covers-no-34-u2-the-stories-behind-their-greatest-songs-20387556"
+        },
+        {
+          "title": "BigBassTabs: U2 - Desire bass tab (\"Tune down 1/2 step to: Eb Ab Db Gb\")",
+          "url": "https://www.bigbasstabs.com/u2_bass_tabs/desire.html"
+        },
+        {
+          "title": "Guitar World: Adam Clayton on tuning down a half step for Bono's range",
+          "url": "https://www.guitarworld.com/features/adam-clayton-on-the-u2-sound"
+        }
+      ]
+    },
+    "image": {
+      "src": "catalog/images/d00dad8dc14e4f819e73b01379f5944ecb0d4304.webp",
+      "source": "Cover Art Archive",
+      "sourceUrl": "https://coverartarchive.org/release/a6aa8c83-063a-4838-8954-998553283eb9/front-1200",
+      "width": 581,
+      "height": 581
+    }
+  },
+  {
+    "key": "elle-king--ex-s-oh-s--3bf89146",
+    "createdAt": "2026-12-07T19:56:15.823Z",
+    "request": {
+      "song": "Ex's & Oh's",
+      "artist": "Elle King",
+      "gear": {
+        "basses": [
+          "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+          "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+          "Fender Jazz Bass: two single-coil pickups",
+          "Sterling by Music Man StingRay: two humbuckers (HH)"
+        ],
+        "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+        "altAmp": "Roland DB-500"
+      }
+    },
+    "result": {
+      "song": "Ex's & Oh's",
+      "artist": "Elle King",
+      "tuning": "Standard (E A D G)",
+      "tuningSource": 5,
+      "summary": "A round, thick, slightly gritty retro-soul bass that locks with the swung drums and the nasty guitar riff. It sits mostly in the low mids with little top-end sparkle and light compression.",
+      "caveat": "No source documents the bass, strings, amp or signal chain; credits only say Dave Bassett played the bass, so the settings are inferred from the retro-soul style.",
+      "setup": {
+        "bestBass": "1 – Fender Precision Bass (split-coil P only, flatwounds): the flatwound P is the classic fat, thumpy vintage-soul sound this retro track points to.",
+        "pickupsAndTone": "Use the P pickup with Volume at 10 and Tone around 4–5 (about half) to roll off string zing and leave a dark, round low-mid thump. Flatwounds already give the vintage thud, so don't open the tone up.",
+        "dampingAndTechnique": "Play fingerstyle or with a soft pick near the neck end of the P pickup, with steady, slightly laid-back eighth notes that sit in the swing feel. Mute open strings with the fretting hand (or foam under the strings at the bridge) so notes stay short and woody. Dig in a little on accents for a touch of grit, not distortion."
+      },
+      "bassSettings": [
+        {
+          "bass": "Fender Precision Bass",
+          "fit": "Closest match: flatwound P tone gives the round, vintage, woody thump.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Full output drives the amp sim's input evenly."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 4,
+                "to": 5
+              },
+              "why": "Rolls off highs for the dark vintage-soul low-mid focus."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass",
+          "fit": "Very close with the P pickup dominant; the J adds a little definition.",
+          "controls": [
+            {
+              "control": "P volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The split-coil P pickup provides the thick fundamental."
+            },
+            {
+              "control": "J volume",
+              "knob": {
+                "unit": "ten",
+                "from": 2,
+                "to": 3
+              },
+              "why": "Just enough bridge pickup for definition without brightness."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 4,
+                "to": 5
+              },
+              "why": "Darkens the sound toward a vintage round tone."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Jazz Bass",
+          "fit": "Good, but thinner and more articulate than a P bass.",
+          "controls": [
+            {
+              "control": "Neck volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The neck pickup is the roundest and fattest on a Jazz."
+            },
+            {
+              "control": "Bridge volume",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              },
+              "why": "A little bridge adds body and definition without growl."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 4,
+                "to": 5
+              },
+              "why": "Tames the Jazz's extra top end toward a vintage sound."
+            }
+          ]
+        },
+        {
+          "bass": "Sterling by Music Man StingRay",
+          "fit": "Furthest away: naturally bright and scooped, so tame it for a darker, rounder sound.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 8,
+                "to": 9
+              },
+              "why": "The active preamp is hotter, so back off slightly."
+            },
+            {
+              "control": "Treble",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              },
+              "why": "Cuts the StingRay's brightness for vintage roundness."
+            },
+            {
+              "control": "Bass",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 6
+              },
+              "why": "A small low boost adds thick low-mid thump."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 3,
+              "why": "The neck humbucker is the roundest, warmest option."
+            }
+          ]
+        }
+      ],
+      "garageband": {
+        "amp": "Flip Top Amp",
+        "cabinet": "Flip Top 1x15\"",
+        "mic": "Dynamic 421",
+        "channel": "II",
+        "bright": false,
+        "gain": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "eq": {
+          "on": true,
+          "bass": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          },
+          "mid": {
+            "unit": "ten",
+            "from": 5,
+            "to": 6
+          },
+          "midFreq": 2,
+          "treble": {
+            "unit": "ten",
+            "from": 3,
+            "to": 4
+          }
+        },
+        "graphicEq": {
+          "on": false
+        },
+        "compressor": {
+          "on": true,
+          "mode": "soft",
+          "comp": {
+            "unit": "ten",
+            "from": 4,
+            "to": 4
+          },
+          "gain": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          }
+        },
+        "master": {
+          "unit": "ten",
+          "from": 6,
+          "to": 6
+        },
+        "directBox": 35,
+        "why": {
+          "amp": "The 1960 tube combo model gives the warm vintage-soul round tone.",
+          "cabinet": "A 1x15 has the old-school, woolly low end that suits a retro track.",
+          "mic": "The 421 keeps the lows wide and adds some definition without harshness.",
+          "channel": "The P bass is passive, so use the -15 dB channel II; switch to I for the StingRay.",
+          "bright": "Off, because the recorded bass is dark.",
+          "gain": "Moderate gain gives gentle tube warmth and a hint of grit.",
+          "eq": "Low-mid weight with the treble pulled back.",
+          "compressor": "Soft, slow compression evens notes and adds sustain.",
+          "master": "Moderate level so the amp breathes.",
+          "blend": "About 35% direct keeps low-end clarity alongside the amp character."
+        }
+      },
+      "altAmp": {
+        "name": "Roland DB-500",
+        "caveat": "Control names and ranges are from memory of the DB-500 panel; treat as starting points and adjust by ear.",
+        "rows": [
+          {
+            "parameter": "Input / Gain",
+            "value": "Set so peaks just touch the clip light",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 6
+            }
+          },
+          {
+            "parameter": "Compressor",
+            "value": "On, gentle/slow",
+            "knob": {
+              "unit": "ten",
+              "from": 4,
+              "to": 4
+            }
+          },
+          {
+            "parameter": "Bass",
+            "value": "Slight boost",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 6
+            }
+          },
+          {
+            "parameter": "Low Mid",
+            "value": "Slight lift for woody thump",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 6
+            }
+          },
+          {
+            "parameter": "High Mid",
+            "value": "Flat to slightly down",
+            "knob": {
+              "unit": "ten",
+              "from": 4,
+              "to": 5
+            }
+          },
+          {
+            "parameter": "Treble",
+            "value": "Pulled back for a dark tone",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            }
+          },
+          {
+            "parameter": "Master",
+            "value": "Set to taste",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 6
+            }
+          }
+        ]
+      },
+      "quickDial": [
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo input mode",
+          "value": "INST ON",
+          "why": "A bass needs the high-impedance instrument input."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo Gain",
+          "knob": {
+            "unit": "clock",
+            "from": 11,
+            "to": 1
+          },
+          "detail": "Halo green, occasional amber",
+          "why": "Gives a clean level with no clipping before the amp sim."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Direct Monitor",
+          "value": "OFF",
+          "why": "Avoids doubling the sound with the DAW's monitored signal."
+        },
+        {
+          "section": "Mix",
+          "parameter": "Pan",
+          "value": "Center",
+          "why": "Bass sits in the middle."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Elle King – Ex's & Oh's (Discogs credits)",
+          "url": "https://www.discogs.com/release/8017973-Elle-King-Exs-Ohs"
+        },
+        {
+          "title": "Songwriter Profile: Dave Bassett – Music Connection",
+          "url": "https://www.musicconnection.com/songwriter-profile-dave-basset/"
+        },
+        {
+          "title": "Guest Blog: Dave Bassett on Co-Writing – American Songwriter",
+          "url": "https://americansongwriter.com/dave-bassett-on-cowriting/"
+        },
+        {
+          "title": "Ex's & Oh's – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ex%27s_%26_Oh%27s"
+        },
+        {
+          "title": "Rocksmith Remastered tunings list: Ex's & Oh's bass in E Standard",
+          "url": "https://theriffrepeater.com/rocksmith-2014-setlist/rocksmith-2014-tunings/"
+        }
+      ]
+    },
+    "image": {
+      "src": "catalog/images/a0d59a67f93cadd84c2e11d2eb2ea02262fb81b7.webp",
+      "source": "Wikipedia",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/en/7/7c/Elle_King_-_Ex%27s_%26_Oh%27s.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "width": 300,
+      "height": 300
+    }
+  },
+  {
+    "key": "santana--black-magic-woman--3bf89146",
+    "createdAt": "2026-12-07T19:50:01.488Z",
+    "request": {
+      "song": "Black Magic Woman",
+      "artist": "Santana",
+      "gear": {
+        "basses": [
+          "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+          "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+          "Fender Jazz Bass: two single-coil pickups",
+          "Sterling by Music Man StingRay: two humbuckers (HH)"
+        ],
+        "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+        "altAmp": "Roland DB-500"
+      }
+    },
+    "result": {
+      "song": "Black Magic Woman",
+      "artist": "Santana",
+      "tuning": "Standard (E A D G)",
+      "tuningSource": 5,
+      "summary": "A thick, round, warm P-bass tone with little top end. It sits low in the mix and has a soft, jazz-like feel. David Brown's playing circles the beat and cushions the low end.",
+      "setup": {
+        "bestBass": "1 Fender Precision Bass (split-coil P only, flatwounds): sources describe Brown's tone as 'pure' Fender Precision, and the flatwounds add the round, dark thump.",
+        "bestBassSource": 1,
+        "pickupsAndTone": "Use the split-coil P pickup with volume at 10 and tone at about 3-4 to roll off the highs for a thick, round sound. The flatwounds match the era. The strings and Brown's exact control settings aren't documented, so these are inferred.",
+        "dampingAndTechnique": "Anchor your thumb on the pickup plate and fingerpick near the bridge or at the base of the neck, as Brown is described doing. Play soft and legato, slightly behind the beat, and keep the notes round and sustained. Save the P-bass growl for the occasional fill."
+      },
+      "bassSettings": [
+        {
+          "bass": "Fender Precision Bass (split-coil P only)",
+          "fit": "Closest match: it is the same bass type Brown played, and flatwounds give the round thump.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Full output drives the amp for a thick, full tone."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              },
+              "why": "Rolling off the highs gives the dark, round recorded sound."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass (P/J)",
+          "fit": "Very close: the split-coil P pickup alone gives the same voice, with the J pickup turned off.",
+          "controls": [
+            {
+              "control": "P volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The split-coil pickup carries the recorded P-bass sound."
+            },
+            {
+              "control": "J volume",
+              "knob": {
+                "unit": "ten",
+                "from": 0,
+                "to": 0
+              },
+              "why": "Turn the bridge single-coil off to avoid extra bite and keep the tone round."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              },
+              "why": "Rolls off the highs for the dark, round sound."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Jazz Bass",
+          "fit": "Reasonably close: Brown occasionally used a Jazz, and the neck pickup with the tone down is warm, though thinner than a P.",
+          "controls": [
+            {
+              "control": "Neck volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The neck pickup is the warmest and roundest."
+            },
+            {
+              "control": "Bridge volume",
+              "knob": {
+                "unit": "ten",
+                "from": 0,
+                "to": 2
+              },
+              "why": "Just a touch of bridge adds definition without brightness."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              },
+              "why": "Darkens the tone toward the recorded sound."
+            }
+          ]
+        },
+        {
+          "bass": "Sterling by Music Man StingRay",
+          "fit": "Furthest from the record: it is active and bright, but the neck humbucker with the treble cut gets reasonably dark and round.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 7,
+                "to": 8
+              },
+              "why": "Healthy level without over-driving the amp."
+            },
+            {
+              "control": "Treble",
+              "knob": {
+                "unit": "ten",
+                "from": 2,
+                "to": 3
+              },
+              "why": "Cutting the treble removes the StingRay's usual clank."
+            },
+            {
+              "control": "Bass",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 6
+              },
+              "why": "A slight boost adds warmth and thump."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 3,
+              "why": "The neck humbucker is the warmest, roundest voice."
+            }
+          ]
+        }
+      ],
+      "garageband": {
+        "amp": "Flip Top Amp",
+        "cabinet": "Flip Top 1x15\"",
+        "mic": "Condenser 87",
+        "channel": "II",
+        "bright": false,
+        "gain": {
+          "unit": "ten",
+          "from": 4,
+          "to": 5
+        },
+        "eq": {
+          "on": true,
+          "bass": {
+            "unit": "ten",
+            "from": 6,
+            "to": 7
+          },
+          "mid": {
+            "unit": "ten",
+            "from": 5,
+            "to": 6
+          },
+          "treble": {
+            "unit": "ten",
+            "from": 2,
+            "to": 3
+          },
+          "midFreq": 1
+        },
+        "graphicEq": {
+          "on": false
+        },
+        "compressor": {
+          "on": true,
+          "mode": "soft",
+          "gain": {
+            "unit": "ten",
+            "from": 4,
+            "to": 5
+          },
+          "comp": {
+            "unit": "ten",
+            "from": 3,
+            "to": 4
+          }
+        },
+        "master": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "directBox": 30,
+        "why": {
+          "amp": "The Flip Top is a B-15-style tube combo, which suits a warm, round late-60s sound.",
+          "cabinet": "A single 15\" gives a round, vintage low end.",
+          "mic": "The 87 condenser is transparent and keeps the warmth without extra top end.",
+          "channel": "Channel II is for passive basses, which all the P/J-style basses here are; for the active StingRay switch to I.",
+          "bright": "Bright off keeps the sound dark, as on the record.",
+          "gain": "Moderate gain gives gentle tube warmth without grit.",
+          "eq": "A touch of low boost, flat mids and cut treble match the dark, thick recorded sound.",
+          "bass": "Boosts the low end for a thick, fat tone.",
+          "mid": "Near flat keeps the body without honk.",
+          "treble": "Cut to keep the tone dark and round.",
+          "midFreq": "The low mid frequency adds body.",
+          "compressor": "A soft, light compression evens out the notes and adds sustain.",
+          "compMode": "Soft gives a slow attack and longer sustain.",
+          "master": "A moderate level leaves headroom.",
+          "directBox": "Mostly amp with a little direct signal keeps the low end tight."
+        }
+      },
+      "quickDial": [
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo input",
+          "value": "INST mode on",
+          "why": "A bass needs the instrument-level input.",
+          "knob": null
+        },
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo Gain",
+          "knob": {
+            "unit": "clock",
+            "from": 11,
+            "to": 1
+          },
+          "detail": "Halo stays green, no red on peaks",
+          "why": "Gives a clean level without clipping."
+        },
+        {
+          "section": "Mix",
+          "parameter": "Pan",
+          "value": "Center",
+          "why": "Bass sits in the middle of the mix."
+        }
+      ],
+      "altAmp": {
+        "name": "Roland DB-500",
+        "caveat": "I couldn't verify the DB-500's exact control layout, so treat this as a general conversion.",
+        "rows": [
+          {
+            "parameter": "Gain",
+            "value": "Set so peaks just reach the clip light",
+            "knob": {
+              "unit": "ten",
+              "from": 4,
+              "to": 5
+            }
+          },
+          {
+            "parameter": "Bass",
+            "value": "Slight boost",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 7
+            }
+          },
+          {
+            "parameter": "Mids",
+            "value": "Flat to slight boost for body",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 6
+            }
+          },
+          {
+            "parameter": "Treble",
+            "value": "Cut for the dark sound",
+            "knob": {
+              "unit": "ten",
+              "from": 2,
+              "to": 3
+            }
+          },
+          {
+            "parameter": "Compressor",
+            "value": "Light, if available"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Know Your Bass Player: bass player with Santana",
+          "url": "https://knowyourbassplayer.com/tag/bass-player-with-santana/"
+        },
+        {
+          "title": "TalkBass: David Brown from the original Santana band",
+          "url": "https://www.talkbass.com/threads/david-brown-from-the-original-santana-band.284838/"
+        },
+        {
+          "title": "David Brown (American musician) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/David_Brown_(American_musician)"
+        },
+        {
+          "title": "Santana – Abraxas (Discogs)",
+          "url": "https://www.discogs.com/release/1899494-Santana-Abraxas"
+        },
+        {
+          "title": "Bob's Basslines: Black Magic Woman transcription (\"Tuning: Standard EADG\")",
+          "url": "https://bobsbasslines.com/songs/B/blackmagicwoman.html"
+        }
+      ],
+      "caveat": "Brown's strings and amp settings aren't documented, so these are inferred from his P-bass tone and playing style."
+    },
+    "image": {
+      "src": "catalog/images/5d21b2a0ff6e7c343f189ccebf80231368c0de3c.webp",
+      "source": "Wikipedia",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Santana_%281971%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "width": 1198,
+      "height": 830
+    }
+  },
+  {
+    "key": "billy-squire--christmas-is-the-time-to-say-i-love-you--3bf89146",
+    "createdAt": "2026-11-27T23:40:42.101Z",
+    "request": {
+      "song": "Christmas Is the Time to Say I Love You",
+      "artist": "Billy Squire",
+      "gear": {
+        "basses": [
+          "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+          "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+          "Fender Jazz Bass: two single-coil pickups",
+          "Sterling by Music Man StingRay: two humbuckers (HH)"
+        ],
+        "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+        "altAmp": "Roland DB-500"
+      }
+    },
+    "result": {
+      "song": "Christmas Is the Time to Say \"I Love You\"",
+      "artist": "Billy Squier",
+      "tuning": "Standard (E A D G)",
+      "tuningSource": 4,
+      "summary": "A punchy, mid-forward early-80s rock bass that sits tight under the gang vocals, honky-tonk piano and crunchy guitar. It has a round low end, a little pick or finger attack and light compression, with no scooped or slap tone.",
+      "setup": {
+        "bestBass": "1. Fender Precision Bass (split-coil P pickup, flatwounds): flatwounds on a P pickup give the round, thumpy, slightly dark early-80s rock bass that sits under guitars and piano.",
+        "pickupsAndTone": "Set the Volume to 10 and the Tone to 6. That rolls off some top end for a vintage studio-rock sound, and the split-coil pickup supplies the midrange punch.",
+        "dampingAndTechnique": "Play with a medium pick, or with fingers and a firm attack, on straight eighth-note and root-driven lines. Mute the open strings with your fretting hand and rest your thumb on the pickup edge to keep notes short and tight. Keep your touch even and let the compressor level it."
+      },
+      "bassSettings": [
+        {
+          "bass": "Fender Precision Bass (split-coil P pickup, flatwounds)",
+          "fit": "Closest match: P pickup plus flatwounds gives the round, punchy rock-bass voice of the era.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Full output for a strong, steady signal into the interface."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 6
+              },
+              "why": "Rolls off the top end for a rounder, vintage rock tone."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass (P/J)",
+          "fit": "Very close: with the J pickup mostly down it behaves like a P-bass, and a little J adds definition.",
+          "controls": [
+            {
+              "control": "P volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The split-coil pickup carries the thick midrange of the tone."
+            },
+            {
+              "control": "J volume",
+              "knob": {
+                "unit": "ten",
+                "from": 2,
+                "to": 3
+              },
+              "why": "A touch of bridge single-coil adds pick definition without thinning the low end."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 6
+              },
+              "why": "Rolls off the top end for a rounder, vintage rock tone."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Jazz Bass",
+          "fit": "Good: with the neck pickup dominant it is warm and round, but a bit less punchy in the mids than a P-bass.",
+          "controls": [
+            {
+              "control": "Neck volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Neck pickup gives the thick, round low end."
+            },
+            {
+              "control": "Bridge volume",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              },
+              "why": "A small amount adds the attack and midrange that the neck pickup lacks."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 5,
+                "to": 6
+              },
+              "why": "Takes the edge off the Jazz Bass's brighter top end."
+            }
+          ]
+        },
+        {
+          "bass": "Sterling by Music Man StingRay",
+          "fit": "Furthest: it is brighter and more modern, but the neck pickup with treble cut gets reasonably close.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 8,
+                "to": 9
+              },
+              "why": "Active output is hotter, so back off slightly to avoid clipping the interface."
+            },
+            {
+              "control": "Treble",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              },
+              "why": "Cuts the active zing for a darker, vintage tone."
+            },
+            {
+              "control": "Bass",
+              "knob": {
+                "unit": "ten",
+                "from": 5,
+                "to": 6
+              },
+              "why": "Flat to a small boost for round low end without getting boomy."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 3,
+              "why": "The neck humbucker is the warmest, thickest and closest to a P-bass."
+            }
+          ]
+        }
+      ],
+      "garageband": {
+        "amp": "Classic Amp",
+        "cabinet": "Classic 8x10\"",
+        "mic": "Dynamic 421",
+        "channel": "II",
+        "bright": false,
+        "gain": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        },
+        "eq": {
+          "on": true,
+          "bass": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          },
+          "mid": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          },
+          "midFreq": 2,
+          "treble": {
+            "unit": "ten",
+            "from": 4,
+            "to": 4
+          }
+        },
+        "graphicEq": {
+          "on": false
+        },
+        "compressor": {
+          "on": true,
+          "mode": "hard",
+          "comp": {
+            "unit": "ten",
+            "from": 4,
+            "to": 4
+          },
+          "gain": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          }
+        },
+        "master": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        },
+        "directBox": 30,
+        "why": {
+          "amp": "The 300 W tube-head model suits the punchy, slightly driven rock bass of the era.",
+          "cabinet": "The 8x10 gives the tight, defined low end of classic studio rock bass.",
+          "mic": "The 421 has wide range and a slight treble lift so the attack reads in the mix.",
+          "channel": "Channel II suits the passive Precision and Jazz basses; switch to I for the StingRay.",
+          "bright": "Bright stays off because flatwounds and the tone roll-off already supply a dark tone.",
+          "gain": "Moderate gain gives a touch of tube warmth without breaking up.",
+          "eq": "Mids are up a little for punch under guitars and piano, treble is held back and bass is flat.",
+          "midFreq": "Position 2 sits in the low-mid punch region of a P-bass.",
+          "compressor": "Hard mode with light compression evens out the attack.",
+          "compGain": "Makeup gain keeps the level close to the uncompressed signal.",
+          "graphicEq": "Left off; the amp EQ is enough for this tone.",
+          "master": "A mid setting keeps the output level safe.",
+          "blend": "A little direct signal adds low-end clarity while the amp and cab supply most of the tone."
+        }
+      },
+      "quickDial": [
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo input mode",
+          "value": "INST on",
+          "why": "The bass needs the instrument-level input."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo Gain knob",
+          "knob": {
+            "unit": "clock",
+            "from": 11,
+            "to": 1
+          },
+          "detail": "Halo green, flicker of yellow; StingRay lower",
+          "why": "Gets a healthy level without clipping."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo Air",
+          "value": "Off",
+          "why": "Keeps the top end dark and vintage."
+        },
+        {
+          "section": "Mix",
+          "parameter": "Track pan",
+          "value": "Center",
+          "why": "Bass sits in the middle of the mix."
+        }
+      ],
+      "altAmp": {
+        "name": "Roland DB-500",
+        "caveat": "Inferred conversion: the DB-500 has no cabinet or mic options, and the knob values are estimates on a 0-10 scale.",
+        "rows": [
+          {
+            "parameter": "Input jack",
+            "value": "High for passive basses; Low for the StingRay"
+          },
+          {
+            "parameter": "Amp Type",
+            "value": "Tube",
+            "detail": "Closest to the warm tube-head tone; Tube Drive is too dirty"
+          },
+          {
+            "parameter": "Gain",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 5
+            },
+            "value": "5"
+          },
+          {
+            "parameter": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 6
+            },
+            "value": "5-6"
+          },
+          {
+            "parameter": "Compressor",
+            "knob": {
+              "unit": "ten",
+              "from": 4,
+              "to": 4
+            },
+            "value": "4",
+            "detail": "Light compression to even out the attack"
+          },
+          {
+            "parameter": "Shape",
+            "value": "Off",
+            "detail": "Shape is a slap-style tightening, so leave it out"
+          },
+          {
+            "parameter": "Bass",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 5
+            },
+            "value": "5"
+          },
+          {
+            "parameter": "Middle Level",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 6
+            },
+            "value": "6",
+            "detail": "Mid push for punch"
+          },
+          {
+            "parameter": "Mid Freq",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 5
+            },
+            "value": "5",
+            "detail": "Around the middle of the sweep"
+          },
+          {
+            "parameter": "Treble",
+            "knob": {
+              "unit": "ten",
+              "from": 4,
+              "to": 4
+            },
+            "value": "4"
+          },
+          {
+            "parameter": "D-Chorus",
+            "value": "Off",
+            "detail": "No chorus on the original"
+          },
+          {
+            "parameter": "Master",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 5
+            },
+            "value": "5"
+          }
+        ]
+      },
+      "caveat": "No source documents the bass, strings, pickups or signal chain for this B-side, so every setting here is inferred from the era and style.",
+      "sources": [
+        {
+          "title": "Songfacts: Christmas Is The Time To Say \"I Love You\" by Billy Squier",
+          "url": "https://www.songfacts.com/facts/billy-squier/christmas-is-the-time-to-say-i-love-you"
+        },
+        {
+          "title": "Discogs: Billy Squier - Don't Say No (credits)",
+          "url": "https://discogs.com/Billy-Squier-Dont-Say-No/release/471623"
+        },
+        {
+          "title": "Sweetwater: Roland DB-500 Technical Specifications",
+          "url": "https://www.sweetwater.com/sweetcare/articles/roland-db-500-technical-specifications/"
+        },
+        {
+          "title": "AZ Chords: Christmas Is the Time to Say \"I Love You\" bass tab (\"Tuning: E A D G\")",
+          "url": "https://www.azchords.com/b/billysquier-tabs-22152/christmasisthetimetosayiloveyou-tabs-543165.html"
+        }
+      ]
+    },
+    "image": {
+      "src": "catalog/images/bfa71a9cbfc697ac157686eff6a110bc5aa220af.webp",
+      "source": "Wikipedia",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Billy_Squier_1982_press_photo_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "width": 929,
+      "height": 1095
+    }
+  },
+  {
+    "key": "the-kinks--father-christmas--3bf89146",
+    "createdAt": "2026-11-27T23:22:30.793Z",
+    "request": {
+      "song": "Father Christmas",
+      "artist": "The Kinks",
+      "gear": {
+        "basses": [
+          "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+          "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+          "Fender Jazz Bass: two single-coil pickups",
+          "Sterling by Music Man StingRay: two humbuckers (HH)"
+        ],
+        "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+        "altAmp": "Roland DB-500"
+      }
+    },
+    "result": {
+      "song": "Father Christmas",
+      "artist": "The Kinks",
+      "tuning": "Standard (E A D G)",
+      "tuningSource": 4,
+      "summary": "A punchy, midrange-forward 1970s British rock bass that sits tight under Dave Davies' heavy guitar. It sounds like a pick-played P-bass-style tone through a tube amp, with light compression and not much sub-bass or top-end sparkle.",
+      "caveat": "No source I found documents Andy Pyle's bass, strings, amp or studio chain for this single, so all tone settings are inferred from the sound.",
+      "setup": {
+        "bestBass": "1. Fender Precision Bass (split-coil P, flatwounds). The bassist on the single was Andy Pyle, but no source I found names his bass or amp, so a P-bass is an inference from the sound. Its P pickup and flats give the round, punchy, mid-focused thump this track needs. Set Volume to 10 and Tone to 8.",
+        "pickupsAndTone": "Use the split-coil P pickup only, Volume 10 and Tone about 8. The flatwounds already tame the highs, so keep Tone fairly open to leave some pick attack. Roll it down toward 6 only if the sim sounds clicky.",
+        "dampingAndTechnique": "Play with a medium pick near the bridge end of the P pickup, and use straight, driving eighth notes. Rest your thumb on the pickup and mute the open strings with your fretting hand so notes stop cleanly. Dig in firmly for a steady, even attack, and avoid slaps and pops."
+      },
+      "bassSettings": [
+        {
+          "bass": "Fender Precision Bass",
+          "fit": "Closest match: the P pickup and flatwounds give the round, mid-heavy pick tone of 1970s British rock.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Full output drives the amp sim's input stage a little."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 8,
+                "to": 8
+              },
+              "why": "Flats are already dark, so keep enough top end for pick definition."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass",
+          "fit": "Very close with the J pickup turned off, so it plays like a plain P-bass.",
+          "controls": [
+            {
+              "control": "P volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The split-coil P pickup carries the whole tone."
+            },
+            {
+              "control": "J volume",
+              "knob": {
+                "unit": "ten",
+                "from": 0,
+                "to": 0
+              },
+              "why": "Turning the bridge pickup off keeps the thick P sound; raise to 2-3 only for more bite."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 8,
+                "to": 8
+              },
+              "why": "Keeps the pick attack while taking off the harshest highs."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Jazz Bass",
+          "fit": "Fair: it is brighter and thinner than a P-bass, so it needs the neck pickup favoured and the tone rolled down.",
+          "controls": [
+            {
+              "control": "Neck volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The neck pickup is the fullest, closest to a P-bass voice."
+            },
+            {
+              "control": "Bridge volume",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              },
+              "why": "A small amount of bridge adds midrange punch without thinning the sound."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 7
+              },
+              "why": "Softens the Jazz Bass's extra treble toward a P-bass voice."
+            }
+          ]
+        },
+        {
+          "bass": "Sterling by Music Man StingRay",
+          "fit": "Weakest match: it is much brighter and more hi-fi, so cut the treble and use the neck humbucker.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 8,
+                "to": 9
+              },
+              "why": "Leaves headroom on the active preamp so it doesn't clip the interface."
+            },
+            {
+              "control": "Treble",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              },
+              "why": "Cutting the treble removes the modern clank."
+            },
+            {
+              "control": "Bass",
+              "knob": {
+                "unit": "ten",
+                "from": 5,
+                "to": 5
+              },
+              "why": "Flat keeps the low end tight, as on the record."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 3,
+              "why": "The neck humbucker is the roundest and warmest option."
+            }
+          ]
+        }
+      ],
+      "garageband": {
+        "amp": "Classic Amp",
+        "cabinet": "Classic 8x10\"",
+        "mic": "Dynamic 421",
+        "channel": "II",
+        "bright": false,
+        "gain": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        },
+        "eq": {
+          "on": true,
+          "bass": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          },
+          "mid": {
+            "unit": "ten",
+            "from": 6,
+            "to": 7
+          },
+          "midFreq": 2,
+          "treble": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          }
+        },
+        "graphicEq": {
+          "on": false
+        },
+        "compressor": {
+          "on": true,
+          "mode": "hard",
+          "comp": {
+            "unit": "ten",
+            "from": 4,
+            "to": 4
+          },
+          "gain": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          }
+        },
+        "master": {
+          "unit": "ten",
+          "from": 6,
+          "to": 6
+        },
+        "directBox": 30,
+        "why": {
+          "amp": "The SVT-style tube head fits the thick, midrange-focused British rock bass sound.",
+          "cabinet": "The 8x10 gives a tight, punchy low end typical of 1970s studio bass.",
+          "mic": "The 421 keeps the lows and adds a little pick definition.",
+          "channel": "Channel II suits a passive P-bass.",
+          "bright": "Off, because the flatwounds and pick attack already give enough top end.",
+          "gain": "Mid gain adds light tube warmth without audible fuzz.",
+          "eq": "Mostly flat, with a small mid push for presence under the guitar.",
+          "midFreq": "Setting 2 puts the boost in the midrange where the pick attack sits.",
+          "compressor": "Hard mode with light compression evens out the pick-played line.",
+          "comp": "A moderate amount for even levels, not squash.",
+          "compGain": "Makeup gain to match the uncompressed level.",
+          "master": "Moderate level that doesn't clip the output.",
+          "blend": "30% direct box adds low-end clarity to the amp sound."
+        }
+      },
+      "quickDial": [
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo Input",
+          "value": "INST on",
+          "why": "The bass needs the instrument-level input."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo Gain",
+          "knob": {
+            "unit": "clock",
+            "from": 11,
+            "to": 1
+          },
+          "detail": "Gain halo green, never red",
+          "why": "Gives a clean signal with no digital clipping."
+        },
+        {
+          "section": "Mix",
+          "parameter": "Pan",
+          "value": "Center",
+          "why": "Bass sits in the center of the mix."
+        },
+        {
+          "section": "Mix",
+          "parameter": "Track level",
+          "value": "-6 to -3 dB",
+          "detail": "Peaks stay under 0 dB",
+          "why": "Leaves headroom for the rest of the mix."
+        }
+      ],
+      "altAmp": {
+        "name": "Roland DB-500",
+        "caveat": "Control names and layout are from memory and not checked against the manual, so adjust by ear.",
+        "rows": [
+          {
+            "parameter": "Gain / Input level",
+            "value": "Mid, about 12 o'clock",
+            "knob": {
+              "unit": "clock",
+              "from": 12,
+              "to": 12
+            }
+          },
+          {
+            "parameter": "Bass",
+            "value": "Flat, 12 o'clock",
+            "knob": {
+              "unit": "clock",
+              "from": 12,
+              "to": 12
+            }
+          },
+          {
+            "parameter": "Low-mid / Mid",
+            "value": "Slight boost, about 1 o'clock",
+            "knob": {
+              "unit": "clock",
+              "from": 1,
+              "to": 1
+            }
+          },
+          {
+            "parameter": "Treble",
+            "value": "Flat to slightly down",
+            "knob": {
+              "unit": "clock",
+              "from": 11,
+              "to": 12
+            }
+          },
+          {
+            "parameter": "Compressor",
+            "value": "Light",
+            "knob": {
+              "unit": "clock",
+              "from": 10,
+              "to": 11
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Father Christmas (song) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Father_Christmas_(song)"
+        },
+        {
+          "title": "List of the Kinks band members - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/List_of_the_Kinks_band_members"
+        },
+        {
+          "title": "Andy Pyle - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Andy_Pyle"
+        },
+        {
+          "title": "Songsterr: Father Christmas chords (\"Tuning: Standard (EADGBE)\")",
+          "url": "https://www.songsterr.com/a/wsa/kinks-father-christmas-chords-s209901"
+        }
+      ]
+    },
+    "image": {
+      "src": "catalog/images/3a5ea3e23ce35ce01a7f9783375f90a8892d14d1.webp",
+      "source": "Deezer",
+      "sourceUrl": "https://cdn-images.dzcdn.net/images/artist/72b207adbd41f6ae13b84c041e8f965f/1000x1000-000000-80-0-0.jpg",
+      "width": 1000,
+      "height": 1000
+    }
+  },
+  {
+    "key": "james-gang--funk-49--3bf89146",
+    "createdAt": "2026-11-27T19:06:27.153Z",
+    "request": {
+      "song": "Funk #49",
+      "artist": "James Gang",
+      "gear": {
+        "basses": [
+          "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+          "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+          "Fender Jazz Bass: two single-coil pickups",
+          "Sterling by Music Man StingRay: two humbuckers (HH)"
+        ],
+        "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+        "altAmp": "Roland DB-500"
+      }
+    },
+    "result": {
+      "song": "Funk #49",
+      "artist": "James Gang",
+      "tuning": "Standard (E A D G)",
+      "tuningSource": 6,
+      "summary": "A warm, slightly hollow, lightly overdriven split-coil P-bass sound with a firm midrange, recorded in late 1969 and panned hard left in the stereo mix.",
+      "setup": {
+        "bestBass": "1. Fender Precision Bass (split-coil P pickup only, flatwounds) – Peters played a P-style bass with a split-coil pickup, and the flatwounds give the dark, hollow vintage tone.",
+        "bestBassSource": 2,
+        "pickupsAndTone": "Use the single split-coil P pickup, volume wide open and tone around 6-7 of 10 to take off the top-end zing while keeping some finger or pick attack.",
+        "dampingAndTechnique": "Play near the bridge end of the P pickup with a firm, even attack. Rest your thumb on the pickup and mute the unused strings with your fretting hand so the blues-scale runs stay tight and a bit dry. A pick is optional for extra bite, since his studio technique isn't documented. Dig in a little harder on the fills to push the amp into mild grit."
+      },
+      "caveat": "Dale Peters' studio bass, strings and signal chain for this track aren't documented, so the amp and compressor settings are inferred from his known gear (split-coil P-style bass, Acoustic 360 stack) and how listeners describe his tone.",
+      "bassSettings": [
+        {
+          "bass": "Fender Precision Bass (split-coil P only, flatwounds)",
+          "fit": "Closest match: P-style split-coil pickup with flatwounds gives the hollow, dark tone.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Wide open for full output and a slight push into the amp."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 7
+              },
+              "why": "Rolls back a little treble for the hollow vintage voice."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass (P/J)",
+          "fit": "Very close when the J pickup is turned off, so it acts as a plain P-bass.",
+          "controls": [
+            {
+              "control": "P volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The split-coil pickup carries the recorded tone."
+            },
+            {
+              "control": "J volume",
+              "knob": {
+                "unit": "ten",
+                "from": 0,
+                "to": 0
+              },
+              "why": "Off, so the bridge pickup doesn't add bright, thin upper mids."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 7
+              },
+              "why": "Takes off some treble for the hollow sound."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Jazz Bass",
+          "fit": "Fair: the neck pickup gives warmth but is slimmer and more open than a P pickup.",
+          "controls": [
+            {
+              "control": "Neck volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Neck pickup gives the warmest, most hollow Jazz Bass voice."
+            },
+            {
+              "control": "Bridge volume",
+              "knob": {
+                "unit": "ten",
+                "from": 0,
+                "to": 0
+              },
+              "why": "Off, to avoid the bright, growly bridge tone."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 5,
+                "to": 6
+              },
+              "why": "Rolls off a bit more treble to make up for the Jazz's brighter single coil."
+            }
+          ]
+        },
+        {
+          "bass": "Sterling by Music Man StingRay",
+          "fit": "Weakest: bright, punchy active humbuckers need cutting to approach a hollow vintage tone.",
+          "controls": [
+            {
+              "control": "Pickup selector",
+              "position": 3,
+              "why": "Neck humbucker is the warmest, roundest option."
+            },
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 8,
+                "to": 10
+              },
+              "why": "Strong output to drive the amp sim lightly."
+            },
+            {
+              "control": "Treble",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              },
+              "why": "Cuts the active brightness for a darker sound."
+            },
+            {
+              "control": "Bass",
+              "knob": {
+                "unit": "ten",
+                "from": 5,
+                "to": 6
+              },
+              "why": "Flat to slight boost for warm low end without mud."
+            }
+          ]
+        }
+      ],
+      "garageband": {
+        "amp": "Classic Amp",
+        "cabinet": "Classic 8x10\"",
+        "mic": "Dynamic 421",
+        "channel": "II",
+        "bright": false,
+        "gain": {
+          "unit": "ten",
+          "from": 6,
+          "to": 7
+        },
+        "eq": {
+          "on": true,
+          "bass": {
+            "unit": "ten",
+            "from": 5,
+            "to": 6
+          },
+          "mid": {
+            "unit": "ten",
+            "from": 6,
+            "to": 7
+          },
+          "midFreq": 2,
+          "treble": {
+            "unit": "ten",
+            "from": 3,
+            "to": 4
+          }
+        },
+        "graphicEq": {
+          "on": false
+        },
+        "compressor": {
+          "on": true,
+          "mode": "soft",
+          "comp": {
+            "unit": "ten",
+            "from": 3,
+            "to": 4
+          },
+          "gain": {
+            "unit": "ten",
+            "from": 4,
+            "to": 5
+          }
+        },
+        "master": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "directBox": 25,
+        "why": {
+          "amp": "The Classic (SVT-style) head gives the big, slightly driven 60s-70s rock bass sound, which is the nearest match to Peters' Acoustic 360 stack.",
+          "cabinet": "An 8x10 matches the big-stack, thumpy low end of his live rig.",
+          "mic": "The 421 keeps the mids punchy with a slight treble lift so the bass cuts through next to the guitar.",
+          "channel": "Channel II suits a passive P-bass (-15 dB pad).",
+          "bright": "Bright is off to keep the hollow, flatwound character.",
+          "gain": "Gain at 6-7 adds the slight break-up that listeners describe.",
+          "eq": "The mid-heavy shape with a rolled-back treble gives a hollow, vintage voice.",
+          "compressor": "Soft compression evens out the runs without squashing the attack.",
+          "master": "Master at 5-6 keeps the output level healthy without extra clipping.",
+          "blend": "A small direct-box share (25) adds low-end definition while the amp provides most of the grit."
+        }
+      },
+      "quickDial": [
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo Inst switch",
+          "value": "Inst ON",
+          "why": "Gives the correct high-impedance input for a passive bass."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo input Gain",
+          "knob": {
+            "unit": "clock",
+            "from": 10,
+            "to": 12
+          },
+          "detail": "Halo green, only brief yellow on hard plucks",
+          "why": "Leaves headroom so the amp sim's gain does the overdriving."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Air mode",
+          "value": "Off",
+          "why": "Keeps the highs dark and vintage."
+        },
+        {
+          "section": "Mix",
+          "parameter": "Track pan",
+          "value": "Hard left (L100)",
+          "detail": "Matches the original stereo mix",
+          "source": 2,
+          "why": "The bass sits in the far left channel on the original mix."
+        },
+        {
+          "section": "Bass",
+          "parameter": "P-bass tone knob",
+          "knob": {
+            "unit": "ten",
+            "from": 6,
+            "to": 7
+          },
+          "detail": "Volume at 10",
+          "why": "Rolls back a little treble for the hollow tone."
+        }
+      ],
+      "altAmp": {
+        "name": "Roland DB-500",
+        "caveat": "Control names and layout are from memory and not verified against the manual, so match the idea, not the exact labels.",
+        "rows": [
+          {
+            "parameter": "Input gain",
+            "value": "Set so peaks just touch the clip light",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 6
+            }
+          },
+          {
+            "parameter": "Bass",
+            "value": "Slightly above center",
+            "knob": {
+              "unit": "ten",
+              "from": 5,
+              "to": 6
+            }
+          },
+          {
+            "parameter": "Low-mid",
+            "value": "Boost for body",
+            "knob": {
+              "unit": "ten",
+              "from": 6,
+              "to": 7
+            }
+          },
+          {
+            "parameter": "High-mid",
+            "value": "Near flat",
+            "knob": {
+              "unit": "ten",
+              "from": 4,
+              "to": 5
+            }
+          },
+          {
+            "parameter": "Treble",
+            "value": "Rolled back",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            }
+          },
+          {
+            "parameter": "Compressor",
+            "value": "Light",
+            "knob": {
+              "unit": "ten",
+              "from": 3,
+              "to": 4
+            }
+          },
+          {
+            "parameter": "Cabinet / speakers",
+            "value": "Use an 8x10 or 4x10 if you have one; otherwise add a little low-mid and cut some treble."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Dale Peters – gear (Equipboard)",
+          "url": "https://equipboard.com/pros/dale-peters"
+        },
+        {
+          "title": "Funk #49 – James Gang (TalkBass)",
+          "url": "https://www.talkbass.com/threads/funk-49-james-gang.1205332/"
+        },
+        {
+          "title": "Dale Peters (The James Gang's bassist) (TalkBass)",
+          "url": "https://www.talkbass.com/threads/dale-peters-the-james-gangs-bassist.39089/"
+        },
+        {
+          "title": "Dale Peters of the James Gang (TalkBass)",
+          "url": "https://www.talkbass.com/threads/dale-peters-of-the-james-gang.238822/"
+        },
+        {
+          "title": "James Gang Rides Again (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Funk_Number_49"
+        },
+        {
+          "title": "Guitar World: Funk #49 original gear (\"Strings/Tuning: ... Standard\")",
+          "url": "https://www.guitarworld.com/artists/the-secrets-behind-joe-walshs-tone-on-the-james-gangs-funk-49"
+        }
+      ]
+    },
+    "image": {
+      "src": "catalog/images/9218c235136731275c1d54ddeaadf119eb092b0a.webp",
+      "source": "Deezer",
+      "sourceUrl": "https://cdn-images.dzcdn.net/images/artist/56de6d1eee754ec2e9ab33c18a70892e/1000x1000-000000-80-0-0.jpg",
+      "width": 1000,
+      "height": 1000
+    }
+  },
+  {
+    "key": "david-bowie--suffragette-city--3bf89146",
+    "createdAt": "2026-11-27T17:54:15.790Z",
+    "request": {
+      "song": "Suffragette City",
+      "artist": "David Bowie",
+      "gear": {
+        "basses": [
+          "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+          "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+          "Fender Jazz Bass: two single-coil pickups",
+          "Sterling by Music Man StingRay: two humbuckers (HH)"
+        ],
+        "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+        "altAmp": "Roland DB-500"
+      }
+    },
+    "result": {
+      "song": "Suffragette City",
+      "artist": "David Bowie",
+      "tuning": "Standard (E A D G)",
+      "tuningSource": 7,
+      "summary": "Trevor Bolder's driving, pick-played bass is thick, dark and round. It sits under Ronson's Marshall guitar and is mostly a direct feed from a Gibson EB-3, with some amp blended in and light limiting or compression on the way to tape.",
+      "setup": {
+        "bestBass": "2. Fender Precision Bass (P/J): use the split-coil P pickup alone with the J pickup off. That is the closest to the EB-3's big, round, woolly neck-pickup tone. Bass #1 (P-only, flatwounds) is nearly as good if its strings are heavier or fresher.",
+        "pickupsAndTone": "Set P volume to 10, J volume to 0 and Tone to about 3-4 to remove pick click and get the dark thump. The sources I found say Bolder used a Gibson EB-3 on the album, DI or through Marshall and Ampeg amps. They don't document his strings or pickup settings, so flats or older strings are my inference.",
+        "dampingAndTechnique": "Play with a pick near the neck end of the fingerboard with steady, hard eighth-note drive, and slide into notes the way Bolder does. Use light palm-muting near the bridge to keep the low end tight. Keep the attack even so the compressor levels it."
+      },
+      "bassSettings": [
+        {
+          "bass": "Fender Precision Bass (P/J)",
+          "fit": "Closest overall: P pickup alone with the tone rolled back gives a big, round, EB-3-like thump.",
+          "controls": [
+            {
+              "control": "P volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Full level on the split-coil P pickup, which is the main voice."
+            },
+            {
+              "control": "J volume",
+              "knob": {
+                "unit": "ten",
+                "from": 0,
+                "to": 0
+              },
+              "why": "The bridge single-coil adds bite the record doesn't have."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              },
+              "why": "Rolls off pick click and top end for the dark, thick tone."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass",
+          "fit": "Very close: flatwounds and a P pickup give a dark, round tone, though on a longer scale than the EB-3.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Full output to drive the amp sim and compressor evenly."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              },
+              "why": "Darkens the flats so the pick sits in the mix rather than on top."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Jazz Bass",
+          "fit": "Good but brighter and thinner; the neck pickup alone is nearest to the EB-3's woolliness.",
+          "controls": [
+            {
+              "control": "Neck volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The neck single-coil is the roundest pickup on this bass."
+            },
+            {
+              "control": "Bridge volume",
+              "knob": {
+                "unit": "ten",
+                "from": 0,
+                "to": 0
+              },
+              "why": "Keeps the bridge pickup's growl and scoop out of the sound."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 2,
+                "to": 3
+              },
+              "why": "Jazz pickups are brighter, so roll off more to dull it down."
+            }
+          ]
+        },
+        {
+          "bass": "Sterling by Music Man StingRay",
+          "fit": "Furthest away: brighter and punchier, but the neck humbucker with treble cut gets into range.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 7,
+                "to": 8
+              },
+              "why": "The active output is hot, so back it off to avoid overloading the interface."
+            },
+            {
+              "control": "Treble",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 3
+              },
+              "why": "Cuts the top end and pick click for a darker tone."
+            },
+            {
+              "control": "Bass",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 6
+              },
+              "why": "A small boost adds the woolly low-end weight."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 3,
+              "why": "The neck humbucker is the closest to the EB-3's thick, round sound."
+            }
+          ]
+        }
+      ],
+      "garageband": {
+        "amp": "Classic Amp",
+        "cabinet": "Classic 8x10\"",
+        "mic": "Dynamic 421",
+        "channel": "II",
+        "bright": false,
+        "gain": {
+          "unit": "ten",
+          "from": 4,
+          "to": 5
+        },
+        "eq": {
+          "on": true,
+          "bass": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          },
+          "mid": {
+            "unit": "ten",
+            "from": 5,
+            "to": 6
+          },
+          "midFreq": 2,
+          "treble": {
+            "unit": "ten",
+            "from": 3,
+            "to": 4
+          }
+        },
+        "graphicEq": {
+          "on": true,
+          "position": "post",
+          "bands": [
+            2,
+            1,
+            0,
+            0,
+            -2,
+            -4,
+            -8
+          ]
+        },
+        "compressor": {
+          "on": true,
+          "mode": "hard",
+          "comp": {
+            "unit": "ten",
+            "from": 4,
+            "to": 5
+          },
+          "gain": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          }
+        },
+        "master": {
+          "unit": "ten",
+          "from": 6,
+          "to": 6
+        },
+        "directBox": 65,
+        "documented": {
+          "blend": 3,
+          "compressor": 4
+        },
+        "why": {
+          "amp": "The SVT-style tube head is the nearest to the Ampeg amps Bolder reportedly used.",
+          "cabinet": "An 8x10 gives the big, round low end that sits under a loud Marshall guitar.",
+          "mic": "The 421 has a wide range with a mild lift that keeps the pick attack audible.",
+          "channel": "Channel II suits the passive P, P/J and Jazz basses; switch to Channel I for the active StingRay.",
+          "bright": "Bright off keeps the tone dark and avoids extra pick click.",
+          "gain": "Moderate gain for slight tube warmth without fuzz.",
+          "eq": "Bass up a little, treble down, for a dark, thick tone.",
+          "midFreq": "Setting 2 puts the mid push in the lower-mid body range.",
+          "graphicEq": "A gentle cut above 1.5 kHz and a small low boost give a dark, early-70s direct-feed sound.",
+          "compressor": "Ken Scott said he used some limiting and compression, so firm, even levelling is realistic.",
+          "master": "Moderate output; the tone is set by gain, not by turning up.",
+          "blend": "Scott said the bass was more often DI with amp mixed in at times, so the blend leans toward direct."
+        }
+      },
+      "quickDial": [
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo Inst/Gain",
+          "knob": {
+            "unit": "clock",
+            "from": 10,
+            "to": 12
+          },
+          "detail": "Inst mode on; peaks in green. Lower for StingRay.",
+          "why": "Clean level into the amp sim without clipping."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Air mode",
+          "value": "Off",
+          "why": "Avoids extra top end on a dark tone."
+        },
+        {
+          "section": "Mix",
+          "parameter": "Pan",
+          "value": "Center",
+          "detail": "Bass sits in the middle of the mix",
+          "why": "Bass was mixed centrally in a rock trio-style mix."
+        }
+      ],
+      "altAmp": {
+        "name": "Roland DB-500",
+        "rows": [
+          {
+            "parameter": "Gain / Input",
+            "knob": {
+              "unit": "clock",
+              "from": 10,
+              "to": 11
+            },
+            "value": "Moderate",
+            "detail": "Use the passive input and avoid clipping.",
+            "source": null
+          },
+          {
+            "parameter": "Bass",
+            "knob": {
+              "unit": "clock",
+              "from": 12,
+              "to": 1
+            },
+            "value": "Slight boost",
+            "detail": "Adds the woolly low end."
+          },
+          {
+            "parameter": "Low Mid",
+            "knob": {
+              "unit": "clock",
+              "from": 12,
+              "to": 1
+            },
+            "value": "Flat to slight boost",
+            "detail": "Adds the thickness of the EB-3."
+          },
+          {
+            "parameter": "High Mid",
+            "knob": {
+              "unit": "clock",
+              "from": 10,
+              "to": 11
+            },
+            "value": "Slight cut",
+            "detail": "Takes the edge off the pick."
+          },
+          {
+            "parameter": "Treble",
+            "knob": {
+              "unit": "clock",
+              "from": 9,
+              "to": 10
+            },
+            "value": "Cut",
+            "detail": "Dark, rounded top."
+          },
+          {
+            "parameter": "Compressor",
+            "knob": {
+              "unit": "clock",
+              "from": 11,
+              "to": 12
+            },
+            "value": "Light-moderate",
+            "detail": "Even levelling like the Trident limiter."
+          },
+          {
+            "parameter": "Bright",
+            "value": "Off",
+            "detail": "Keep the sound dark."
+          }
+        ],
+        "caveat": "I couldn't find the DB-500's exact panel layout, so these are generic control names and inferred positions to adjust by ear."
+      },
+      "sources": [
+        {
+          "title": "\"I never wanted to be just the bass player, plonking away\" - Trevor Bolder and Ziggy Stardust",
+          "url": "https://www.yahoo.com/entertainment/never-wanted-just-bass-player-120055118.html"
+        },
+        {
+          "title": "Producer Ken Scott On Recording David Bowie - Bobby Owsinski",
+          "url": "https://bobbyowsinskiblog.com/ken-scott-david-bowie-recording/"
+        },
+        {
+          "title": "Ziggy Stardust In Atmos - Sound On Sound",
+          "url": "https://www.soundonsound.com/people/ziggy-stardust-atmos"
+        },
+        {
+          "title": "Interview with Ken Scott - Gearspace",
+          "url": "https://gearspace.com/board/interviews/1380920-interview-ken-scott.html"
+        },
+        {
+          "title": "Trevor Bolder and the Spiders from Mars - TalkBass",
+          "url": "https://www.talkbass.com/threads/trevor-bolder-and-the-spiders-from-mars.503981/"
+        },
+        {
+          "title": "Suffragette City - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Suffragette_City"
+        },
+        {
+          "title": "SongParts: Suffragette City guitar and bass tabs (\"Tuning: Standard\")",
+          "url": "https://songparts.com/songs/david-bowie/suffragette-city"
+        }
+      ]
+    },
+    "image": {
+      "src": "catalog/images/3e8b304c8874461e527b30859f93c57b9ce4872c.webp",
+      "source": "iTunes",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/27/01/7e/27017e07-b2dd-251c-f830-43019e662abe/190295301460.jpg/1200x1200bb.jpg",
+      "width": 1200,
+      "height": 1200
+    }
+  },
+  {
+    "key": "queen--cool-cat--3bf89146",
+    "createdAt": "2026-11-27T17:42:09.735Z",
+    "request": {
+      "song": "Cool Cat",
+      "artist": "Queen",
+      "gear": {
+        "basses": [
+          "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+          "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+          "Fender Jazz Bass: two single-coil pickups",
+          "Sterling by Music Man StingRay: two humbuckers (HH)"
+        ],
+        "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+        "altAmp": "Roland DB-500"
+      }
+    },
+    "result": {
+      "song": "Cool Cat",
+      "artist": "Queen",
+      "tuning": "Standard (E A D G)",
+      "tuningSource": 9,
+      "summary": "A tight, clean, fairly dry funk bass with a smooth flatwound-style fundamental and thump-and-pop accents. It sits under falsetto vocals, synths and drum machine. John Deacon played nearly everything on the track himself.",
+      "setup": {
+        "bestBass": "1. Fender Precision Bass (split-coil P, flatwounds). A Fender Precision is the bass listed for this track, and Deacon's sound is mainly associated with flats. This is the only one of your basses with both.",
+        "bestBassSource": 5,
+        "pickupsAndTone": "Volume at 10 and Tone around 6-7 for a round, slightly dark but still articulate sound. Roll the Tone up toward 8 only for the thump-and-pop accents. Keep the split-coil P pickup as is; it needs no blending.",
+        "dampingAndTechnique": "Play fingerstyle with your picking hand near the end of the neck for a rounder note. Mute the open strings with your fretting hand and palm. Add thumb-thump and pluck-pop accents. MusicRadar calls the slap on this track occasional, while Wikipedia says it runs throughout. Keep it restrained and rhythmic, in the style of the Crusaders-type popping licks."
+      },
+      "bassSettings": [
+        {
+          "bass": "Fender Precision Bass",
+          "fit": "Closest match: P pickup with flats is Deacon's core sound.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Full output drives the amp sim cleanly with a strong, consistent level."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 7
+              },
+              "why": "Keeps the roundness of flats while leaving enough top end for the thump-and-pop accents."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass",
+          "fit": "Very close: P-dominant with a little J bite for the pop accents.",
+          "controls": [
+            {
+              "control": "P volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The split-coil P provides the core Deacon-style thump."
+            },
+            {
+              "control": "J volume",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              },
+              "why": "Adds a little snap for the pop accents without losing the P body."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 7
+              },
+              "why": "Softens the added bridge-pickup brightness."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Jazz Bass",
+          "fit": "Decent: slimmer low mids than a P, so lean on the neck pickup.",
+          "controls": [
+            {
+              "control": "Neck volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The neck pickup is the closest to a P-style round tone."
+            },
+            {
+              "control": "Bridge volume",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              },
+              "why": "Adds definition for the pop accents without getting thin."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 6
+              },
+              "why": "Takes the edge off the single-coils for a smoother sound."
+            }
+          ]
+        },
+        {
+          "bass": "Sterling by Music Man StingRay",
+          "fit": "Usable: bright and punchy, so cut the highs to avoid sounding too modern.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Keeps the output consistent and drives the amp sim cleanly."
+            },
+            {
+              "control": "Treble",
+              "knob": {
+                "unit": "ten",
+                "from": 4,
+                "to": 4
+              },
+              "why": "Cuts the StingRay's brightness toward a rounder flatwound feel."
+            },
+            {
+              "control": "Bass",
+              "knob": {
+                "unit": "ten",
+                "from": 5,
+                "to": 5
+              },
+              "why": "Flat lows, since the humbuckers already provide plenty of low end."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 3,
+              "why": "The neck humbucker gives the roundest, warmest tone, closest to a P-style sound."
+            }
+          ]
+        }
+      ],
+      "garageband": {
+        "amp": "Modern Amp",
+        "cabinet": "Modern 1x15\"",
+        "mic": "Condenser 87",
+        "channel": "II",
+        "bright": false,
+        "gain": {
+          "unit": "ten",
+          "from": 4,
+          "to": 4
+        },
+        "eq": {
+          "on": true,
+          "bass": {
+            "unit": "ten",
+            "from": 5,
+            "to": 6
+          },
+          "mid": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          },
+          "treble": {
+            "unit": "ten",
+            "from": 4,
+            "to": 5
+          },
+          "midFreq": 2
+        },
+        "graphicEq": {
+          "on": false
+        },
+        "compressor": {
+          "on": true,
+          "mode": "hard",
+          "comp": {
+            "unit": "ten",
+            "from": 4,
+            "to": 4
+          },
+          "gain": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          }
+        },
+        "master": {
+          "unit": "ten",
+          "from": 6,
+          "to": 6
+        },
+        "directBox": 40,
+        "why": {
+          "amp": "Modern Amp gives a clean, solid-state-style sound that suits the tight Hot Space funk feel.",
+          "cabinet": "A single 1x15 gives a focused low end without added boom.",
+          "mic": "Condenser 87 is the most transparent, balanced choice for a natural flatwound tone.",
+          "channel": "Channel II is for passive basses; use channel I if you play the StingRay.",
+          "gain": "Low-to-moderate gain keeps the tone clean with no grit.",
+          "bass": "Fills in the low end without making it boomy.",
+          "mid": "Kept flat to keep the P-bass body.",
+          "treble": "Moderate treble leaves enough top end for the thump-and-pop accents.",
+          "midFreq": "A middle frequency gives a natural mid emphasis.",
+          "compressor": "Hard compression evens out the dynamics, which suits a dry, controlled funk line.",
+          "comp": "Moderate compression keeps the note attack intact.",
+          "compGain": "Makeup gain matches the level to the uncompressed signal.",
+          "master": "Sets a healthy output level without overdriving.",
+          "blend": "A 40% direct box mix adds clarity and tightness to the low end.",
+          "graphicEq": "Left off, since the tone controls are enough."
+        }
+      },
+      "quickDial": [
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo Inst/Line",
+          "value": "Inst",
+          "why": "Correct impedance for a bass plugged straight in."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo input gain",
+          "knob": {
+            "unit": "clock",
+            "from": 11,
+            "to": 12
+          },
+          "detail": "Peaks in green, never red, when playing hard",
+          "why": "Clean headroom for the amp sim; the StingRay may need less."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Direct Monitor",
+          "value": "Off",
+          "why": "Avoids a doubled signal and latency flam with the amp sim."
+        },
+        {
+          "section": "Mix",
+          "parameter": "Pan",
+          "value": "Center",
+          "why": "The bass should sit in the middle of the mix."
+        }
+      ],
+      "altAmp": {
+        "name": "Roland DB-500",
+        "caveat": "The DB-500 settings are converted from the GarageBand ones, not documented for this song, and its exact control names may differ.",
+        "rows": [
+          {
+            "parameter": "Gain",
+            "knob": {
+              "unit": "clock",
+              "from": 10,
+              "to": 10
+            },
+            "value": "Clean, no overdrive"
+          },
+          {
+            "parameter": "Bass",
+            "knob": {
+              "unit": "clock",
+              "from": 12,
+              "to": 12
+            },
+            "value": "Flat"
+          },
+          {
+            "parameter": "Mid",
+            "knob": {
+              "unit": "clock",
+              "from": 12,
+              "to": 12
+            },
+            "value": "Flat"
+          },
+          {
+            "parameter": "Treble",
+            "knob": {
+              "unit": "clock",
+              "from": 11,
+              "to": 11
+            },
+            "value": "Slightly rolled off"
+          },
+          {
+            "parameter": "Compression",
+            "value": "On, light"
+          },
+          {
+            "parameter": "Master",
+            "value": "To taste"
+          }
+        ]
+      },
+      "caveat": "No source documents the amp, pickup settings or studio signal chain for Cool Cat, so those settings are inferred from Deacon's known P-bass-and-flatwounds sound and the track's clean, dry funk style.",
+      "sources": [
+        {
+          "title": "Why Queen's John Deacon is a true bass hero (MusicRadar)",
+          "url": "https://www.musicradar.com/news/queens-john-deacon-is-a-true-bass-hero"
+        },
+        {
+          "title": "John Deacon's Bass Tone (Bassox)",
+          "url": "https://www.bassox.com/john-deacon-bass-tone/"
+        },
+        {
+          "title": "Hot Space / Cool Cat (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cool_Cat_(Queen_song)"
+        },
+        {
+          "title": "'Hot Space': Queen's Electro-Funk Experiment (uDiscoverMusic)",
+          "url": "https://www.udiscovermusic.com/behind-the-albums/queen-hot-space/"
+        },
+        {
+          "title": "Cool Cat (Bitacora Queen)",
+          "url": "http://bitacoraqueen.blogspot.com/1982/05/cool-cat.html"
+        },
+        {
+          "title": "Cool Cat (Queen Wiki)",
+          "url": "https://queen.fandom.com/wiki/Cool_Cat"
+        },
+        {
+          "title": "The story behind the Queen song 'Cool Cat' (Medium)",
+          "url": "https://gmarlowe.medium.com/the-story-behind-the-queen-song-cool-cat-4f1ba85c8122"
+        },
+        {
+          "title": "John Deacon sound?! (TalkBass)",
+          "url": "https://www.talkbass.com/threads/john-deacon-sound.110182/"
+        },
+        {
+          "title": "TuneLit: Hot Space tunings (Cool Cat: E Standard, measured on the CD)",
+          "url": "https://tunelit.com/bands/queen/hot-space/"
+        }
+      ]
+    },
+    "image": {
+      "src": "catalog/images/c9a1d9502b30b4326b32e2c88e9cf028d0dde75d.webp",
+      "source": "Wikipedia",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Queen_A_Night_At_The_Opera_%281975_Elektra_publicity_photo_02%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "width": 1568,
+      "height": 999
+    }
+  }
+]

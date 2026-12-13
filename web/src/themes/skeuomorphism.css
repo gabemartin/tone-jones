@@ -453,26 +453,9 @@
   text-shadow: 0 1px 0 var(--sk-lip);
 }
 
-[data-theme="skeuomorphism"] .tj-wordmark-sub,
-[data-theme="skeuomorphism"] .tj-masthead-note {
+[data-theme="skeuomorphism"] .tj-wordmark-sub {
   font-stretch: normal;
   letter-spacing: 0.05em;
-}
-
-/* status lamps */
-[data-theme="skeuomorphism"] .tj-masthead-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-[data-theme="skeuomorphism"] .tj-masthead-note::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 38% 32%, var(--sk-lit-hot) 0 14%, var(--sk-lamp) 46%, var(--sk-lit-deep) 100%);
-  box-shadow: 0 0 0 1.5px var(--sk-bezel), 0 0 6px 1px var(--sk-lit-glow);
 }
 
 /* ---------- nav: a recessed channel of keys ---------- */

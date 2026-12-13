@@ -191,8 +191,7 @@
   letter-spacing: var(--label-tracking);
 }
 
-.tj-wordmark-sub,
-.tj-masthead-note {
+.tj-wordmark-sub {
   font: var(--label-font);
   font-weight: 500;
   color: var(--masthead-dim);
@@ -202,16 +201,11 @@
 
 .tj-masthead-right {
   display: flex;
+  flex: none;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 2px 16px;
   text-align: right;
-}
-
-@media (max-width: 720px) {
-  .tj-masthead-right {
-    display: none;
-  }
 }
 
 .tj-mark {
@@ -313,14 +307,6 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-left: auto;
-}
-
-.tj-theme-label {
-  font: var(--label-font);
-  text-transform: var(--label-transform);
-  letter-spacing: var(--label-tracking);
-  color: var(--muted-foreground);
 }
 
 .tj-select {
@@ -383,6 +369,10 @@
   .tj-cols,
   .tj-sheet {
     grid-template-columns: var(--aside-w) minmax(0, 1fr);
+  }
+
+  .tj-cols-single {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .tj-sheet {
