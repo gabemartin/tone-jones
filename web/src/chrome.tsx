@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { HeadstockMark } from "@/themes/HeadstockMark";
 import { PixelIcon } from "@/components/PixelIcon";
 import { STATIC } from "./mode";
-import { PrefsBar, ThemeSelect, type Prefs } from "./prefs";
+import { ColorModeButton, PrefsBar, ThemeSelect, type Prefs } from "./prefs";
 
 export type Page = "library" | "song" | "canvas";
 
@@ -35,7 +35,10 @@ export function AppChrome({
             </span>
           </a>
           <span className="tj-masthead-right">
-            <ThemeSelect prefs={prefs} set={set} />
+            <span className="tj-appearance">
+              <ThemeSelect prefs={prefs} set={set} />
+              <ColorModeButton prefs={prefs} set={set} />
+            </span>
           </span>
         </div>
       </header>

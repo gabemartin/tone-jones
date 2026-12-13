@@ -13,11 +13,13 @@ function initials(song: string) {
 export function SongTile({
   entry,
   number,
+  showWhy = false,
   onPickImage,
   onDelete,
 }: {
   entry: CacheEntry;
   number: number;
+  showWhy?: boolean;
   onPickImage?: (entry: CacheEntry) => void;
   onDelete?: (entry: CacheEntry) => void;
 }) {
@@ -74,7 +76,7 @@ export function SongTile({
         <span className="tj-entry-go" aria-hidden="true"><PixelIcon name="arrow" /></span>
       </a>
 
-      {summary && (
+      {showWhy && summary && (
         <div className="tj-blush">
           <Strip>What it sounds like</Strip>
           <p className="tj-excerpt">{summary}</p>

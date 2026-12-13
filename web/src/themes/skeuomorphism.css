@@ -53,7 +53,7 @@
   --m-radius: 14px;
   --m-shadow: 0 1px 1px rgba(16, 20, 28, 0.1), 0 12px 22px -12px rgba(16, 20, 28, 0.4);
   --m-icon-display: none;
-  --thumb: 60px;
+  --thumb: 68px;
   --thumb-mat: 3px;
 
   /* material: theme-private. Faces and keys are two-stop gradients lit from above. */
@@ -515,8 +515,12 @@
   border-radius: var(--radius);
 }
 
-[data-theme="skeuomorphism"] .tj-nav-btn > span:last-child {
+[data-theme="skeuomorphism"] .tj-nav-btn > .tj-nav-ico + span {
   padding: 0 12px 0 0;
+}
+
+[data-theme="skeuomorphism"] .tj-nav-btn:has(> .tj-nav-ico:only-child) .tj-nav-ico {
+  margin-inline: 5px;
 }
 
 /* legend window: a pixel glyph behind glass, dark when off and lit when on */
@@ -569,6 +573,7 @@
 [data-theme="skeuomorphism"] .tj-theme-field::after {
   content: "";
   position: absolute;
+  z-index: 2;
   top: 50%;
   right: 12px;
   width: 6px;
@@ -577,6 +582,31 @@
   border-bottom: 2px solid currentColor;
   transform: translateY(-70%) rotate(45deg);
   pointer-events: none;
+}
+
+/* Closed control reads "Theme". The menu item stays "default" on the option. */
+[data-theme="skeuomorphism"] .tj-theme-face {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 30px 0 12px;
+  pointer-events: none;
+  font: var(--label-font);
+  text-transform: var(--label-transform);
+  letter-spacing: var(--label-tracking);
+  white-space: nowrap;
+}
+
+[data-theme="skeuomorphism"] .tj-theme-field:has(.tj-theme-face) .tj-select {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme="skeuomorphism"] .tj-theme-field:has(.tj-theme-face) .tj-select option {
+  color: CanvasText;
+  -webkit-text-fill-color: CanvasText;
 }
 
 [data-theme="skeuomorphism"] .tj-select {

@@ -47,7 +47,7 @@
   --m-radius: 0;
   --m-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
   --m-icon-display: inline-grid;
-  --thumb: 56px;
+  --thumb: 64px;
   --thumb-mat: 0;
 
   /* chrome lettering: one line of the gradient per line of text */

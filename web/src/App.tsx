@@ -203,6 +203,7 @@ function Main({ prefs, hash }: { prefs: Prefs; hash: string }) {
           setPart={setPart}
           saved={saved}
           numbers={numbers}
+          showWhy={prefs.showWhy}
           loading={loading}
           error={error}
           onSubmit={run}
@@ -232,6 +233,7 @@ function Home({
   setPart,
   saved,
   numbers,
+  showWhy,
   loading,
   error,
   onSubmit,
@@ -254,6 +256,7 @@ function Home({
   setPart: (p: Part) => void;
   saved: CacheEntry[] | null;
   numbers: Map<string, number>;
+  showWhy: boolean;
   loading: boolean;
   error: string | null;
   onSubmit: () => void;
@@ -366,7 +369,7 @@ function Home({
             ) : (
               <div className="tj-index-list">
                 {shown.map((item) => (
-                  <SongTile key={item.key} entry={item} number={numbers.get(item.key) ?? 0} onPickImage={onPickImage} onDelete={onDelete} />
+                  <SongTile key={item.key} entry={item} number={numbers.get(item.key) ?? 0} showWhy={showWhy} onPickImage={onPickImage} onDelete={onDelete} />
                 ))}
               </div>
             )}

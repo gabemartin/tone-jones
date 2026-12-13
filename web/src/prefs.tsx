@@ -7,32 +7,59 @@ export const THEMES = [
   { id: "signal-index", label: "Signal Index" },
   { id: "studio", label: "Studio" },
   { id: "heavy-metal", label: "Heavy Metal" },
-  { id: "skeuomorphism", label: "Skeuomorphism" },
+  // Id stays skeuomorphism. The menu item is "default"; the closed control shows selectedLabel.
+  { id: "skeuomorphism", label: "default", selectedLabel: "Theme" },
 ] as const;
 
 export type ThemeId = (typeof THEMES)[number]["id"];
 export type Prefs = { dark: boolean; knobStyle: KnobStyle; showWhy: boolean; theme: ThemeId };
 
 const KEY = "tone-jones:prefs";
-const DEFAULTS: Prefs = { dark: false, knobStyle: "range", showWhy: false, theme: "kaliber" };
+/** Bump when the default theme changes, so a saved copy of the old default is replaced once. */
+const REV = 5;
+const DEFAULTS: Prefs = { dark: false, knobStyle: "range", showWhy: false, theme: "skeuomorphism" };
 
 function isTheme(value: unknown): value is ThemeId {
   return THEMES.some((theme) => theme.id === value);
 }
 
-function load(): Prefs {
+type StoredPrefs = Partial<Prefs> & { rev?: number };
+
+function readStored(): StoredPrefs {
   try {
-    const raw = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<Prefs>;
-    return {
-      ...DEFAULTS,
-      dark: typeof raw.dark === "boolean" ? raw.dark : DEFAULTS.dark,
-      knobStyle: raw.knobStyle === "dial" || raw.knobStyle === "range" ? raw.knobStyle : DEFAULTS.knobStyle,
-      showWhy: typeof raw.showWhy === "boolean" ? raw.showWhy : DEFAULTS.showWhy,
-      theme: isTheme(raw.theme) ? raw.theme : DEFAULTS.theme,
-    };
+    return JSON.parse(localStorage.getItem(KEY) ?? "{}") as StoredPrefs;
   } catch {
-    return DEFAULTS;
+    return {};
   }
+}
+
+function fromStored(raw: StoredPrefs): Prefs {
+  const rev = typeof raw.rev === "number" ? raw.rev : 0;
+  return {
+    ...DEFAULTS,
+    dark: typeof raw.dark === "boolean" ? raw.dark : DEFAULTS.dark,
+    knobStyle: raw.knobStyle === "dial" || raw.knobStyle === "range" ? raw.knobStyle : DEFAULTS.knobStyle,
+    showWhy: typeof raw.showWhy === "boolean" ? raw.showWhy : DEFAULTS.showWhy,
+    theme: rev >= REV && isTheme(raw.theme) ? raw.theme : DEFAULTS.theme,
+  };
+}
+
+/** Runs as soon as this module loads, before a stale tab can write the old theme back. */
+function migrateStored() {
+  try {
+    const raw = readStored();
+    const rev = typeof raw.rev === "number" ? raw.rev : 0;
+    if (rev >= REV) return;
+    localStorage.setItem(KEY, JSON.stringify({ ...fromStored(raw), rev: REV }));
+  } catch { /* storage unavailable */ }
+}
+migrateStored();
+
+/** True until the first save after this module loaded, so a hot reload adopts the migration. */
+let adoptMigration = true;
+
+function load(): Prefs {
+  return fromStored(readStored());
 }
 
 export function usePrefs() {
@@ -43,7 +70,17 @@ export function usePrefs() {
     document.documentElement.dataset.theme = prefs.theme;
   }, [prefs.dark, prefs.theme]);
   useEffect(() => {
-    try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch { /* storage unavailable */ }
+    try {
+      if (adoptMigration) {
+        adoptMigration = false;
+        const stored = fromStored(readStored());
+        if (prefs.theme !== stored.theme) {
+          setPrefs((cur) => ({ ...cur, theme: stored.theme }));
+          return;
+        }
+      }
+      localStorage.setItem(KEY, JSON.stringify({ ...prefs, rev: REV }));
+    } catch { /* storage unavailable */ }
   }, [prefs]);
   return [prefs, (p: Partial<Prefs>) => setPrefs((cur) => ({ ...cur, ...p }))] as const;
 }
@@ -60,19 +97,33 @@ export function PrefsBar({ prefs, set }: { prefs: Prefs; set: (p: Partial<Prefs>
         <span className="tj-nav-ico"><PixelIcon name="eye" /></span>
         <span>{prefs.showWhy ? "Hide why" : "Show why"}</span>
       </button>
-      <button type="button" className="tj-nav-btn" aria-pressed={prefs.dark} onClick={() => set({ dark: !prefs.dark })}>
-        <span className="tj-nav-ico"><PixelIcon name={prefs.dark ? "sun" : "moon"} /></span>
-        <span>{prefs.dark ? "Light" : "Dark"}</span>
-      </button>
     </div>
+  );
+}
+
+/** Light/dark toggle. Sits with the theme dropdown. */
+export function ColorModeButton({ prefs, set }: { prefs: Prefs; set: (p: Partial<Prefs>) => void }) {
+  return (
+    <button
+      type="button"
+      className="tj-nav-btn"
+      aria-pressed={prefs.dark}
+      aria-label={prefs.dark ? "Switch to light mode" : "Switch to dark mode"}
+      onClick={() => set({ dark: !prefs.dark })}
+    >
+      <span className="tj-nav-ico"><PixelIcon name={prefs.dark ? "sun" : "moon"} /></span>
+    </button>
   );
 }
 
 /** The theme dropdown, in the spot K10k kept its back-issue selector. */
 export function ThemeSelect({ prefs, set }: { prefs: Prefs; set: (p: Partial<Prefs>) => void }) {
+  const current = THEMES.find((theme) => theme.id === prefs.theme);
+  const face = current && "selectedLabel" in current ? current.selectedLabel : null;
   return (
     <label className="tj-theme">
       <span className="tj-theme-field">
+        {face ? <span className="tj-theme-face" aria-hidden="true">{face}</span> : null}
         <select
           className="tj-select"
           aria-label="Theme"

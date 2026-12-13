@@ -94,7 +94,7 @@
   --tab-border: var(--border);
   --tag-bg: var(--muted);
   --tag-fg: var(--foreground);
-  --thumb: 56px;
+  --thumb: 64px;
   --thumb-bg: var(--muted);
   --thumb-fg: var(--foreground);
   --thumb-border: 1px solid var(--border);
@@ -208,6 +208,12 @@
   text-align: right;
 }
 
+.tj-appearance {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .tj-mark {
   display: block;
   flex: none;
@@ -263,7 +269,7 @@
   white-space: nowrap;
 }
 
-.tj-nav-btn > span:last-child {
+.tj-nav-btn > .tj-nav-ico + span {
   display: inline-flex;
   align-items: center;
   padding: 0 10px 0 8px;
@@ -275,6 +281,10 @@
   width: calc(var(--btn-h) - 2px);
   background: var(--btn-ico-bg);
   border-right: 1px solid var(--btn-ico-line);
+}
+
+.tj-nav-btn:has(> .tj-nav-ico:only-child) .tj-nav-ico {
+  border-right: none;
 }
 
 .tj-nav-btn:hover {
@@ -691,25 +701,36 @@
 /* ---------- entry ---------- */
 
 .tj-entry-link {
+  --thumb-entry: calc(var(--thumb) * 1.728);
   display: grid;
-  grid-template-columns: var(--thumb) minmax(0, 1fr) auto;
+  grid-template-columns: var(--thumb-entry) minmax(0, 1fr) auto;
   gap: 10px;
   align-items: center;
   color: inherit;
   text-decoration: none;
 }
 
+@media (min-width: 1000px) {
+  .tj-entry .tj-entry-link {
+    --thumb-entry: calc((var(--thumb) + 12px) * 1.728);
+    gap: 12px;
+  }
+}
+
 .tj-thumb {
   display: grid;
   place-items: center;
   box-sizing: border-box;
-  width: var(--thumb);
-  height: var(--thumb);
   overflow: hidden;
   padding: var(--thumb-mat);
   background: var(--thumb-bg);
   color: var(--thumb-fg);
   border: var(--thumb-border);
+}
+
+.tj-entry-link > .tj-thumb {
+  width: var(--thumb-entry);
+  height: var(--thumb-entry);
 }
 
 .tj-thumb img {
