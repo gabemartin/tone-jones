@@ -142,6 +142,12 @@ export function splitTone(tone: ToneResult): { gb: GarageBandAmp; other: Setting
 }
 
 /** Bass Amp Designer settings as plain rows, in panel order, skipping controls the result left out. */
+/** True when the tone sets any Direct Box control. Otherwise the Direct Box page has nothing to change. */
+export const diIsSet = (gb: GarageBandAmp): boolean => {
+  const di = gb.di;
+  return !!di && (!!di.boost || di.hfCut !== undefined || di.toneOn !== undefined || !!di.tone);
+};
+
 export function gbRows(gb: GarageBandAmp): Row[] {
   const w = gb.why ?? {};
   const d = gb.documented ?? {};

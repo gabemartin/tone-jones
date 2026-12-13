@@ -1,7 +1,7 @@
 import { createContext, useContext, useId, type CSSProperties, type ReactNode } from "react";
 import { GB_EQ_BANDS, type GarageBandAmp, type GBControl } from "../../../shared/types";
 import { SWEEP, knobRange, type Knob } from "../../../shared/knob";
-import { menuName, modelName, toTen } from "../../../shared/garageband";
+import { diIsSet, menuName, modelName, toTen } from "../../../shared/garageband";
 
 /**
  * A read-only replica of GarageBand's Bass Amp Designer. Each amp has its own faceplate art
@@ -515,7 +515,7 @@ export function GarageBandAmpPanel({ gb, showWhy }: { gb: GarageBandAmp; showWhy
   const bool = (v?: boolean, on = "on", off = "off") => (v === undefined ? "—" : v ? on : off);
   const notes = WHY_LABELS.filter(([k]) => w[k]);
   const allDi = gb.directBox === 100;
-  const showDi = (gb.directBox ?? 0) > 0 || !!gb.di;
+  const showDi = diIsSet(gb);
   const frame = {
     classic: "bg-[#141414]",
     flip: "bg-[repeating-linear-gradient(45deg,#1d1d1d_0_2px,#121212_2px_4px)]",
@@ -578,7 +578,7 @@ export function GarageBandAmpPanel({ gb, showWhy }: { gb: GarageBandAmp; showWhy
     <FaceCtx.Provider value={face}>
       <div className="overflow-x-auto rounded-xl">
         <div className="flex min-w-[1000px] flex-col gap-3 rounded-xl bg-[#262628] p-4 text-[#e9e9ea] shadow-lg">
-          {allDi && <DirectBoxPage gb={gb} w={w} d={d} />}
+          {allDi && showDi && <DirectBoxPage gb={gb} w={w} d={d} />}
           {allDi ? (
             <div className="relative">
               <div className="opacity-40">{head}</div>
