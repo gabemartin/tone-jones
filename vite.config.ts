@@ -18,7 +18,8 @@ export default defineConfig({
   root: "web",
   plugins: [react(), tailwindcss(), dropUnpublishedStems()],
   resolve: { alias: { "@": path.resolve(__dirname, "web/src") } },
-  server: { port: 5173, proxy: { "/api": "http://localhost:8787" } },
+  // host: true also serves on your network (e.g. a phone); the API stays local behind the proxy.
+  server: { port: 5173, host: true, proxy: { "/api": "http://localhost:8787" } },
   build: {
     outDir: "../dist",
     emptyOutDir: true,
