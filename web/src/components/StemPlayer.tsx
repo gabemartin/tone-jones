@@ -2,13 +2,15 @@ import { useEffect, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
+import { KnobSlider } from "@/components/watermelon/knob-slider";
 import { partMix } from "@/audio/stem-mixer";
 import { useStemMixer } from "@/audio/useStemMixer";
 
 export type StemTrack = { src: string; offset?: number };
 
-/** Mix positions near the middle snap to the full song, so it's easy to land on. */
-const CENTER_SNAP = 0.05;
+/** Dial steps on each side of the full song. The dial reads -MIX_STEPS (backing only) to MIX_STEPS (part only). */
+const MIX_STEPS = 10;
+const DIAL_SIZE = 240;
 
 const formatTime = (seconds: number) => {
   const s = Math.floor(seconds);
@@ -37,13 +39,14 @@ export function StemPlayer({
     { id: "backing", ...backing },
   ]);
   const [mix, setMix] = useState(0);
+  const gains = partMix(mix / MIX_STEPS);
+  const mixName = mix === 0 ? "Full song" : mix === MIX_STEPS ? `${label} only` : mix === -MIX_STEPS ? "Backing only" : mix > 0 ? `More ${label.toLowerCase()}` : "More backing";
 
   useEffect(() => {
     if (!mixer) return;
-    const gains = partMix(mix);
     mixer.setGain("part", gains.part);
     mixer.setGain("backing", gains.backing);
-  }, [mixer, mix]);
+  }, [mixer, gains.part, gains.backing]);
 
   const ready = state.status === "ready";
 
@@ -73,27 +76,32 @@ export function StemPlayer({
 
       {state.status === "error" && <p className="text-sm text-destructive">{state.message}</p>}
 
-      <label className="flex flex-col gap-1">
-        <input
-          type="range"
-          className="w-full accent-primary"
-          aria-label={`Mix from backing only to ${label} only`}
-          min={-1}
-          max={1}
-          step={0.01}
+      <div className="flex flex-col items-center gap-2">
+        <KnobSlider
           value={mix}
-          onChange={(e) => {
-            const value = Number(e.target.value);
-            setMix(Math.abs(value) < CENTER_SNAP ? 0 : value);
-          }}
-          onDoubleClick={() => setMix(0)}
-        />
-        <span className="grid grid-cols-3 text-xs text-muted-foreground">
-          <span>Backing only</span>
-          <span className="text-center">Full song</span>
-          <span className="text-right">{label} only</span>
+          onChange={setMix}
+          min={-MIX_STEPS}
+          max={MIX_STEPS}
+          size={DIAL_SIZE}
+          sweep={300}
+          label={`Mix from backing only to ${label} only`}
+          valueText={mixName}
+        >
+          <div className="flex flex-col items-center gap-1 text-center text-neutral-600 dark:text-neutral-300">
+            <span className="text-base font-semibold">{mixName}</span>
+            <span className="font-mono text-[0.7rem] tabular-nums text-muted-foreground">
+              {label} {Math.round(gains.part * 100)} · Backing {Math.round(gains.backing * 100)}
+            </span>
+          </div>
+        </KnobSlider>
+        <span className="flex w-full justify-between text-xs text-muted-foreground" style={{ maxWidth: DIAL_SIZE }}>
+          <span>Backing</span>
+          <button type="button" className="underline-offset-2 hover:underline" onClick={() => setMix(0)}>
+            Full song
+          </button>
+          <span>{label}</span>
         </span>
-      </label>
+      </div>
     </div>
   );
 }

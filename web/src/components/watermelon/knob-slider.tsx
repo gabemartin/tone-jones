@@ -125,6 +125,12 @@ interface KnobSliderProps {
     size?: number;
     /** Degrees of travel, centered on 12 o'clock. 360 = original full-circle behavior. */
     sweep?: number;
+    /** Accessible name for the knob. */
+    label?: string;
+    /** Spoken value, when the number alone doesn't say it. */
+    valueText?: string;
+    /** Drawn in the middle of the knob instead of the value. */
+    children?: React.ReactNode;
 }
 
 export const KnobSlider: React.FC<KnobSliderProps> = ({
@@ -134,6 +140,9 @@ export const KnobSlider: React.FC<KnobSliderProps> = ({
     max = 100,
     size = 320,
     sweep = 360,
+    label,
+    valueText,
+    children,
 }) => {
     const knobRef = useRef<HTMLDivElement>(null);
     const draggingRef = useRef(false);
@@ -181,25 +190,21 @@ export const KnobSlider: React.FC<KnobSliderProps> = ({
         [min, max, onChange, partial, sweep]
     );
 
-    useEffect(() => {
-        const move = (e: MouseEvent) =>
-            draggingRef.current && updateFromPointer(e.clientX, e.clientY);
-        const up = () => {
-            draggingRef.current = false;
-            setDragging(false);
-            setBlur(0);
-        };
+    const endDrag = () => {
+        draggingRef.current = false;
+        setDragging(false);
+        setBlur(0);
+    };
 
-        if (dragging) {
-            window.addEventListener("mousemove", move);
-            window.addEventListener("mouseup", up);
-        }
-
-        return () => {
-            window.removeEventListener("mousemove", move);
-            window.removeEventListener("mouseup", up);
-        };
-    }, [dragging, updateFromPointer]);
+    /* Arrow keys step by one; Home/End jump to the ends. */
+    const onKeyDown = (e: React.KeyboardEvent) => {
+        const step = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
+        const next =
+            e.key === "Home" ? min : e.key === "End" ? max : step === undefined ? undefined : value + step;
+        if (next === undefined) return;
+        e.preventDefault();
+        onChange(Math.min(max, Math.max(min, next)));
+    };
 
     const t = (value - min) / (max - min);
     const currentAngle = partial ? -sweep / 2 + t * sweep : t * 360;
@@ -207,12 +212,26 @@ export const KnobSlider: React.FC<KnobSliderProps> = ({
     return (
         <div
             ref={knobRef}
-            onMouseDown={(e) => {
+            role="slider"
+            tabIndex={0}
+            aria-label={label}
+            aria-valuemin={min}
+            aria-valuemax={max}
+            aria-valuenow={value}
+            aria-valuetext={valueText}
+            onKeyDown={onKeyDown}
+            /* Pointer events cover mouse, pen and touch; capture keeps the drag alive off the knob. */
+            onPointerDown={(e) => {
+                e.currentTarget.setPointerCapture(e.pointerId);
                 draggingRef.current = true;
                 setDragging(true);
                 updateFromPointer(e.clientX, e.clientY);
             }}
+            onPointerMove={(e) => draggingRef.current && updateFromPointer(e.clientX, e.clientY)}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
             className="relative flex items-center justify-center rounded-full
+                 touch-none outline-none focus-visible:ring-3 focus-visible:ring-ring/50
                  bg-neutral-100 dark:bg-neutral-900
                  cursor-pointer select-none
                  transition-colors duration-300"
@@ -275,12 +294,14 @@ export const KnobSlider: React.FC<KnobSliderProps> = ({
             >
                 <div className="absolute inset-0 rounded-full border border-neutral-200 dark:border-neutral-700" />
 
-                <div
-                    className="text-neutral-600 dark:text-neutral-300"
-                    style={{ fontSize: innerSize * 0.28 }}
-                >
-                    <SlidingNumber value={value} blur={blur} />
-                </div>
+                {children ?? (
+                    <div
+                        className="text-neutral-600 dark:text-neutral-300"
+                        style={{ fontSize: innerSize * 0.28 }}
+                    >
+                        <SlidingNumber value={value} blur={blur} />
+                    </div>
+                )}
             </div>
         </div>
     );
