@@ -245,7 +245,32 @@
   gap: 6px;
 }
 
+/* Phones: one row that scrolls sideways instead of wrapping. */
+@media (max-width: 759px) {
+  .tj-nav-inner,
+  .tj-nav-group,
+  .tj-prefs {
+    flex-wrap: nowrap;
+  }
+
+  .tj-nav-inner {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .tj-nav-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tj-nav-inner > *,
+  .tj-nav-btn {
+    flex: none;
+  }
+}
+
 .tj-nav-sep {
+  flex: none;
   width: 1px;
   height: 22px;
   margin-inline: 6px;
