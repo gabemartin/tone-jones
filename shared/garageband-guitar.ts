@@ -87,7 +87,21 @@ const LABELS: Record<AdControl, string> = {
 };
 
 /** A display row: the same shape the tone sheet's knob lists take. */
-export interface Row { parameter: string; value?: string; detail?: string; knob?: Knob; why?: string; source?: number }
+/** One labelled value, e.g. a graphic EQ band. */
+export interface Band { label: string; value: string }
+
+export interface Row {
+  parameter: string;
+  value?: string;
+  detail?: string;
+  /** Per-band values (graphic EQ). Lists show them as a grid; other views join them into the detail line. */
+  bands?: Band[];
+  knob?: Knob;
+  why?: string;
+  source?: number;
+  /** Section heading for grouped list views (e.g. "Amp", "EQ"). Rows without one share an untitled section. */
+  group?: string;
+}
 
 /** Amp Designer settings as rows in faceplate order, skipping controls the result left out. */
 export function ampDesignerRows(ad: AmpDesignerSettings): Row[] {

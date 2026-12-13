@@ -5,6 +5,7 @@ import { gbRows, splitTone, startingPatch } from "../../../shared/garageband";
 import { adStartingPatch, ampDesignerRows, pedalRows } from "../../../shared/garageband-guitar";
 import { GarageBandAmpPanel } from "./GarageBandAmp";
 import { KnobRow, SourceTag } from "./KnobRow";
+import { SettingsList } from "./SettingsList";
 import type { KnobStyle } from "./KnobDial";
 import { Module, Strip } from "./Module";
 import { FitWidth } from "./FitWidth";
@@ -74,7 +75,7 @@ function BassAmpDesignerModule({ tone, num, showWhy, knobStyle, ampView, onAmpVi
       {start && <PatchSteps start={start} plugin="Bass Amp Designer" last="Set the lit controls below." />}
       <SegmentedTabs label="Show Bass Amp Designer as" className="tj-amp-view" value={ampView} onChange={onAmpView} options={AMP_VIEWS} />
       {ampView === "list" ? (
-        <KnobRow rows={gbRows(gb)} knobStyle={knobStyle} showWhy={showWhy} />
+        <SettingsList rows={gbRows(gb)} showWhy={showWhy} />
       ) : (
         <FitWidth natural={1000}>
           <GarageBandAmpPanel gb={gb} showWhy={showWhy} />
