@@ -4,6 +4,8 @@ Tone Jones looks up a bass tone for a song and fits it to your basses and amp, i
 
 **Refresh** keeps the saved answer as the baseline. A setting only changes when the new answer cites a source for it, so refreshing the same song twice gives the same bass and settings. The terminal prints a `[refresh]` line listing what changed and why.
 
+Every lookup also saves the sources it found, cited or not, in the song's source library (`library` in `.cache/tones/<key>.json`). Each refresh keeps that list, adds what it finds, and gets the list up front so it spends its searches on new sources. The detail page lists the uncited ones under **Also found**.
+
 A fresh clone already includes 13 songs. They load on startup, with no API key.
 
 ## Requirements

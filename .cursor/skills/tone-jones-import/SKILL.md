@@ -37,7 +37,7 @@ Pass the song and artist as the user typed them. They become part of the cache k
 | --- | --- | --- |
 | `ALREADY SAVED: <key>` (exit 3) | The browser would return the cached entry without calling the API | Stop. Tell the user, and offer `--refresh` |
 | `KIND: new` | First time for this song with the default gear | Continue |
-| `KIND: refresh` | `--refresh` given: re-sends the saved request, with the previous answer as the baseline | Continue. Follow the anchor rules printed under "A previous answer". `save.ts` then keeps every previous setting your draft doesn't cite a source for, and prints what changed |
+| `KIND: refresh` | `--refresh` given: re-sends the saved request, with the previous answer as the baseline | Continue. Follow the anchor rules printed under "A previous answer". `save.ts` then keeps every previous setting your draft doesn't cite a source for, and prints what changed. The anchor also lists the song's saved source library: search for new sources rather than re-finding those, and put every useful page you read in `sources` so the library grows |
 | `KIND: context` | `--context file.html` given and it differs from what's saved | Continue. The pasted context is a primary source |
 
 Flags:

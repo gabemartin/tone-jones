@@ -1265,6 +1265,20 @@
   letter-spacing: var(--label-tracking);
 }
 
+.tj-sources-more > summary {
+  cursor: pointer;
+  padding: 8px 12px;
+  color: var(--muted-foreground);
+  font: var(--label-font);
+  text-transform: var(--label-transform);
+  letter-spacing: var(--label-tracking);
+  border-top: 1px solid var(--border);
+}
+
+.tj-sources-more .tj-sources a {
+  opacity: 0.8;
+}
+
 .tj-sources a {
   color: var(--m-link);
   text-decoration: none;

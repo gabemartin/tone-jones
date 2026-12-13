@@ -14,8 +14,22 @@ const canon = (v: unknown): string =>
     ? `{${Object.keys(v).filter((k) => (v as any)[k] !== undefined).sort().map((k) => `${k}:${canon((v as any)[k])}`).join(",")}}`
     : JSON.stringify(v);
 const clone = <T>(v: T): T => (v === undefined ? v : (JSON.parse(JSON.stringify(v)) as T));
-const urlKey = (s: Source) =>
+export const urlKey = (s: Source) =>
   s.url === "#context" ? `#context:${norm(s.title)}` : s.url.trim().toLowerCase().replace(/^https?:\/\/(www\.)?/, "").replace(/[/#?]+$/, "");
+
+/** Old list first, in order, then anything new; duplicates (same URL) dropped. */
+export function mergeSources(...lists: (Source[] | undefined)[]): Source[] {
+  const seen = new Set<string>();
+  const out: Source[] = [];
+  for (const s of lists.flat()) {
+    if (!s?.url || !s.title) continue;
+    const k = urlKey(s);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push({ title: s.title, url: s.url });
+  }
+  return out;
+}
 
 /** GarageBand control -> where its value lives on GarageBandAmp. */
 const GB_PATHS: Record<GBControl, string[][]> = {

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { ToneResult } from "../../../shared/types";
+import type { Source, ToneResult } from "../../../shared/types";
 import { layoutForControls } from "../../../shared/basses";
 import { splitTone, startingPatch } from "../../../shared/garageband";
 import { GarageBandAmpPanel } from "./GarageBandAmp";
@@ -89,6 +89,7 @@ function KnobRow({ rows, knobStyle, showWhy }: { rows: { parameter: string; valu
 
 export function ToneCard({
   tone,
+  library = [],
   showWhy = false,
   knobStyle = "range",
   media,
@@ -96,6 +97,8 @@ export function ToneCard({
   number,
 }: {
   tone: ToneResult;
+  /** Every source saved for this song across lookups; the ones not cited are listed under the cited ones. */
+  library?: Source[];
   showWhy?: boolean;
   knobStyle?: KnobStyle;
   /** Cover art slot, rendered inside the first module. */
@@ -106,6 +109,8 @@ export function ToneCard({
   number?: number;
 }) {
   const { setup } = tone;
+  const cited = new Set(tone.sources.map((s) => s.url));
+  const alsoFound = library.filter((s) => !cited.has(s.url));
   const { gb, bassRows, interfaceRows, other } = splitTone(tone);
   const start = startingPatch(gb);
   const basses = tone.bassSettings ? [tone.bassSettings].flat() : [];
@@ -259,9 +264,15 @@ export function ToneCard({
         )}
       </div>
 
-      {tone.sources.length > 0 && (
+      {tone.sources.length + alsoFound.length > 0 && (
         <div className="tj-col tj-col-aside tj-sheet-sources" data-tone="rose">
-          <Module tone="rose" icon="list" title="Sources" aside={`${tone.sources.length} cited`} bodyClassName="tj-module-body-flush">
+          <Module
+            tone="rose"
+            icon="list"
+            title="Sources"
+            aside={alsoFound.length ? `${tone.sources.length} cited · ${alsoFound.length} saved` : `${tone.sources.length} cited`}
+            bodyClassName="tj-module-body-flush"
+          >
             <ol className="tj-sources">
               {tone.sources.map((s, i) => (
                 <li key={i}>
@@ -270,6 +281,19 @@ export function ToneCard({
                 </li>
               ))}
             </ol>
+            {alsoFound.length > 0 && (
+              <details className="tj-sources-more">
+                <summary>Also found, not cited ({alsoFound.length}). Refresh starts from these.</summary>
+                <ul className="tj-sources">
+                  {alsoFound.map((s) => (
+                    <li key={s.url}>
+                      <span className="tj-source-num">··</span>
+                      <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
           </Module>
         </div>
       )}

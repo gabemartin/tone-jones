@@ -3,7 +3,7 @@
  * in-editor import scripts (.cursor/skills/tone-jones-import) so both produce the same entries.
  */
 import type Anthropic from "@anthropic-ai/sdk";
-import { GB_AMPS, GB_CABINETS, GB_EQ_BANDS, GB_MICS, type ToneRequest, type ToneResult } from "../shared/types.js";
+import { GB_AMPS, GB_CABINETS, GB_EQ_BANDS, GB_MICS, type Source, type ToneRequest, type ToneResult } from "../shared/types.js";
 import { describeControls } from "../shared/basses.js";
 
 export const MAX_SEARCHES = 6;
@@ -219,8 +219,15 @@ In "bassSettings", include EVERY bass the user owns, best match first, and give 
 }
 
 /** On Refresh, the previous answer is the starting point: change only what new evidence contradicts. */
-export function anchor(prev: ToneResult) {
+export function anchor(prev: ToneResult, library: Source[] = []) {
   const { sources, ...rest } = prev;
+  const known = library.filter((l) => !sources.some((s) => s.url === l.url));
+  const libraryText = known.length
+    ? `
+
+Other sources earlier lookups found for this song (saved, not cited yet). Use them if they state a setting; cite them by adding them to "sources":
+${known.map((s) => `- ${s.title}: ${s.url}`).join("\n")}`
+    : "";
   return `
 
 A previous answer for this exact song and gear is below. Treat it as the baseline, not a draft to rewrite:
@@ -229,9 +236,10 @@ A previous answer for this exact song and gear is below. Treat it as the baselin
 - The control lists in this prompt are authoritative. Where the previous answer used controls a bass doesn't have, map them onto the real controls and drop the rest.
 - Keep the previous answer's sources unless they are wrong.
 - Keep the previous tuning; don't search for it. Change it only if a source you find for the tone states a different one.
+- The sources below are already saved and stay saved. Don't spend searches finding them again: search for NEW sources (interviews, session notes, gear rundowns, transcriptions) that aren't listed, and add what you find.
 
 Previous answer:
-${JSON.stringify({ ...rest, sources })}`;
+${JSON.stringify({ ...rest, sources })}${libraryText}`;
 }
 
 /** The minimum the UI needs; the API retries once when this fails. */
