@@ -121,7 +121,7 @@ export function ToneCard({
               <span className="tj-meter-text">{p.documented} of {p.total} documented</span>
             </div>
             <p className="tj-note">
-              Settings with a green <span className="tj-documented"><PixelIcon name="check" /></span> cite a source below (hover it for which). Settings without one are inferred: a starting point to adjust by ear. Refresh only changes a setting when it finds a source for it. Dimmed “—” controls have no setting.
+              Settings with a green <span className="tj-documented"><PixelIcon name="check" /></span> cite a source below. No check means a starting point to adjust by ear. Refresh only changes a setting when it finds a source for it. Dimmed “—” controls have no setting.
             </p>
           </Module>
         )}
