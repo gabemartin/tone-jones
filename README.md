@@ -1,8 +1,8 @@
 # Tone Jones
 
-Tone Jones looks up a bass tone for a song and fits it to your basses and amp, including GarageBand settings. Each knob is marked documented or inferred.
+Tone Jones looks up a song's bass, rhythm guitar or lead guitar tone and fits it to your instruments and amp, including GarageBand settings (Bass Amp Designer for bass; Amp Designer and Pedalboard for guitar). Each knob is marked documented or inferred.
 
-A fresh clone already includes 13 songs. They load on startup, with no API key.
+A fresh clone already includes 14 tones. They load on startup, with no API key.
 
 ## Requirements
 
@@ -56,11 +56,18 @@ npx tsx .cursor/skills/tone-jones-import/scripts/brief.ts "Witchy Woman" "Eagles
 npx tsx .cursor/skills/tone-jones-import/scripts/save.ts <key>
 ```
 
-`save.ts` refuses to write until the entry matches the schema. A finished example is `fixtures/eagles--witchy-woman--3bf89146.json`.
+Add `--part rhythm` or `--part lead` to `brief.ts` for a guitar part. `save.ts` refuses to write until the entry matches the schema. Finished examples: `fixtures/eagles--witchy-woman--3bf89146.json` (bass) and `fixtures/mountain--mississippi-queen--lead--0e8c6097.json` (lead).
 
 ## Make it yours
 
-Edit `DEFAULT_GEAR` in `web/src/gear.ts` so the answers match your basses and amp. Changing gear changes the cache key, so a song is generated again for the new rig.
+Edit `DEFAULT_GEAR` in `web/src/gear.ts` so the answers match your basses, guitars and amp. Changing the gear a part uses changes that part's cache key, so a song is generated again for the new rig. Bass keys hash only the bass gear, so editing guitars never touches saved bass tones.
+
+Parts and instruments are data, not code paths:
+
+- `shared/parts.ts`: every part (bass, rhythm, lead), its instrument family, and the GarageBand plug-ins it uses. Add a part here.
+- `shared/instruments.ts`: the control layout of each instrument you own. Add a bass or guitar here.
+- `shared/garageband-guitar.ts`: Amp Designer and Pedalboard names, copied from GarageBand's own files.
+- `web/src/components/RigModules.tsx`: one tone-sheet module per plug-in. Swap one for a richer view without touching data code.
 
 Themes live in `web/src/themes/`. Read `web/src/themes/README.md` to add one. In Cursor, the `tone-jones-theme` skill (`.cursor/skills/tone-jones-theme`) walks through that.
 
@@ -93,6 +100,7 @@ This server is for you, on this computer.
 | `npm run export:catalog` | Copy saved tones and images into `web/public/catalog/` |
 | `npm run build:pages` | Read-only catalog build for GitHub Pages |
 | `npm run typecheck` | `tsc --noEmit` |
+| `npm run check:keys` | Fail if any fixture's file name no longer matches its cache key |
 
 ## License
 

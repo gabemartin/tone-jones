@@ -1,11 +1,12 @@
-import type { BassSettings } from "../../../shared/types";
-import { layoutForControls } from "../../../shared/basses";
+import type { FamilyId, InstrumentView } from "../../../shared/parts";
+import { layoutForControls } from "../../../shared/instruments";
 import { GBKnob, Reading, tenLabel } from "./GarageBandAmp";
 import { KnobDial, type KnobStyle } from "./KnobDial";
 
 /**
- * The chosen bass's control plate: one chrome knob per control and the pickup selector, in the
- * order they sit on the bass. Controls the bass has but the result left out are dimmed.
+ * An instrument's control plate (any bass or guitar in shared/instruments.ts): one chrome knob per
+ * control and the pickup selector, in the order they sit on the instrument. Controls the instrument
+ * has but the result left out are dimmed.
  */
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
@@ -29,20 +30,22 @@ function Selector({ labels, value }: { labels: string[]; value?: number }) {
   );
 }
 
-/** The bass name, plus the pickup layout when the name alone doesn't say it (e.g. "Precision Bass · P/J"). */
-export function plateTitle(settings: BassSettings) {
-  const layout = layoutForControls(settings.bass, settings.controls.map((c) => c.control));
-  return layout && !norm(settings.bass).includes(norm(layout.label)) ? `${settings.bass} · ${layout.label}` : settings.bass;
+const layoutOf = (settings: InstrumentView, family?: FamilyId) => layoutForControls(settings.name, settings.controls.map((c) => c.control), family);
+
+/** The instrument name, plus the pickup layout when the name alone doesn't say it (e.g. "Precision Bass · P/J"). */
+export function plateTitle(settings: InstrumentView, family?: FamilyId) {
+  const layout = layoutOf(settings, family);
+  return layout && !norm(settings.name).includes(norm(layout.label)) ? `${settings.name} · ${layout.label}` : settings.name;
 }
 
-/** Short tab name for the user's bass ("P-Bass (flats)"); falls back to the full title. */
-export function tabTitle(settings: BassSettings) {
-  return layoutForControls(settings.bass, settings.controls.map((c) => c.control))?.short ?? plateTitle(settings);
+/** Short tab name for the user's instrument ("P-Bass (flats)", "Tele"); falls back to the full title. */
+export function tabTitle(settings: InstrumentView, family?: FamilyId) {
+  return layoutOf(settings, family)?.short ?? plateTitle(settings, family);
 }
 
-export function BassPlate({ settings, showWhy, knobStyle = "range" }: { settings: BassSettings; showWhy: boolean; knobStyle?: KnobStyle }) {
-  const layout = layoutForControls(settings.bass, settings.controls.map((c) => c.control));
-  const title = plateTitle(settings);
+export function ControlPlate({ settings, family, showWhy, knobStyle = "range" }: { settings: InstrumentView; family?: FamilyId; showWhy: boolean; knobStyle?: KnobStyle }) {
+  const layout = layoutOf(settings, family);
+  const title = plateTitle(settings, family);
   const given = new Map(settings.controls.map((c) => [norm(c.control), c]));
   // Layout order first (so every control on the bass appears), then anything extra the model named.
   const rows = [

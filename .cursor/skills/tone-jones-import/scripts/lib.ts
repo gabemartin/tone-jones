@@ -5,7 +5,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import type { CacheEntry, ToneRequest, ToneResult } from "../../../../shared/types.ts";
+import type { CacheEntry, Part, ToneRequest, ToneResult } from "../../../../shared/types.ts";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 // server/cache.ts resolves `.cache/tones` against the working directory.
@@ -15,7 +15,8 @@ const load = <T>(rel: string): Promise<T> => import(pathToFileURL(path.join(ROOT
 
 export const spec = await load<typeof import("../../../../server/tone-spec.ts")>("server/tone-spec.ts");
 export const cache = await load<typeof import("../../../../server/cache.ts")>("server/cache.ts");
-export const basses = await load<typeof import("../../../../shared/basses.ts")>("shared/basses.ts");
+export const instruments = await load<typeof import("../../../../shared/instruments.ts")>("shared/instruments.ts");
+export const parts = await load<typeof import("../../../../shared/parts.ts")>("shared/parts.ts");
 export const { DEFAULT_GEAR } = await load<typeof import("../../../../web/src/gear.ts")>("web/src/gear.ts");
 
 export const DRAFTS = path.join(ROOT, ".cache/drafts");
@@ -41,10 +42,11 @@ export async function writeJson(file: string, value: unknown) {
   await writeFile(file, JSON.stringify(value, null, 2));
 }
 
-/** Newest saved entry for this song, any gear: what the browser's Refresh button re-sends. */
-export async function latestFor(song: string, artist: string): Promise<CacheEntry | null> {
-  const prefix = `${slug(artist)}--${slug(song)}--`;
-  return (await cache.listCached()).find((e) => e.key.startsWith(prefix)) ?? null;
+/** Newest saved entry for this song and part, any gear: what the browser's Refresh button re-sends. */
+export async function latestFor(song: string, artist: string, part: Part = "bass"): Promise<CacheEntry | null> {
+  // Match on slugs and the part, not a key prefix: "artist--song--" is also the start of every guitar key for that song.
+  const same = (e: CacheEntry) => parts.partOf(e.request) === part && slug(e.request.song) === slug(song) && slug(e.request.artist) === slug(artist);
+  return (await cache.listCached()).find(same) ?? null;
 }
 
 type Schema = {
@@ -94,7 +96,12 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 
 /** Rules the prompt states that the schema can't express. */
 export function checkRules(r: ToneResult, req: ToneRequest, errors: string[], warnings: string[]) {
-  const owned = req.gear.basses.filter((b) => b.trim());
+  const part = parts.partOf(req);
+  const family = parts.familyOf(part);
+  const familyId = parts.PARTS[part].family;
+  const { noun, plural, keys } = family;
+  const owned = parts.instrumentsFor(req.gear, part);
+  const view = parts.instrumentView({ ...r, part });
   const n = Array.isArray(r.sources) ? r.sources.length : 0;
   const idx = (at: string, i: unknown) => {
     if (i == null) return;
@@ -107,33 +114,34 @@ export function checkRules(r: ToneResult, req: ToneRequest, errors: string[], wa
   };
 
   idx("tuningSource", r.tuningSource);
-  idx("setup.bestBassSource", r.setup?.bestBassSource);
-  if (r.setup?.bestBass && !/^\s*\d/.test(r.setup.bestBass)) warnings.push("setup.bestBass: should start with the bass's number from the gear list");
+  idx(`setup.${keys.bestSource}`, view.bestSource);
+  if (view.best && !/^\s*\d/.test(view.best)) warnings.push(`setup.${keys.best}: should start with the ${noun}'s number from the gear list`);
 
-  const list = Array.isArray(r.bassSettings) ? r.bassSettings : [];
-  if (list.length !== owned.length) errors.push(`bassSettings: ${list.length} entries, the user owns ${owned.length} basses`);
+  const list = view.listed ? view.instruments : [];
+  const at = keys.settings;
+  if (list.length !== owned.length) errors.push(`${at}: ${list.length} entries, the user owns ${owned.length} ${plural}`);
   list.forEach((b, i) => {
     const controls = Array.isArray(b?.controls) ? b.controls : [];
-    // The UI picks the layout by control names. Accept that when it fits exactly; otherwise judge by the bass's name.
+    // The UI picks the layout by control names. Accept that when it fits exactly; otherwise judge by the instrument's name.
     const names = controls.map((c) => norm(c.control ?? ""));
-    const byControls = basses.layoutForControls(b.bass ?? "", controls.map((c) => c.control ?? ""));
+    const byControls = instruments.layoutForControls(b.name, controls.map((c) => c.control ?? ""), familyId);
     const exact = !!byControls && byControls.controls.length === names.length && byControls.controls.every((c) => names.includes(norm(c.name)));
-    const layout = exact ? byControls : basses.layoutFor(b.bass ?? "") ?? byControls;
+    const layout = exact ? byControls : instruments.layoutFor(b.name, familyId) ?? byControls;
     if (!layout) {
-      warnings.push(`bassSettings[${i}] "${b.bass}": no known control layout, controls not checked`);
+      warnings.push(`${at}[${i}] "${b.name}": no known control layout, controls not checked`);
     } else {
       const want = layout.controls.map((c) => c.name);
-      for (const c of controls) if (!want.some((w) => norm(w) === norm(c.control ?? ""))) errors.push(`bassSettings[${i}] "${b.bass}": "${c.control}" is not a ${layout.label} control (${want.join(", ")})`);
-      for (const w of want) if (!controls.some((c) => norm(c.control ?? "") === norm(w))) errors.push(`bassSettings[${i}] "${b.bass}": missing control "${w}"`);
+      for (const c of controls) if (!want.some((w) => norm(w) === norm(c.control ?? ""))) errors.push(`${at}[${i}] "${b.name}": "${c.control}" is not a ${layout.label} control (${want.join(", ")})`);
+      for (const w of want) if (!controls.some((c) => norm(c.control ?? "") === norm(w))) errors.push(`${at}[${i}] "${b.name}": missing control "${w}"`);
       for (const c of controls) {
         const def = layout.controls.find((d) => norm(d.name) === norm(c.control ?? ""));
-        if (def?.kind === "selector" && (c.position === undefined || c.position > def.labels!.length)) errors.push(`bassSettings[${i}].${c.control}: needs a position 1-${def.labels!.length}`);
-        if (def?.kind === "knob" && !c.knob) errors.push(`bassSettings[${i}].${c.control}: needs a knob`);
+        if (def?.kind === "selector" && (c.position === undefined || c.position > def.labels!.length)) errors.push(`${at}[${i}].${c.control}: needs a position 1-${def.labels!.length}`);
+        if (def?.kind === "knob" && !c.knob) errors.push(`${at}[${i}].${c.control}: needs a knob`);
       }
     }
     controls.forEach((c, j) => {
-      idx(`bassSettings[${i}].controls[${j}].source`, c.source);
-      knob(`bassSettings[${i}].controls[${j}].knob`, c.knob);
+      idx(`${at}[${i}].controls[${j}].source`, c.source);
+      knob(`${at}[${i}].controls[${j}].knob`, c.knob);
     });
   });
 
@@ -153,7 +161,22 @@ export function checkRules(r: ToneResult, req: ToneRequest, errors: string[], wa
     if (typeof gb.directBox === "number" && (gb.directBox < 0 || gb.directBox > 100)) errors.push("garageband.directBox: 0-100");
   }
 
-  if (req.gear.altAmp && !r.altAmp) warnings.push(`altAmp: missing, the gear lists ${req.gear.altAmp}`);
+  const ad = r.ampDesigner as any;
+  if (ad && typeof ad === "object") {
+    for (const k of ["gain", "bass", "mids", "treble", "presence", "master", "output"]) knob(`ampDesigner.${k}`, ad[k]);
+    knob("ampDesigner.reverb.level", ad.reverb?.level);
+    for (const k of ["depth", "speed"]) knob(`ampDesigner.fx.${k}`, ad.fx?.[k]);
+    for (const [k, v] of Object.entries(ad.documented ?? {})) idx(`ampDesigner.documented.${k}`, v);
+  }
+  (Array.isArray(r.pedalboard) ? r.pedalboard : []).forEach((p, i) => {
+    idx(`pedalboard[${i}].source`, p.source);
+    (p.controls ?? []).forEach((c, j) => {
+      idx(`pedalboard[${i}].controls[${j}].source`, c.source);
+      knob(`pedalboard[${i}].controls[${j}].knob`, c.knob);
+    });
+  });
+
+  if (family.altAmp && req.gear.altAmp && !r.altAmp) warnings.push(`altAmp: missing, the gear lists ${req.gear.altAmp}`);
   (r.altAmp?.rows ?? []).forEach((row, i) => {
     idx(`altAmp.rows[${i}].source`, row.source);
     knob(`altAmp.rows[${i}].knob`, row.knob);
@@ -168,8 +191,9 @@ export function checkRules(r: ToneResult, req: ToneRequest, errors: string[], wa
 export function validate(r: ToneResult, req: ToneRequest) {
   const errors: string[] = [];
   const warnings: string[] = [];
-  checkSchema(spec.SUBMIT_TOOL.input_schema as Schema, r, "result", errors, warnings);
-  if (!spec.complete(r)) errors.push("complete(): fails the server's completeness check");
+  const part = parts.partOf(req);
+  checkSchema(spec.submitTool(part).input_schema as Schema, r, "result", errors, warnings);
+  if (!spec.complete(r, part)) errors.push("complete(): fails the server's completeness check");
   checkRules(r, req, errors, warnings);
   return { errors, warnings };
 }

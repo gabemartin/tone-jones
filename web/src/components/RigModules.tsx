@@ -1,0 +1,105 @@
+import type { ReactNode } from "react";
+import type { ToneResult } from "../../../shared/types";
+import type { PluginId } from "../../../shared/parts";
+import { splitTone, startingPatch } from "../../../shared/garageband";
+import { ampDesignerRows, pedalRows } from "../../../shared/garageband-guitar";
+import { GarageBandAmpPanel } from "./GarageBandAmp";
+import { KnobRow, SourceTag } from "./KnobRow";
+import type { KnobStyle } from "./KnobDial";
+import { Module, Strip } from "./Module";
+import { FitWidth } from "./FitWidth";
+
+/**
+ * One tone-sheet module per GarageBand plug-in. The sheet renders a family's plug-ins from
+ * FAMILIES[..].plugins, so a new plug-in = one entry in RIG_MODULES. Swap any entry for a richer
+ * view (e.g. an Amp Designer faceplate) without touching the data code.
+ */
+export interface RigModuleProps {
+  tone: ToneResult;
+  /** "01", "02"…: the module's step number in the signal chain. */
+  num: string;
+  showWhy: boolean;
+  knobStyle: KnobStyle;
+}
+
+const title = (num: string, text: string) => (
+  <>
+    <span className="tj-module-num">{num}</span>
+    {text}
+  </>
+);
+
+function BassAmpDesignerModule({ tone, num, showWhy, knobStyle }: RigModuleProps) {
+  const { gb, other } = splitTone(tone);
+  const start = startingPatch(gb);
+  return (
+    <Module
+      tone="olive"
+      icon="amp"
+      title={title(num, "GarageBand · Bass Amp Designer")}
+      aside={start ? "Hover a control for why. Dimmed: leave as loaded" : "Hover a control for why. Dimmed: leave at the preset"}
+    >
+      {gb.derived && (
+        <p className="tj-note tj-note-top">
+          This tone was saved before GarageBand-specific settings existed, so it's mapped from the generic settings. Use Refresh for settings written for the Bass Amp Designer.
+        </p>
+      )}
+      {start && (
+        <ol className="tj-gb-steps">
+          <li>
+            In the Library, open <b>{start.patch.category}</b> and pick <b>{start.patch.name}</b>.
+          </li>
+          {start.change.map((c) => (
+            <li key={c.menu}>
+              In Bass Amp Designer, set the <b>{c.menu}</b> menu to <b>{c.to}</b>.
+            </li>
+          ))}
+          <li>Set the lit controls below.</li>
+        </ol>
+      )}
+      <FitWidth natural={1000}>
+        <GarageBandAmpPanel gb={gb} showWhy={showWhy} />
+      </FitWidth>
+      {other.length > 0 && (
+        <div className="tj-divider">
+          <Strip>Also in GarageBand</Strip>
+          <KnobRow rows={other} knobStyle={knobStyle} showWhy={showWhy} />
+        </div>
+      )}
+    </Module>
+  );
+}
+
+function AmpDesignerModule({ tone, num, showWhy, knobStyle }: RigModuleProps) {
+  const rows = tone.ampDesigner ? ampDesignerRows(tone.ampDesigner) : [];
+  return (
+    <Module tone="olive" icon="amp" title={title(num, "GarageBand · Amp Designer")} aside="Controls not listed: leave at the preset">
+      {rows.length ? <KnobRow rows={rows} knobStyle={knobStyle} showWhy={showWhy} /> : <p className="tj-note">No Amp Designer settings returned. Use Refresh.</p>}
+    </Module>
+  );
+}
+
+function PedalboardModule({ tone, num, showWhy, knobStyle }: RigModuleProps) {
+  const pedals = tone.pedalboard ?? [];
+  return (
+    <Module tone="olive" icon="plug" title={title(num, "GarageBand · Pedalboard")} aside={pedals.length ? "In signal order, guitar first" : undefined}>
+      {pedals.length === 0 ? (
+        <p className="tj-note">No pedals: the amp covers this part.</p>
+      ) : (
+        pedals.map((p, i) => (
+          <div key={`${p.pedal}-${i}`} className={i ? "tj-divider" : undefined}>
+            <Strip aside={p.source ? <SourceTag n={p.source} /> : undefined}>{p.pedal}</Strip>
+            {showWhy && p.why && <p className="tj-note">{p.why}</p>}
+            <KnobRow rows={pedalRows(p)} knobStyle={knobStyle} showWhy={showWhy} />
+          </div>
+        ))
+      )}
+    </Module>
+  );
+}
+
+export const RIG_MODULES: Record<PluginId, (props: RigModuleProps) => ReactNode> = {
+  bassAmpDesigner: BassAmpDesignerModule,
+  ampDesigner: AmpDesignerModule,
+  pedalboard: PedalboardModule,
+};

@@ -5,7 +5,8 @@ import type { ToneRequest, ToneResult } from "../shared/types.js";
 import { deleteCached, getCached, listCached, putCached, seedFromFixtures, updateCached } from "./cache.js";
 import { contextBlocks } from "./context.js";
 import { searchImages } from "./images.js";
-import { anchor, complete, MAX_SEARCHES, prompt, SUBMIT_TOOL } from "./tone-spec.js";
+import { anchor, complete, malformedHint, MAX_SEARCHES, prompt, submitTool, SUBMIT_TOOL_NAME } from "./tone-spec.js";
+import { isPart, partOf, PARTS } from "../shared/parts.js";
 import { fetchImage, saveUpload, storeImage, UPLOAD_DIR } from "./uploads.js";
 
 const MISSING_KEY =
@@ -72,14 +73,14 @@ app.get("/api/tones", async (_req, res) => {
 });
 
 const findSubmit = (msg: Anthropic.Message) =>
-  msg.content.find((b): b is Anthropic.ToolUseBlock => b.type === "tool_use" && b.name === SUBMIT_TOOL.name);
+  msg.content.find((b): b is Anthropic.ToolUseBlock => b.type === "tool_use" && b.name === SUBMIT_TOOL_NAME);
 
 async function generate(
   body: ToneRequest,
   prev?: ToneResult,
   kind: "new" | "refresh" | "context" = prev ? "refresh" : "new",
 ): Promise<{ result?: ToneResult; stop_reason?: string | null; cost: number }> {
-  const label = `${kind} "${body.song}" by ${body.artist}`;
+  const label = `${kind} ${PARTS[partOf(body)].label.toLowerCase()} "${body.song}" by ${body.artist}`;
   const tally = newTally();
   try {
     return await attempt(body, tally, prev);
@@ -89,24 +90,26 @@ async function generate(
 }
 
 async function attempt(body: ToneRequest, tally: Tally, prev?: ToneResult): Promise<{ result?: ToneResult; stop_reason?: string | null; cost: number }> {
+  const part = partOf(body);
+  const tool = submitTool(part);
   const content: Anthropic.ContentBlockParam[] = [{ type: "text", text: prompt(body) }, ...(await contextBlocks(body.context))];
-  if (prev) content.push({ type: "text", text: anchor(prev) });
+  if (prev) content.push({ type: "text", text: anchor(prev, part) });
   const messages: Anthropic.MessageParam[] = [{ role: "user", content }];
   let msg = await anthropic().messages.create({
     model: MODEL,
     max_tokens: 4096,
-    tools: [{ type: "web_search_20250305", name: "web_search", max_uses: MAX_SEARCHES }, SUBMIT_TOOL],
+    tools: [{ type: "web_search_20250305", name: "web_search", max_uses: MAX_SEARCHES }, tool],
     messages,
   });
   addUsage(tally, msg.usage);
   let block = findSubmit(msg);
-  if (block && complete(block.input as ToneResult)) return { result: block.input as ToneResult, cost: costOf(tally) };
+  if (block && complete(block.input as ToneResult, part)) return { result: block.input as ToneResult, cost: costOf(tally) };
   console.warn("incomplete tone attempt 1", msg.stop_reason, JSON.stringify(block?.input ?? msg.content.map((c) => c.type)).slice(0, 800));
 
   // The model occasionally emits malformed tool input. Retry in the same conversation (keeping the
   // research already done) with only the submit tool (no further searching).
   messages.push({ role: "assistant", content: msg.content });
-  const fix = "Your submit_tone_settings input was malformed: `tuning` must be a non-empty string; `setup` must be an object with string fields bestBass, pickupsAndTone, dampingAndTechnique; `bassSettings` must be an array of objects, each with a `controls` array; `garageband` must be an object; `quickDial` and `sources` must be arrays of objects. Call submit_tone_settings again with valid JSON.";
+  const fix = malformedHint(part);
   messages.push({
     role: "user",
     content: block
@@ -116,12 +119,12 @@ async function attempt(body: ToneRequest, tally: Tally, prev?: ToneResult): Prom
   msg = await anthropic().messages.create({
     model: MODEL,
     max_tokens: 4096,
-    tools: [SUBMIT_TOOL],
+    tools: [tool],
     messages,
   });
   addUsage(tally, msg.usage);
   block = findSubmit(msg);
-  if (block && complete(block.input as ToneResult)) return { result: block.input as ToneResult, cost: costOf(tally) };
+  if (block && complete(block.input as ToneResult, part)) return { result: block.input as ToneResult, cost: costOf(tally) };
   console.warn("incomplete tone attempt 2", msg.stop_reason, JSON.stringify(block?.input ?? msg.content.map((c) => c.type)).slice(0, 800));
   return { stop_reason: msg.stop_reason, cost: costOf(tally) };
 }
@@ -130,6 +133,10 @@ app.post("/api/tone", async (req, res) => {
   const { refresh, ...body } = req.body as ToneRequest & { refresh?: boolean };
   if (!body?.song || !body?.artist) {
     res.status(400).json({ error: "song and artist are required" });
+    return;
+  }
+  if (body.part !== undefined && !isPart(body.part)) {
+    res.status(400).json({ error: `part must be one of ${Object.keys(PARTS).join(", ")}` });
     return;
   }
   const hit = await getCached(body);

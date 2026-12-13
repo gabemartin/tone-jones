@@ -1,7 +1,10 @@
 import { useId, type ReactNode } from "react";
 import { cn } from "cn";
-import type { BassSettings } from "../../../shared/types";
-import { BASS_LAYOUTS } from "../../../shared/basses";
+import type { ControlSetting } from "../../../shared/types";
+import { layoutsOf } from "../../../shared/instruments";
+
+/** Only the controls are read, so any family's settings view fits. */
+type BassSettings = { controls: ControlSetting[] };
 import { SWEEP, knobRange } from "../../../shared/knob";
 
 /**
@@ -308,7 +311,7 @@ const JAZZ_GUARD = "M-12 28C60 20 150 16 222 26C246 30 250 44 238 54C228 66 230 
 const RAY_GUARD = "M-12 32C90 22 230 24 294 42C316 50 322 96 314 120Q308 136 290 140C200 156 70 156 -12 146Z";
 
 function Body({ id, kind, finish, pickups, settings }: { id: string; kind: Kind; finish: Finish; pickups: Pickup[]; settings?: BassSettings }) {
-  const knobs = (BASS_LAYOUTS.find((l) => kindOf(l.label) === kind)?.controls ?? []).filter((c) => c.kind === "knob");
+  const knobs = (layoutsOf("bass").find((l) => kindOf(l.label) === kind)?.controls ?? []).filter((c) => c.kind === "knob");
   const t = (i: number) => (knobs[i] ? knobT(settings, knobs[i].name) : null);
   const pos = selectorPos(settings, "Pickup selector");
   return (

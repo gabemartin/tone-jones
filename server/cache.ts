@@ -3,16 +3,32 @@ import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises"
 import path from "node:path";
 import type { CacheEntry, SongImage, ToneRequest, ToneResult } from "../shared/types.js";
 import { imageDimensions } from "./uploads.js";
+import { familyOf, partOf } from "../shared/parts.js";
 
 const CACHE_DIR = path.resolve(".cache/tones");
 const FIXTURE_DIR = path.resolve("fixtures");
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-/** song+artist+gear: changing gear changes the settings, so it changes the key. */
-export function cacheKey({ song, artist, gear }: ToneRequest) {
-  const h = createHash("sha1").update(JSON.stringify(gear)).digest("hex").slice(0, 8);
-  return `${slug(artist)}--${slug(song)}--${h}`;
+/**
+ * song+artist+part+the gear that part uses: changing that gear changes the settings, so it changes
+ * the key. Bass hashes the gear minus guitars, which is exactly what it hashed before parts existed,
+ * so saved bass entries keep their keys. Other parts hash their family's instruments and the rig,
+ * and put the part in the key.
+ */
+export function cacheKey(req: ToneRequest) {
+  const part = partOf(req);
+  const { guitars: _guitars, ...bassGear } = req.gear;
+  const family = familyOf(part);
+  const hashed = part === "bass" ? bassGear : { [family.gearKey]: req.gear[family.gearKey] ?? [], rig: req.gear.rig };
+  const h = createHash("sha1").update(JSON.stringify(hashed)).digest("hex").slice(0, 8);
+  return [slug(req.artist), slug(req.song), ...(part === "bass" ? [] : [part]), h].join("--");
+}
+
+/** "artist--song--", plus the part for non-bass parts: the start of every key for that song and part. */
+export function songPrefix(req: Pick<ToneRequest, "song" | "artist" | "part">) {
+  const part = partOf(req);
+  return [slug(req.artist), slug(req.song), ...(part === "bass" ? [] : [part]), ""].join("--");
 }
 
 const file = (key: string) => path.join(CACHE_DIR, `${key}.json`);

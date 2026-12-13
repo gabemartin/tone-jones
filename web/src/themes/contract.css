@@ -1092,6 +1092,23 @@
   outline: none;
 }
 
+/* Segmented choices (part picker, Saved tones filter) reuse the tab parts above. */
+.tj-segmented .tj-tabs {
+  padding-left: 0;
+  padding-right: 0;
+  background: none;
+}
+
+.tj-filter {
+  margin-bottom: 8px;
+}
+
+.tj-tab-count {
+  margin-left: 6px;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
 .tj-best {
   margin-left: 6px;
   padding: 0 4px;

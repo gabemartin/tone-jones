@@ -1,40 +1,26 @@
-import type { ReactNode } from "react";
-import type { ToneResult } from "../../../shared/types";
-import { layoutForControls } from "../../../shared/basses";
-import { splitTone, startingPatch } from "../../../shared/garageband";
-import { GarageBandAmpPanel } from "./GarageBandAmp";
-import { BassPlate, plateTitle, tabTitle } from "./BassPlate";
+import type { ComponentType, ReactNode } from "react";
+import type { ControlSetting, ToneResult } from "../../../shared/types";
+import { layoutForControls } from "../../../shared/instruments";
+import { instrumentView, partOf, PARTS, type FamilyId } from "../../../shared/parts";
+import { splitRows } from "../../../shared/garageband";
+import { ControlPlate, plateTitle, tabTitle } from "./ControlPlate";
 import { BassIllustration } from "./BassIllustration";
+import { RIG_MODULES } from "./RigModules";
+import { KnobRow, SourceTag } from "./KnobRow";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { formatKnob, type Knob } from "../../../shared/knob";
-import { KnobDial, type KnobStyle } from "./KnobDial";
+import { type KnobStyle } from "./KnobDial";
 import { Band, Meter, Module, Strip } from "./Module";
 import { PixelIcon } from "./PixelIcon";
-import { FitWidth } from "./FitWidth";
 import { provenance, toneNumber } from "@/setup-preview";
-
-/** Primary text + optional equivalent, all derived from the data. */
-function Value({ knob, value }: { knob?: Knob; value?: string }) {
-  const f = knob ? formatKnob(knob) : { primary: value ?? "", secondary: "" };
-  return (
-    <div className="tj-value">
-      <span className="tj-value-main">{f.primary}</span>
-      {f.secondary && <span className="tj-value-alt">{f.secondary}</span>}
-      {knob && value && <span className="tj-value-alt">· {value}</span>}
-    </div>
-  );
-}
 
 export type { KnobStyle };
 
-/** Green marker for a setting a cited source states; unmarked settings are inferred. */
-function SourceTag({ n }: { n: number }) {
-  return (
-    <span title={`Documented: source [${n}]`} className="tj-documented">
-      <PixelIcon name="check" /> documented [{n}]
-    </span>
-  );
-}
+/** Instrument drawings by family. A family without one shows just its control plate. */
+const ILLUSTRATIONS: Partial<Record<FamilyId, ComponentType<{ className?: string; layout?: string; settings?: { controls: ControlSetting[] } }>>> = {
+  bass: BassIllustration,
+};
+
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** Tuning isn't researched: unsourced means assumed (usually standard), shown quietly. */
 function Tuning({ tuning, source }: { tuning?: string; source?: number }) {
@@ -52,24 +38,6 @@ function Tuning({ tuning, source }: { tuning?: string; source?: number }) {
         <span className="tj-tag" title="Assumed, not looked up">{label} · assumed</span>
       )}
     </p>
-  );
-}
-
-function KnobRow({ rows, knobStyle, showWhy }: { rows: { parameter: string; value?: string; detail?: string; why?: string; knob?: Knob; source?: number }[]; knobStyle: KnobStyle; showWhy: boolean }) {
-  return (
-    <ul className="tj-knobs">
-      {rows.map((r) => (
-        <li key={r.parameter}>
-          {r.knob && <KnobDial knob={r.knob} style={knobStyle} />}
-          <div className="tj-knob-text">
-            <div className="tj-knob-name">{r.parameter}{r.source && <SourceTag n={r.source} />}</div>
-            <Value knob={r.knob} value={r.value} />
-            {r.detail && <div className="tj-knob-detail">{r.detail}</div>}
-            {showWhy && r.why && <div className="tj-knob-why">{r.why}</div>}
-          </div>
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -91,16 +59,31 @@ export function ToneCard({
   /** Position in the library, for the "Tone 0001" strip. */
   number?: number;
 }) {
-  const { setup } = tone;
-  const { gb, bassRows, interfaceRows, other } = splitTone(tone);
-  const start = startingPatch(gb);
-  const basses = tone.bassSettings ? [tone.bassSettings].flat() : [];
+  const view = instrumentView(tone);
+  const { family } = view;
+  const familyId = PARTS[partOf(tone)].family;
+  const Illustration = ILLUSTRATIONS[familyId];
+  const { instrumentRows, interfaceRows, rest } = splitRows(tone);
+  // The Bass Amp Designer module lists leftover rows itself; other families get their own module.
+  const extras = family.plugins.includes("bassAmpDesigner") ? [] : rest;
+  const instruments = view.instruments;
+  const bestLabel = `Best ${family.noun}`;
   const setupItems = [
-    ["Best bass", setup.bestBass],
-    ["Pickups and tone knob", setup.pickupsAndTone],
-    ["Damping and technique", setup.dampingAndTechnique],
+    [bestLabel, view.best],
+    ["Pickups and tone knob", view.pickupsAndTone],
+    [family.techniqueLabel, view.technique],
   ] as const;
-  const p = Array.isArray(tone.bassSettings) ? provenance(tone) : null;
+  const facts = (
+    <dl className="tj-facts">
+      {setupItems.map(([label, value]) => (
+        <div key={label}>
+          <dt>{label}{label === bestLabel && view.bestSource && <SourceTag n={view.bestSource} />}</dt>
+          <dd className={value ? undefined : "tj-missing"}>{value || "Not returned"}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+  const p = view.listed ? provenance(tone) : null;
   const share = p && p.total ? p.documented / p.total : 0;
   let n = 0;
   const step = () => String(++n).padStart(2, "0");
@@ -137,63 +120,51 @@ export function ToneCard({
       <div className="tj-col tj-col-main" data-tone="olive">
         <Band tone="olive" as="h2">Signal chain</Band>
 
-        {basses.length > 0 ? (
-          <Tabs key={`${tone.song}|${tone.artist}`} defaultValue={0} className="tj-tabs-root">
+        {instruments.length > 0 ? (
+          <Tabs key={`${tone.song}|${tone.artist}|${familyId}`} defaultValue={0} className="tj-tabs-root">
             <Module
               tone="olive"
               icon="note"
-              title={<><span className="tj-module-num">{step()}</span>Bass</>}
+              title={<><span className="tj-module-num">{step()}</span>{capital(family.noun)}</>}
               aside="Pickups and knobs on the instrument"
               tabs={
-                <TabsList className="tj-tabs" aria-label="Your basses">
-                  {basses.map((b, i) => (
-                    <TabsTrigger key={i} value={i} className="tj-tab" title={plateTitle(b)}>
-                      {tabTitle(b)}
+                <TabsList className="tj-tabs" aria-label={`Your ${family.plural}`}>
+                  {instruments.map((b, i) => (
+                    <TabsTrigger key={i} value={i} className="tj-tab" title={plateTitle(b, familyId)}>
+                      {tabTitle(b, familyId)}
                       {i === 0 && <span className="tj-best">Best</span>}
                     </TabsTrigger>
                   ))}
                 </TabsList>
               }
             >
-              {basses.map((b, i) => (
+              {instruments.map((b, i) => (
                 <TabsContent key={i} value={i} className="tj-tab-panel">
-                  <div className="tj-bass-setup">
-                    <BassIllustration
-                      className="tj-bass-figure"
-                      layout={layoutForControls(b.bass, b.controls.map((control) => control.control))?.label}
-                      settings={b}
-                    />
+                  <div className="tj-bass-setup" data-family={familyId}>
+                    {Illustration && (
+                      <Illustration
+                        className="tj-bass-figure"
+                        layout={layoutForControls(b.name, b.controls.map((control) => control.control), familyId)?.label}
+                        settings={b}
+                      />
+                    )}
                     <div className="tj-bass-plate">
-                      <BassPlate settings={b} showWhy={showWhy} knobStyle={knobStyle} />
+                      <ControlPlate settings={b} family={familyId} showWhy={showWhy} knobStyle={knobStyle} />
                     </div>
                   </div>
                 </TabsContent>
               ))}
               <div className="tj-divider">
                 <Strip>Playing notes</Strip>
-                <dl className="tj-facts">
-                  {setupItems.map(([label, value]) => (
-                    <div key={label}>
-                      <dt>{label}{label === "Best bass" && setup.bestBassSource && <SourceTag n={setup.bestBassSource} />}</dt>
-                      <dd className={value ? undefined : "tj-missing"}>{value || "Not returned"}</dd>
-                    </div>
-                  ))}
-                </dl>
+                {facts}
               </div>
             </Module>
           </Tabs>
         ) : (
-          <Module tone="olive" icon="note" title={<><span className="tj-module-num">{step()}</span>Bass</>}>
-            <dl className="tj-facts">
-              {setupItems.map(([label, value]) => (
-                <div key={label}>
-                  <dt>{label}{label === "Best bass" && setup.bestBassSource && <SourceTag n={setup.bestBassSource} />}</dt>
-                  <dd className={value ? undefined : "tj-missing"}>{value || "Not returned"}</dd>
-                </div>
-              ))}
-            </dl>
-            {bassRows.length > 0 && <div className="tj-divider"><KnobRow rows={bassRows} knobStyle={knobStyle} showWhy={showWhy} /></div>}
-            <p className="tj-note">This tone was saved before per-control bass settings existed. Use Refresh to get a setting for every knob and the pickup selector.</p>
+          <Module tone="olive" icon="note" title={<><span className="tj-module-num">{step()}</span>{capital(family.noun)}</>}>
+            {facts}
+            {instrumentRows.length > 0 && <div className="tj-divider"><KnobRow rows={instrumentRows} knobStyle={knobStyle} showWhy={showWhy} /></div>}
+            <p className="tj-note">This tone was saved before per-control {family.noun} settings existed. Use Refresh to get a setting for every knob and the pickup selector.</p>
           </Module>
         )}
 
@@ -203,42 +174,18 @@ export function ToneCard({
           </Module>
         )}
 
-        <Module
-          tone="olive"
-          icon="amp"
-          title={<><span className="tj-module-num">{step()}</span>GarageBand · Bass Amp Designer</>}
-          aside={start ? "Hover a control for why. Dimmed: leave as loaded" : "Hover a control for why. Dimmed: leave at the preset"}
-        >
-          {gb.derived && (
-            <p className="tj-note tj-note-top">
-              This tone was saved before GarageBand-specific settings existed, so it's mapped from the generic settings. Use Refresh for settings written for the Bass Amp Designer.
-            </p>
-          )}
-          {start && (
-            <ol className="tj-gb-steps">
-              <li>
-                In the Library, open <b>{start.patch.category}</b> and pick <b>{start.patch.name}</b>.
-              </li>
-              {start.change.map((c) => (
-                <li key={c.menu}>
-                  In Bass Amp Designer, set the <b>{c.menu}</b> menu to <b>{c.to}</b>.
-                </li>
-              ))}
-              <li>Set the lit controls below.</li>
-            </ol>
-          )}
-          <FitWidth natural={1000}>
-            <GarageBandAmpPanel gb={gb} showWhy={showWhy} />
-          </FitWidth>
-          {other.length > 0 && (
-            <div className="tj-divider">
-              <Strip>Also in GarageBand</Strip>
-              <KnobRow rows={other} knobStyle={knobStyle} showWhy={showWhy} />
-            </div>
-          )}
-        </Module>
+        {family.plugins.map((id) => {
+          const RigModule = RIG_MODULES[id];
+          return <RigModule key={id} tone={tone} num={step()} showWhy={showWhy} knobStyle={knobStyle} />;
+        })}
 
-        {tone.altAmp && (
+        {extras.length > 0 && (
+          <Module tone="olive" icon="list" title={<><span className="tj-module-num">{step()}</span>Also in GarageBand</>}>
+            <KnobRow rows={extras} knobStyle={knobStyle} showWhy={showWhy} />
+          </Module>
+        )}
+
+        {family.altAmp && tone.altAmp && (
           <Module tone="olive" icon="amp" title={<><span className="tj-module-num">{step()}</span>{tone.altAmp.name}</>} aside={tone.altAmp.caveat}>
             <KnobRow rows={tone.altAmp.rows} knobStyle={knobStyle} showWhy={false} />
           </Module>

@@ -1,6 +1,6 @@
 ---
 name: tone-jones-import
-description: Import a song's bass tone into Tone Jones from inside the editor (Cursor or Claude Code) instead of the browser's API call, producing the same saved entry POST /api/tone would. Use when the user asks to add, import, generate, look up or refresh a song or tone ("add Witchy Woman by the Eagles", "do Hotel California without the API", "refresh the Santana entry"), or wants a tone entry without spending API credits.
+description: Import a song's bass, rhythm guitar or lead guitar tone into Tone Jones from inside the editor (Cursor or Claude Code) instead of the browser's API call, producing the same saved entry POST /api/tone would. Use when the user asks to add, import, generate, look up or refresh a song or tone ("add Witchy Woman by the Eagles", "do Hotel California without the API", "refresh the Santana entry"), or wants a tone entry without spending API credits.
 ---
 
 # Tone Jones import
@@ -20,7 +20,7 @@ Copy this checklist and work through it in order.
 - [ ] 2. Research: up to 6 WebSearch calls, all on the tone (none on tuning)
 - [ ] 3. Draft:    write the submit_tone_settings object to the path brief printed
 - [ ] 4. Save:     npx tsx .cursor/skills/tone-jones-import/scripts/save.ts <key>   (fix until 0 errors)
-- [ ] 5. Report:   key, best bass, what's documented vs inferred, link
+- [ ] 5. Report:   key, best bass or guitar, what's documented vs inferred, link
 ```
 
 Run every command from the repo root. No server or API key is needed.
@@ -31,7 +31,7 @@ Run every command from the repo root. No server or API key is needed.
 npx tsx .cursor/skills/tone-jones-import/scripts/brief.ts "Witchy Woman" "Eagles"
 ```
 
-Pass the song and artist as the user typed them. They become part of the cache key, just like the browser's fields.
+Pass the song and artist as the user typed them. They become part of the cache key, just like the browser's fields. Add `--part rhythm` or `--part lead` for a guitar part; without it the part is bass. The printed prompt and schema change to match the part (guitar uses `guitarSettings`, `ampDesigner` and `pedalboard`).
 
 | Output | Meaning | Do |
 | --- | --- | --- |
@@ -42,6 +42,7 @@ Pass the song and artist as the user typed them. They become part of the cache k
 
 Flags:
 
+- `--part bass|rhythm|lead`: which part to dial in. Default bass.
 - `--refresh`: the Refresh button. It reuses the newest saved request for that song, including its gear and context.
 - `--context <file.html>`: the "expanded context" editor. Pass HTML. Images in it with `/api/uploads/...` URLs are written next to the draft as `.context-N.webp`. Read them.
 
@@ -72,13 +73,13 @@ It checks three layers, then saves:
 
 1. The tool's JSON schema: types, enums such as GarageBand amp, cabinet and mic names, and required fields.
 2. The server's `complete()`, which is the bar the API's retry uses.
-3. The prompt's rules: one `bassSettings` entry per owned bass, exact control names for each layout, selector positions, knob ranges (`ten` 0-10, `clock` 1-12), and every source index pointing at a real source.
+3. The prompt's rules: one `bassSettings` (or `guitarSettings`) entry per owned instrument, exact control names for each layout, selector positions, knob ranges (`ten` 0-10, `clock` 1-12), and every source index pointing at a real source.
 
 Errors block the save, so fix the draft and re-run. Warnings are worth fixing but don't block. `--dry-run` validates without writing. On success it prints the saved path and `http://localhost:5173/#/song/<key>`. An existing featured image is kept, the same as the API path.
 
 ### 5. Report
 
-State the key, the best bass, which settings are documented, and the link. If the user wants a cover image, see "Featured image" below.
+State the key, the part, the best bass or guitar, which settings are documented, and the link. If the user wants a cover image, see "Featured image" below.
 
 ## Parity: what's identical and what isn't
 
