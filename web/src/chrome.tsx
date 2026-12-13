@@ -7,8 +7,8 @@ import { ColorModeButton, PrefsBar, ThemeSelect, type Prefs } from "./prefs";
 export type Page = "library" | "song" | "canvas";
 
 const PAGE_LINE: Record<Page, string> = {
-  library: "Tone library - every saved tone, with the bass and the settings to dial it in",
-  song: "Setup sheet - bass, interface and amp, step by step",
+  library: "Tone library - every saved tone, with the instrument and the settings to dial it in",
+  song: "Setup sheet - instrument, interface and amp, step by step",
   canvas: "Canvas - fixtures from disk, no API calls",
 };
 
@@ -56,6 +56,10 @@ export function AppChrome({
                 <span>Canvas</span>
               </a>
             )}
+            <a className="tj-nav-btn" href={`${import.meta.env.BASE_URL}stem-player.html`}>
+              <span className="tj-nav-ico"><PixelIcon name="jack" /></span>
+              <span>Player</span>
+            </a>
           </div>
           <span className="tj-nav-sep" aria-hidden="true" />
           <PrefsBar prefs={prefs} set={set} />
@@ -70,7 +74,7 @@ export function AppChrome({
       <footer className="tj-footer">
         <div className="tj-shell">
           {STATIC
-            ? "Settings marked documented cite a source; everything else is a starting point to adjust by ear."
+            ? "A read-only copy of the saved tones. Looking up songs, My gear, Refresh and the Canvas run in the local app. Settings marked documented cite a source; everything else is a starting point to adjust by ear."
             : <>Tone Jones keeps every result and image in <code>.cache/</code> on this computer. Settings marked documented cite a source; everything else is a starting point to adjust by ear.</>}
         </div>
       </footer>

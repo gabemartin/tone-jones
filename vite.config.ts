@@ -8,5 +8,10 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(__dirname, "web/src") } },
   server: { port: 5173, proxy: { "/api": "http://localhost:8787" } },
-  build: { outDir: "../dist", emptyOutDir: true },
+  build: {
+    outDir: "../dist",
+    emptyOutDir: true,
+    // Every page under web/: the app and the stem player prototype.
+    rollupOptions: { input: { main: path.resolve(__dirname, "web/index.html"), stemPlayer: path.resolve(__dirname, "web/stem-player.html") } },
+  },
 });

@@ -353,7 +353,7 @@ function Home({
           </div>
         ) : saved.length === 0 ? (
           <Module tone="olive" icon="note" title="Nothing saved yet">
-            <p className="tj-lead">Search for a song on the left. The result is saved here with the bass and the settings to play it.</p>
+            <p className="tj-lead">Search for a song on the left. The result is saved here with the instrument and the settings to play it.</p>
           </Module>
         ) : (
           <>
