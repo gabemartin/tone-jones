@@ -148,18 +148,18 @@ export function gbRows(gb: GarageBandAmp): Row[] {
   const onOff = (v?: boolean) => (v === undefined ? undefined : v ? "On" : "Off");
   const amp = "Amp", eq = "Preamp & EQ", geq = "Graphic EQ", comp = "Compressor", out = "Output";
   const rows: (Row | false)[] = [
-    (gb.amp || gb.directBox !== undefined) && { group: amp, parameter: "Model", value: modelName(gb), source: d.amp },
+    (gb.amp || gb.directBox !== undefined) && modelName(gb) !== (gb.amp && menuName(gb.amp)) && { group: amp, parameter: "Model", value: modelName(gb), source: d.amp },
     !!gb.amp && { group: amp, parameter: "Amp", value: menuName(gb.amp), why: w.amp, source: d.amp },
     !!gb.cabinet && { group: amp, parameter: "Cabinet", value: menuName(gb.cabinet), why: w.cabinet, source: d.cabinet },
     !!gb.mic && { group: amp, parameter: "Mic", value: gb.mic, why: w.mic, source: d.mic },
-    gb.directBox !== undefined && { group: amp, parameter: "Amp / Direct Box", value: `${100 - gb.directBox}% amp · ${gb.directBox}% DI`, why: w.blend, source: d.blend },
+    gb.directBox !== undefined && { group: amp, parameter: "Amp / DI blend", value: `${100 - gb.directBox}% / ${gb.directBox}%`, why: w.blend, source: d.blend },
     !!gb.channel && { group: amp, parameter: "Channel", value: gb.channel, why: w.channel, source: d.channel },
     gb.bright !== undefined && { group: amp, parameter: "Bright", value: onOff(gb.bright), why: w.bright, source: d.bright },
     !!gb.gain && { group: eq, parameter: "Gain", knob: gb.gain, why: w.gain, source: d.gain },
     !!gb.eq && { group: eq, parameter: "EQ", value: onOff(gb.eq.on), why: w.eq, source: d.eq },
     !!gb.eq?.bass && { group: eq, parameter: "Bass", knob: gb.eq.bass, why: w.bass, source: d.bass },
     !!gb.eq?.mid && { group: eq, parameter: "Mid", knob: gb.eq.mid, why: w.mid, source: d.mid },
-    !!gb.eq?.midFreq && { group: eq, parameter: "Mid frequency (1 · 2 · 3)", value: String(gb.eq.midFreq), why: w.midFreq, source: d.midFreq },
+    !!gb.eq?.midFreq && { group: eq, parameter: "Mid freq (1–3)", value: String(gb.eq.midFreq), why: w.midFreq, source: d.midFreq },
     !!gb.eq?.treble && { group: eq, parameter: "Treble", knob: gb.eq.treble, why: w.treble, source: d.treble },
     gb.eq?.low !== undefined && { group: eq, parameter: "Low", value: onOff(gb.eq.low), why: w.low, source: d.low },
     gb.eq?.high !== undefined && { group: eq, parameter: "High", value: onOff(gb.eq.high), why: w.high, source: d.high },

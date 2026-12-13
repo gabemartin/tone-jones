@@ -4,7 +4,7 @@ import { KnobDial, type KnobStyle } from "./KnobDial";
 import { PixelIcon } from "./PixelIcon";
 
 /** Per-band values (graphic EQ) as a compact grid. */
-function Bands({ bands }: { bands: Band[] }) {
+export function Bands({ bands }: { bands: Band[] }) {
   return (
     <ul className="tj-bands">
       {bands.map((b) => (
@@ -18,7 +18,7 @@ function Bands({ bands }: { bands: Band[] }) {
 }
 
 /** Primary text + optional equivalent, all derived from the data. */
-function Value({ knob, value }: { knob?: Knob; value?: string }) {
+export function Value({ knob, value }: { knob?: Knob; value?: string }) {
   const f = knob ? formatKnob(knob) : { primary: value ?? "", secondary: "" };
   return (
     <div className="tj-value">
@@ -40,16 +40,17 @@ export function SourceTag({ n }: { n?: number }) {
 
 /**
  * A list of settings, one knob or value per row. The one renderer for settings everywhere.
- * `stacked`: one row per line (grouped lists). `dialSlot`: text-only rows keep the dial column
- * empty, so every row's text lines up (defaults to: some row here has a knob).
+ * layout: "wrap" (default) flows rows side by side; "stack" puts one per line;
+ * "grid" lays short text-only settings out in even columns.
  */
-export function KnobRow({ rows, knobStyle, showWhy, stacked, dialSlot }: { rows: Row[]; knobStyle: KnobStyle; showWhy: boolean; stacked?: boolean; dialSlot?: boolean }) {
-  const slot = stacked && (dialSlot ?? rows.some((r) => r.knob));
+export type KnobLayout = "wrap" | "stack" | "grid";
+
+export function KnobRow({ rows, knobStyle, showWhy, layout = "wrap" }: { rows: Row[]; knobStyle: KnobStyle; showWhy: boolean; layout?: KnobLayout }) {
   return (
-    <ul className={stacked ? "tj-knobs tj-knobs-stack" : "tj-knobs"}>
+    <ul className={layout === "wrap" ? "tj-knobs" : `tj-knobs tj-knobs-${layout}`}>
       {rows.map((r) => (
         <li key={r.parameter} title={showWhy ? undefined : r.why}>
-          {r.knob ? <KnobDial knob={r.knob} style={knobStyle} /> : slot && <span className="tj-knob-slot" aria-hidden />}
+          {r.knob && <KnobDial knob={r.knob} style={knobStyle} />}
           <div className="tj-knob-text">
             <div className="tj-knob-name">{r.parameter}<SourceTag n={r.source} /></div>
             <Value knob={r.knob} value={r.value} />
