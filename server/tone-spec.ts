@@ -25,7 +25,7 @@ const SOURCE = {
 const GB_KNOB = { ...KNOB_SCHEMA, description: "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point." } as const;
 const why = { type: "string", description: "One short sentence." } as const;
 
-export const GB_CONTROLS = ["amp", "cabinet", "mic", "channel", "bright", "gain", "eq", "bass", "mid", "treble", "low", "midFreq", "high", "graphicEq", "compressor", "comp", "compGain", "compMode", "master", "blend"] as const;
+export const GB_CONTROLS = ["amp", "cabinet", "mic", "channel", "bright", "gain", "eq", "bass", "mid", "treble", "low", "midFreq", "high", "graphicEq", "compressor", "comp", "compGain", "compMode", "master", "blend", "diBoost", "diHfCut", "diTone"] as const;
 
 const GARAGEBAND_SCHEMA = {
   type: "object",
@@ -74,6 +74,21 @@ const GARAGEBAND_SCHEMA = {
     },
     master: GB_KNOB,
     directBox: { type: "number", description: "Amp ↔ Direct Box blend slider: 0 = all amp, 100 = all direct box." },
+    di: {
+      type: "object",
+      description: "The Direct Box page. Set it whenever directBox > 0.",
+      properties: {
+        boost: { ...GB_KNOB, description: "Boost knob (D.I. input gain), read 0-10." },
+        hfCut: { type: "boolean", description: "HF Cut button: high-frequency cut to reduce noise." },
+        toneOn: { type: "boolean", description: "Tone ON button: enables the Tone shape knob." },
+        tone: {
+          type: "integer",
+          enum: [1, 2, 3, 4, 5, 6],
+          description:
+            "Tone shape: 1 = -6 dB scoop around 800 Hz; 2 = deep -24 dB notch at 800 Hz; 3 = -3 dB scoop around 800-1200 Hz; 4 = -3 dB dip around 8 kHz, slight lows lift, +3 dB above 10 kHz; 5 = low cut ramping up to +3 dB at ~900 Hz; 6 = like 5 plus a ~6 dB top roll-off.",
+        },
+      },
+    },
     documented: {
       type: "object",
       description: "ONLY for controls whose setting a cited source states (rare: the original sessions predate GarageBand, so a source must describe the matching gear or setting): control -> 1-based index in `sources`. Omit everything inferred.",
@@ -200,7 +215,7 @@ Rig: ${gear.rig}
 ${gear.altAmp ? `Alternate amp to also give a conversion note for: ${gear.altAmp}` : ""}
 
 Tuning: don't spend any searches on it; put them all into the tone. Set "tuning" to "Standard (E A D G)" unless it is well known that this song or artist uses another tuning, or a source you found for the tone says so. Set "tuningSource" only if a cited source states the tuning; otherwise omit it. Fill every setup field (bestBass, pickupsAndTone, dampingAndTechnique) with a concrete sentence; never leave one empty. bestBass must name ONE of the user's basses above (by number and name) as the closest match to the recorded sound, with a short reason, and say how to set its pickups/tone; do not recommend a bass they don't own. pickupsAndTone should apply to that bass. Keep each quickDial "value" to the dial position only; put extras in "detail".
-In "bassSettings", include EVERY bass the user owns, best match first, and give a setting for every control on each (each knob, and the pickup selector position if it has one) that gets that bass as close as it can to the record; don't leave any to "if it has". Put all GarageBand amp settings in "garageband", mapped to the Bass Amp Designer's actual controls (amp, cabinet, mic, channel, bright, gain, EQ, graphic EQ, compressor, master, amp/direct-box blend). Mark a setting as documented (its "source" / "documented" index) ONLY when a cited source states that specific fact; everything else is inferred, and inferred is fine. Never mark something documented to make it look stronger. Use knob positions (clock face or 1-10) and ranges, not vague words. Keep each quickDial value terse so it can be scanned and dialed in at a glance. Fill in every setup field. Only cite sources you actually found${pasted}. Finish by calling submit_tone_settings.`;
+In "bassSettings", include EVERY bass the user owns, best match first, and give a setting for every control on each (each knob, and the pickup selector position if it has one) that gets that bass as close as it can to the record; don't leave any to "if it has". Put all GarageBand amp settings in "garageband", mapped to the Bass Amp Designer's actual controls (amp, cabinet, mic, channel, bright, gain, EQ, graphic EQ, compressor, master, amp/direct-box blend, and the Direct Box page when any DI is blended in). Mark a setting as documented (its "source" / "documented" index) ONLY when a cited source states that specific fact; everything else is inferred, and inferred is fine. Never mark something documented to make it look stronger. Use knob positions (clock face or 1-10) and ranges, not vague words. Keep each quickDial value terse so it can be scanned and dialed in at a glance. Fill in every setup field. Only cite sources you actually found${pasted}. Finish by calling submit_tone_settings.`;
 }
 
 /** On Refresh, the previous answer is the starting point: change only what new evidence contradicts. */

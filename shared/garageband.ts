@@ -9,6 +9,71 @@ export function toTen(k: Knob): Knob {
   return { unit: "ten", from: r(t0), to: r(t1) };
 }
 
+/** Names as GarageBand's Amp, Model and Cabinet pop-up menus print them. */
+const MENU_NAMES: Record<string, string> = {
+  "Flip Top Amp": "Flip-Top Amp",
+  'Modern 1x15"': 'Modern 15"',
+  'Modern 1x10"': 'Modern 10"',
+  'Modern 1x6"': 'Modern 6"',
+  "Modern 3 Way": "Modern Distant",
+  "Direct (PowerAmp Out)": "Direct PowerAmp",
+  "Direct (PreAmp Out)": "Direct PreAmp",
+};
+export const menuName = (v?: string) => (v ? (MENU_NAMES[v] ?? v) : undefined);
+
+type GBAmpName = NonNullable<GarageBandAmp["amp"]>;
+type GBCabinet = NonNullable<GarageBandAmp["cabinet"]>;
+
+/** The cabinet and mic each choice in the Model pop-up loads. */
+export const GB_MODELS: Record<GBAmpName, { cabinet: GBCabinet; mic: NonNullable<GarageBandAmp["mic"]> }> = {
+  "Classic Amp": { cabinet: 'Classic 8x10"', mic: "Dynamic 421" },
+  "Flip Top Amp": { cabinet: 'Flip Top 1x15"', mic: "Condenser 87" },
+  "Modern Amp": { cabinet: 'Modern 1x15"', mic: "Dynamic 20" },
+};
+
+/** What the Model pop-up reads: the amp's name while it sits on its own cabinet, otherwise "Customized". */
+export const modelName = (gb: GarageBandAmp) =>
+  gb.directBox === 100 ? "Direct Box" : gb.amp && gb.cabinet === GB_MODELS[gb.amp].cabinet ? menuName(gb.amp)! : "Customized";
+
+export interface GBPatch {
+  name: string;
+  category: string;
+  amp: GBAmpName;
+  cabinet: GBCabinet;
+  gain: number;
+  treble: number;
+  directBox: number;
+}
+
+/** GarageBand's Library bass patches and what each loads into Bass Amp Designer, read from the app's patch files. */
+export const GB_PATCHES: GBPatch[] = [
+  { name: "60's Combo", category: "Clean Bass", amp: "Flip Top Amp", cabinet: 'Flip Top 1x15"', gain: 6.5, treble: 5.5, directBox: 50 },
+  { name: "Big Stack", category: "Clean Bass", amp: "Classic Amp", cabinet: 'Classic 8x10"', gain: 5.4, treble: 5, directBox: 50 },
+  { name: "Modern Stack", category: "Clean Bass", amp: "Classic Amp", cabinet: 'Classic 8x10"', gain: 6.9, treble: 7.1, directBox: 33 },
+  { name: "Hi-Fi DI", category: "Clean Bass", amp: "Classic Amp", cabinet: "Direct (PowerAmp Out)", gain: 5.6, treble: 9.1, directBox: 100 },
+  { name: "Pick Brightener", category: "Clean Bass", amp: "Modern Amp", cabinet: 'Modern 1x10"', gain: 4.3, treble: 4.9, directBox: 51 },
+  { name: "Sub Station", category: "Clean Bass", amp: "Modern Amp", cabinet: 'Modern 1x15"', gain: 5.5, treble: 5, directBox: 50 },
+];
+
+const mid = (k?: Knob) => (k ? (({ from, to }) => (from + to) / 2)(toTen(k)) : undefined);
+
+/** The Library patch closest to these settings, and the pop-up menus still to change after loading it. */
+export function startingPatch(gb: GarageBandAmp): { patch: GBPatch; change: { menu: "Amp" | "Cabinet"; to: string }[] } | undefined {
+  if (!gb.amp && gb.directBox === undefined) return;
+  const allDi = (gb.directBox ?? 0) >= 90;
+  const pool = allDi ? GB_PATCHES.filter((p) => p.directBox === 100) : GB_PATCHES.filter((p) => p.directBox < 100 && (!gb.amp || p.amp === gb.amp));
+  const gain = mid(gb.gain);
+  const treble = mid(gb.eq?.treble);
+  const cost = (p: GBPatch) =>
+    (gb.cabinet && p.cabinet !== gb.cabinet ? 10 : 0) + (gain === undefined ? 0 : Math.abs(p.gain - gain)) + (treble === undefined ? 0 : Math.abs(p.treble - treble));
+  const patch = [...pool].sort((a, b) => cost(a) - cost(b))[0];
+  if (!patch) return;
+  const change: { menu: "Amp" | "Cabinet"; to: string }[] = [];
+  if (!allDi && gb.amp && gb.amp !== patch.amp) change.push({ menu: "Amp", to: menuName(gb.amp)! });
+  if (!allDi && gb.cabinet && gb.cabinet !== patch.cabinet) change.push({ menu: "Cabinet", to: menuName(gb.cabinet)! });
+  return { patch, change };
+}
+
 /** Settings on the instrument itself (tone knob, pickups) belong with the bass, not the amp. */
 const isBass = (r: SettingRow) => /^(bass|instrument|guitar)$/i.test(r.section.trim()) || /tone knob|pickup/i.test(r.parameter);
 const isInterface = (r: SettingRow) => /interface|input|focusrite|scarlett/i.test(`${r.section} ${r.parameter}`);

@@ -59,7 +59,7 @@ app.post(
   express.raw({ type: ["image/*", "application/octet-stream"], limit: "25mb" }),
   async (req, res) => {
     try {
-      res.json({ src: await saveUpload(req.body) });
+      res.json(await saveUpload(req.body));
     } catch (err) {
       res.status(400).json({ error: err instanceof Error ? err.message : "Upload failed" });
     }
@@ -194,9 +194,9 @@ app.put("/api/cache/:key/image", async (req, res) => {
     return;
   }
   try {
-    const src = await storeImage(await fetchImage(url));
+    const stored = await storeImage(await fetchImage(url));
     const source = typeof req.body?.source === "string" && req.body.source.trim() ? req.body.source.trim() : "URL";
-    const entry = await updateCached(key, { image: { src, source, sourceUrl: url } });
+    const entry = await updateCached(key, { image: { ...stored, source, sourceUrl: url } });
     if (!entry) {
       res.status(404).json({ error: "Tone not found" });
       return;

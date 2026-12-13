@@ -8,11 +8,14 @@
 @import "@fontsource/barlow-condensed/500.css";
 @import "@fontsource/barlow-condensed/600.css";
 @import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/oxanium";
 @import "./themes/contract.css";
 @import "./themes/kaliber.css";
 @import "./themes/signal-index.css";
 @import "./themes/studio.css";
 @import "./themes/heavy-metal.css";
+@import "./themes/skeuomorphism.css";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -18,6 +18,7 @@ Every surface is built from the same parts, so a theme only has to paint them on
 - **Signal Index** (`signal-index.css`). Paper, olive and blush with editorial serif bands.
 - **Studio** (`studio.css`). Neutral, rounded, no pixel art.
 - **Heavy Metal** (`heavy-metal.css`). 1978 to 1987 sleeves: chrome Metal Mania bands on a black logo plate with a hot-pink hard shadow (Judas Priest, Def Leppard), studded leather belt under the masthead and pyramid studs on strips (Mötley Crüe), brushed-steel title strips, neon pink active states (Hysteria), blood-red rose tone with red-and-gold chrome (Pyromania). Labels are Barlow Condensed; body copy stays Helvetica/Arial 14px.
+- **Skeuomorphism** (`skeuomorphism.css`). Soft-lit studio hardware, from four references: white moulded faceplates and pill keys (Retrograde plug-in), a graphite chassis with smoked-glass readouts (BASSMAKER plug-in), amber numerals and a glowing knob arc (smart-home dial panels), matte greys with grain (Kosma identity). One rule: the body is matte and monochrome, and anything that is on is lit behind glass. Olive is the amber channel, rose the violet one; focus rings are violet so focus never reads as "on". Labels are Archivo at 112% width, body copy Archivo 14px, readouts Oxanium.
 
 ## Add a theme
 

@@ -58,7 +58,7 @@ export type GBControl =
   | "amp" | "cabinet" | "mic" | "channel" | "bright" | "gain"
   | "eq" | "bass" | "mid" | "treble" | "low" | "midFreq" | "high"
   | "graphicEq" | "compressor" | "comp" | "compGain" | "compMode"
-  | "master" | "blend";
+  | "master" | "blend" | "diBoost" | "diHfCut" | "diTone";
 
 export interface GarageBandAmp {
   amp?: (typeof GB_AMPS)[number];
@@ -75,6 +75,8 @@ export interface GarageBandAmp {
   master?: Knob;
   /** Amp ↔ Direct Box blend: 0 = all amp, 100 = all direct box. */
   directBox?: number;
+  /** The Direct Box page: Boost knob, HF Cut button, Tone on/off and its 1–6 shape knob. */
+  di?: { boost?: Knob; hfCut?: boolean; toneOn?: boolean; tone?: 1 | 2 | 3 | 4 | 5 | 6 };
   /** One short sentence per control you set. */
   why?: Partial<Record<GBControl, string>>;
   /** Controls a cited source states: control -> 1-based index into sources. Absent = inferred. */
@@ -149,6 +151,9 @@ export interface SongImage {
   source: string;
   /** Original remote URL that was downloaded. */
   sourceUrl: string;
+  /** Pixel size of the stored file, copied onto the img so layout is reserved before it loads. */
+  width?: number;
+  height?: number;
 }
 
 export interface CacheEntry {

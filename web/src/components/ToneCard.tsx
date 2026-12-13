@@ -1,30 +1,17 @@
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { ToneResult } from "../../../shared/types";
 import { layoutForControls } from "../../../shared/basses";
-import { splitTone } from "../../../shared/garageband";
+import { splitTone, startingPatch } from "../../../shared/garageband";
 import { GarageBandAmpPanel } from "./GarageBandAmp";
 import { BassPlate, plateTitle, tabTitle } from "./BassPlate";
 import { BassIllustration } from "./BassIllustration";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { formatKnob, knobRange, type Knob } from "../../../shared/knob";
-import { KnobGlyph } from "./KnobGlyph";
-import { KnobSlider } from "@/components/watermelon/knob-slider";
+import { formatKnob, type Knob } from "../../../shared/knob";
+import { KnobDial, type KnobStyle } from "./KnobDial";
 import { Band, Meter, Module, Strip } from "./Module";
 import { PixelIcon } from "./PixelIcon";
 import { FitWidth } from "./FitWidth";
 import { provenance, toneNumber } from "@/setup-preview";
-
-/** Watermelon's KnobSlider, preset to the middle of the target range; drag to try other positions. */
-function KnobDial({ knob, style }: { knob: Knob; style: KnobStyle }) {
-  if (style === "range") return <KnobGlyph knob={knob} />;
-  const { t0, t1 } = knobRange(knob);
-  const [v, setV] = useState(Math.round(((t0 + t1) / 2) * 10));
-  return (
-    <div className="shrink-0 touch-none">
-      <KnobSlider value={v} onChange={setV} min={0} max={10} size={76} sweep={300} />
-    </div>
-  );
-}
 
 /** Primary text + optional equivalent, all derived from the data. */
 function Value({ knob, value }: { knob?: Knob; value?: string }) {
@@ -38,7 +25,7 @@ function Value({ knob, value }: { knob?: Knob; value?: string }) {
   );
 }
 
-export type KnobStyle = "range" | "dial";
+export type { KnobStyle };
 
 /** Green marker for a setting a cited source states; unmarked settings are inferred. */
 function SourceTag({ n }: { n: number }) {
@@ -106,6 +93,7 @@ export function ToneCard({
 }) {
   const { setup } = tone;
   const { gb, bassRows, interfaceRows, other } = splitTone(tone);
+  const start = startingPatch(gb);
   const basses = tone.bassSettings ? [tone.bassSettings].flat() : [];
   const setupItems = [
     ["Best bass", setup.bestBass],
@@ -176,7 +164,7 @@ export function ToneCard({
                       settings={b}
                     />
                     <div className="tj-bass-plate">
-                      <BassPlate settings={b} showWhy={showWhy} />
+                      <BassPlate settings={b} showWhy={showWhy} knobStyle={knobStyle} />
                     </div>
                   </div>
                 </TabsContent>
@@ -219,12 +207,25 @@ export function ToneCard({
           tone="olive"
           icon="amp"
           title={<><span className="tj-module-num">{step()}</span>GarageBand · Bass Amp Designer</>}
-          aside="Hover a control for why. Dimmed: leave at the preset"
+          aside={start ? "Hover a control for why. Dimmed: leave as loaded" : "Hover a control for why. Dimmed: leave at the preset"}
         >
           {gb.derived && (
             <p className="tj-note tj-note-top">
               This tone was saved before GarageBand-specific settings existed, so it's mapped from the generic settings. Use Refresh for settings written for the Bass Amp Designer.
             </p>
+          )}
+          {start && (
+            <ol className="tj-gb-steps">
+              <li>
+                In the Library, open <b>{start.patch.category}</b> and pick <b>{start.patch.name}</b>.
+              </li>
+              {start.change.map((c) => (
+                <li key={c.menu}>
+                  In Bass Amp Designer, set the <b>{c.menu}</b> menu to <b>{c.to}</b>.
+                </li>
+              ))}
+              <li>Set the lit controls below.</li>
+            </ol>
           )}
           <FitWidth natural={1000}>
             <GarageBandAmpPanel gb={gb} showWhy={showWhy} />

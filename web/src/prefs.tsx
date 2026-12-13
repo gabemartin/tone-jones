@@ -7,6 +7,7 @@ export const THEMES = [
   { id: "signal-index", label: "Signal Index" },
   { id: "studio", label: "Studio" },
   { id: "heavy-metal", label: "Heavy Metal" },
+  { id: "skeuomorphism", label: "Skeuomorphism" },
 ] as const;
 
 export type ThemeId = (typeof THEMES)[number]["id"];

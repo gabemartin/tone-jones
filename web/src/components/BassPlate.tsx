@@ -1,6 +1,7 @@
 import type { BassSettings } from "../../../shared/types";
 import { layoutForControls } from "../../../shared/basses";
 import { GBKnob, Reading, tenLabel } from "./GarageBandAmp";
+import { KnobDial, type KnobStyle } from "./KnobDial";
 
 /**
  * The chosen bass's control plate: one chrome knob per control and the pickup selector, in the
@@ -39,7 +40,7 @@ export function tabTitle(settings: BassSettings) {
   return layoutForControls(settings.bass, settings.controls.map((c) => c.control))?.short ?? plateTitle(settings);
 }
 
-export function BassPlate({ settings, showWhy }: { settings: BassSettings; showWhy: boolean }) {
+export function BassPlate({ settings, showWhy, knobStyle = "range" }: { settings: BassSettings; showWhy: boolean; knobStyle?: KnobStyle }) {
   const layout = layoutForControls(settings.bass, settings.controls.map((c) => c.control));
   const title = plateTitle(settings);
   const given = new Map(settings.controls.map((c) => [norm(c.control), c]));
@@ -58,8 +59,10 @@ export function BassPlate({ settings, showWhy }: { settings: BassSettings; showW
           <div key={name} className="tj-plate-control" title={c?.why}>
             {lc?.kind === "selector" || c?.position ? (
               <Selector labels={lc?.labels ?? Array.from({ length: Math.max(3, c?.position ?? 0) }, (_, i) => `${i + 1}`)} value={c?.position} />
-            ) : c?.knob || lc?.kind === "knob" ? (
-              <GBKnob knob={c?.knob} tick="currentColor" />
+            ) : c?.knob ? (
+              <KnobDial knob={c.knob} style={knobStyle} />
+            ) : lc?.kind === "knob" ? (
+              <GBKnob tick="currentColor" />
             ) : null}
             <span className="tj-knob-name">{name}</span>
             <Reading value={c?.position ? lc?.labels?.[c.position - 1] ?? `pos ${c.position}` : c?.knob ? tenLabel(c.knob) : c?.value ?? "—"} src={c?.source} />

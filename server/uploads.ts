@@ -126,22 +126,39 @@ export async function fetchImage(raw: string): Promise<Buffer> {
   throw new Error("Too many image redirects");
 }
 
+export type StoredImage = { src: string; width: number; height: number };
+
+const UPLOAD_NAME = /^\/api\/uploads\/([a-f0-9]{40}\.webp)$/;
+
+/** Pixel size of a file this server stored. Null when the path is not one of ours. */
+export async function imageDimensions(src: string): Promise<{ width: number; height: number } | null> {
+  const name = UPLOAD_NAME.exec(src)?.[1];
+  if (!name) return null;
+  try {
+    const meta = await sharp(path.join(UPLOAD_DIR, name)).metadata();
+    if (!meta.width || !meta.height) return null;
+    return { width: meta.width, height: meta.height };
+  } catch {
+    return null;
+  }
+}
+
 /** Resize to Claude's recommended max edge and store once per pixel contents. */
-export async function storeImage(input: Buffer): Promise<string> {
+export async function storeImage(input: Buffer): Promise<StoredImage> {
   if (input.length > MAX_BYTES) throw new Error("Image is larger than 25MB");
-  const webp = await sharp(input)
+  const { data: webp, info } = await sharp(input)
     .rotate()
     .resize({ width: 1568, height: 1568, fit: "inside", withoutEnlargement: true })
     .webp()
-    .toBuffer();
+    .toBuffer({ resolveWithObject: true });
   const name = `${createHash("sha1").update(webp).digest("hex")}.webp`;
   await mkdir(UPLOAD_DIR, { recursive: true });
   await writeFile(path.join(UPLOAD_DIR, name), webp);
-  return `/api/uploads/${name}`;
+  return { src: `/api/uploads/${name}`, width: info.width, height: info.height };
 }
 
 /** Raw image body, or JSON `{ url }` so the server can fetch hotlink-blocked images. */
-export async function saveUpload(body: unknown): Promise<string> {
+export async function saveUpload(body: unknown): Promise<StoredImage> {
   if (Buffer.isBuffer(body) && body.length) return storeImage(body);
   if (isUrlPayload(body) && body.url.trim()) return storeImage(await fetchImage(body.url.trim()));
   throw new Error("Send an image or { url }");

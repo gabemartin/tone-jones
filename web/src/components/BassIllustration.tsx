@@ -140,20 +140,27 @@ function Defs({ id, finish }: { id: string; finish: Finish }) {
         <stop offset="1" stopColor="#d6ad66" />
       </linearGradient>
       <linearGradient id={`${id}-guardsheen`} x1="0" y1="0" x2="0.6" y2="1">
-        <stop offset="0" stopColor="#fff" stopOpacity={finish.guard === "black" ? 0.14 : 0.3} />
+        <stop offset="0" stopColor="#fff" stopOpacity={finish.guard === "white" ? 0.3 : finish.guard === "tortoise" ? 0.16 : 0.14} />
         <stop offset="0.5" stopColor="#fff" stopOpacity="0" />
       </linearGradient>
       <filter id={`${id}-shadow`} x="-20%" y="-20%" width="140%" height="140%">
         <feDropShadow dx="0" dy="1.4" stdDeviation="1.4" floodColor="#000" floodOpacity="0.45" />
       </filter>
-      <filter id={`${id}-tortoise`} x="0" y="0" width="100%" height="100%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.045 0.07" numOctaves="4" seed="11" result="a" />
-        <feColorMatrix in="a" type="matrix" values="0 0 0 0 0.68  0 0 0 0 0.16  0 0 0 0 0.08  0 0 0 4 -1.7" result="amber" />
-        <feTurbulence type="fractalNoise" baseFrequency="0.06 0.09" numOctaves="3" seed="3" result="b" />
-        <feColorMatrix in="b" type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.01  0 0 0 0 0.01  0 0 0 5 -2.45" result="dark" />
+      <filter id={`${id}-tortoise`} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="warp" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.045 0.065" numOctaves="4" seed="11" result="a" />
+        <feDisplacementMap in="a" in2="warp" scale="46" xChannelSelector="R" yChannelSelector="G" result="aw" />
+        <feColorMatrix in="aw" type="matrix" values="0 0 0 0 0.76  0 0 0 0 0.1  0 0 0 0 0.03  0 0 0 6 -3.05" result="red" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.055 0.075" numOctaves="3" seed="3" result="b" />
+        <feDisplacementMap in="b" in2="warp" scale="46" xChannelSelector="G" yChannelSelector="R" result="bw" />
+        <feColorMatrix in="bw" type="matrix" values="0 0 0 0 0.14  0 0 0 0 0.02  0 0 0 0 0.01  0 0 0 7 -3.6" result="dark" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.13 0.17" numOctaves="2" seed="29" result="c" />
+        <feDisplacementMap in="c" in2="warp" scale="46" xChannelSelector="R" yChannelSelector="G" result="cw" />
+        <feColorMatrix in="cw" type="matrix" values="0 0 0 0 1  0 0 0 0 0.56  0 0 0 0 0.1  0 0 0 20 -13.5" result="fleck" />
         <feMerge>
-          <feMergeNode in="amber" />
+          <feMergeNode in="red" />
           <feMergeNode in="dark" />
+          <feMergeNode in="fleck" />
         </feMerge>
       </filter>
     </defs>
@@ -169,7 +176,7 @@ function Guard({ id, d, finish }: { id: string; d: string; finish: Finish }) {
         <path d={d} />
       </clipPath>
       <g clipPath={`url(#${clip})`}>
-        <rect x="-20" y="-20" width="440" height="210" fill={finish.guard === "white" ? "#f4f2ec" : finish.guard === "black" ? "#161618" : "#4a0f08"} />
+        <rect x="-20" y="-20" width="440" height="210" fill={finish.guard === "white" ? "#f4f2ec" : finish.guard === "black" ? "#161618" : "#640a04"} />
         {finish.guard === "tortoise" && <rect x="-20" y="-20" width="440" height="210" filter={`url(#${id}-tortoise)`} />}
         <rect x="-20" y="-20" width="440" height="210" fill={`url(#${id}-guardsheen)`} />
       </g>

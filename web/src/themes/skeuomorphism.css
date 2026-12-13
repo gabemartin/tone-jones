@@ -1,0 +1,1288 @@
+/*
+  Skeuomorphism. Soft-lit studio hardware, measured from the four references supplied with the brief:
+
+    Retrograde "Time Designer" plug-in (white moulded ABS, orange arcs, pill keys)
+    BASSMAKER plug-in (graphite chassis, smoked-glass readouts, one phosphor colour per module)
+    Smart-home dial panels (slate tiles, large amber numerals, glowing arc around the knob)
+    Kosma identity board (matte greys with grain, dark card beside white card)
+
+  One rule carries the look: the body is matte and monochrome, and anything that is ON is lit.
+  Lit things live behind smoked glass (count, step numbers, setting cells, readings, meter, logo),
+  so amber stays readable in light and dark. Olive tone is the amber channel, rose is the violet one.
+
+  Sampled from the references: #f2f6f9 panel, #e8ecef knob face, #dde0e7 well, #c8cbd2 cast shadow,
+  #f57a37 arc (Retrograde) · #22252e module, #10151b display, #363d47 knob, #f48d0f orange,
+  #4f48bc violet (BASSMAKER) · #1c262f page, #242e37 tile, #ed7905 orange (smart home) ·
+  #1e1e1e #525252 #c1c1c1 #fbfbfb (Kosma). Chosen, not sampled: every hex below. The references
+  lean blue; these are pulled toward neutral grey and moved in lightness until contrast passes.
+
+  Labels are Archivo at 112% width, body copy is Archivo 14px, readouts are Oxanium.
+*/
+
+[data-theme="skeuomorphism"] {
+  color-scheme: light;
+
+  /* type (SIZE) */
+  --tj-sans: "Archivo Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --tj-heading: var(--tj-sans);
+  --tj-mono: "Oxanium Variable", "Archivo Variable", ui-monospace, Menlo, monospace;
+  --label-font: 600 semi-expanded 11px/14px var(--tj-sans);
+  --label-transform: uppercase;
+  --label-tracking: 0.07em;
+  --body-size: 14px;
+  --body-line: 20px;
+  --meta-size: 13px;
+  --value-font: 600 13px/16px var(--tj-mono);
+  --value-font-lg: 600 16px/22px var(--tj-mono);
+  --band-font: 600 expanded 22px/28px var(--tj-sans);
+  --band-transform: none;
+  --radius: 9px;
+
+  /* layout (SIZE) */
+  --shell-w: 1220px;
+  --aside-w: 328px;
+  --col-pad: 0;
+  --col-gap: 18px;
+  --band-h: 40px;
+  --strip-h: 22px;
+  --btn-h: 30px;
+  --field-h: 34px;
+  --m-head-h: 38px;
+  --m-foot-h: 46px;
+  --m-pad: 14px;
+  --m-radius: 14px;
+  --m-shadow: 0 1px 1px rgba(16, 20, 28, 0.1), 0 12px 22px -12px rgba(16, 20, 28, 0.4);
+  --m-icon-display: none;
+  --thumb: 60px;
+  --thumb-mat: 3px;
+
+  /* material: theme-private. Faces and keys are two-stop gradients lit from above. */
+  --sk-face-1: #f7f8fa;
+  --sk-face-2: #eef0f4;
+  --sk-key-1: #fdfdfe;
+  --sk-key-2: #e6e9ee;
+  --sk-key-hover-1: #ffffff;
+  --sk-key-hover-2: #eff1f5;
+  --sk-key-down-1: #d6dae0;
+  --sk-key-down-2: #e4e7ec;
+  --sk-key-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(22, 26, 34, 0.07), 0 1px 2px rgba(22, 26, 34, 0.22);
+  --sk-key-down-shadow: inset 0 1px 3px rgba(22, 26, 34, 0.32), 0 1px 0 rgba(255, 255, 255, 0.95);
+  --sk-hi: #ffffff;
+  --sk-lip: rgba(255, 255, 255, 0.95);
+  --sk-shade: rgba(22, 26, 34, 0.24);
+  --sk-well-shadow: inset 0 1px 3px rgba(22, 26, 34, 0.24), 0 1px 0 rgba(255, 255, 255, 0.95);
+  --sk-desk-glow: rgba(255, 255, 255, 0.55);
+  --sk-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+
+  /* glass and light: the same in both modes, so a readout never changes meaning */
+  --sk-glass-1: #1b1f25;
+  --sk-glass-2: #0e1013;
+  --sk-glass-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.95);
+  --sk-legend-off: #7f8792;
+  --sk-bezel: #101216;
+  --sk-led-off-1: #8d939d;
+  --sk-led-off-2: #4a5059;
+  --sk-lit: #ffa23a;
+  --sk-lit-hot: #ffe3bd;
+  --sk-lit-deep: #d96a00;
+  --sk-lit-glow: rgba(255, 138, 36, 0.6);
+  --sk-lamp: #ff9424;
+
+  /* knob */
+  --sk-cap-1: #ffffff;
+  --sk-cap-2: #e2e5ea;
+  --sk-cap-edge: #b4b9c2;
+  --sk-cap-shadow: rgba(22, 26, 34, 0.34);
+  --sk-track: #c3c8d0;
+  --sk-arc: #e8650a;
+  --sk-arc-glow: rgba(240, 110, 16, 0.45);
+  --sk-pointer: #2a2e35;
+
+  /* shadcn palette */
+  --background: #d9dce2;
+  --foreground: #1e2126;
+  --card: #f2f4f7;
+  --card-foreground: #1e2126;
+  --popover: #f2f4f7;
+  --popover-foreground: #1e2126;
+  --primary: #1e2126;
+  --primary-foreground: #ffffff;
+  --secondary: #e4e7ec;
+  --secondary-foreground: #1e2126;
+  --muted: #e4e7ec;
+  --muted-foreground: #555a63;
+  --accent: #e4e7ec;
+  --accent-foreground: #1e2126;
+  --destructive: #b3261e;
+  --border: #c3c7cf;
+  --input: #8f95a0;
+  --ring: #3d4fd6;                                    /* violet, so focus is never mistaken for "on" */
+
+  /* page */
+  --page-bg: #d9dce2;
+  --col-bg: transparent;
+  --masthead-bg: #eef0f4;
+  --masthead-fg: #1e2126;
+  --masthead-dim: #555a63;
+  --masthead-rule: 1px solid #b4b9c2;
+  --mark-on: #ffa23a;
+  --mark-off: #3a3f47;
+  --nav-bg: #e2e5ea;
+  --nav-rule: 1px solid #a9aeb8;
+  --nav-sep: #b3b8c1;
+  --footer-bg: #cfd3da;
+  --footer-fg: #3f444c;
+
+  /* buttons and fields */
+  --btn-bg: #e6e9ee;
+  --btn-fg: #23262c;
+  --btn-border: #a9aeb8;
+  --btn-hi: #ffffff;
+  --btn-ico-bg: #1b1f25;
+  --btn-ico-line: #101216;
+  --btn-active-bg: #f58a1f;                           /* Find tone: the one backlit key */
+  --btn-active-fg: #1c1206;
+  --btn-active-border: #b85f00;
+  --btn-on-bg: #e4e7ec;                               /* latched keys: current page and pressed toggles */
+  --btn-on-fg: #16181c;
+  --btn-on-border: #9aa0aa;
+  --field-bg: #ffffff;
+
+  /* band */
+  --band-ink: #2a2e35;
+  --band-bg: transparent;
+  --count-bg: #1b1f25;
+  --count-fg: #ffa23a;
+
+  /* module: default (olive) tone, the amber channel */
+  --m-border: #b4b9c2;
+  --m-frame: #ffffff;
+  --m-frame-in: #dfe2e7;
+  --m-head-bg: #f7f8fa;
+  --m-head-fg: #23262c;
+  --m-head-dim: #555a63;
+  --m-head-top: transparent;
+  --m-head-hi: #ffffff;
+  --m-head-line: #c9cdd4;
+  --m-icon-bg: transparent;
+  --m-icon-line: transparent;
+  --m-num-bg: #1b1f25;
+  --m-num-fg: #ffa23a;
+  --m-body-bg: #eef0f4;
+  --m-body-fg: #1e2126;
+  --m-link: #b54700;
+  --m-foot-bg: #e4e7ec;
+  --m-foot-fg: #454a53;
+  --m-foot-line: #c9cdd4;
+  --m-strip-bg: transparent;                          /* engraved on whatever it sits on; fg checked against body and blush */
+  --m-strip-fg: #555a63;
+  --m-blush-bg: #e4e7ec;
+  --m-blush-fg: #23262c;
+  --m-blush-line: #c3c7cf;
+  --m-dots-line: #c9cdd4;
+
+  /* pieces */
+  --tabs-bg: #dde0e6;
+  --tab-bg: #dde0e6;
+  --tab-fg: #454a53;
+  --tab-on-bg: #f7f8fa;
+  --tab-on-fg: #16181c;
+  --tab-border: #a9aeb8;
+  --tag-bg: #e1e4e9;
+  --tag-fg: #2e3238;
+  --thumb-bg: #1b1f25;
+  --thumb-fg: #ffa23a;
+  --thumb-border: 1px solid #0a0b0d;
+  --cell-bg: #1b1f25;
+  --cell-line: #0a0b0d;
+  --cell-dim: #a4abb6;
+  --cell-fg: #ffa23a;
+  --meter-on: #ffa23a;
+  --meter-off: #343941;
+  --warning-bg: #fff3c9;
+  --warning-fg: #4a3600;
+  --warning-border: #d9b23a;
+  --warning-head-bg: #f6c945;
+  --warning-head-fg: #231a00;
+  --documented-bg: #dcefe1;
+  --documented-fg: #0f4526;
+  --best-bg: #f58a1f;
+  --best-fg: #1c1206;
+}
+
+/* rose tone: the violet channel. Finder column and song column. Body material matches olive. */
+[data-theme="skeuomorphism"] [data-tone="rose"],
+[data-theme="skeuomorphism"] .tj-module[data-tone="rose"] {
+  --sk-lit: #a9b4ff;
+  --sk-lit-hot: #eef0ff;
+  --sk-lit-deep: #4f5be0;
+  --sk-lit-glow: rgba(120, 136, 255, 0.65);
+  --sk-lamp: #7d8aff;
+  --m-num-fg: #a9b4ff;
+  --m-link: #3f47c4;
+  --count-fg: #a9b4ff;
+  --thumb-fg: #a9b4ff;
+  --cell-fg: #a9b4ff;
+  --meter-on: #a9b4ff;
+}
+
+/* ---------- dark: graphite chassis. Glass stays glass, the body goes dark. ---------- */
+
+[data-theme="skeuomorphism"].dark {
+  color-scheme: dark;
+
+  --m-shadow: 0 1px 1px rgba(0, 0, 0, 0.5), 0 14px 24px -12px rgba(0, 0, 0, 0.8);
+
+  --sk-face-1: #2b2f37;
+  --sk-face-2: #23272d;
+  --sk-key-1: #3d424b;
+  --sk-key-2: #2c3037;
+  --sk-key-hover-1: #474d57;
+  --sk-key-hover-2: #32373f;
+  --sk-key-down-1: #1b1e23;
+  --sk-key-down-2: #25292f;
+  --sk-key-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.6);
+  --sk-key-down-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 255, 255, 0.06);
+  --sk-hi: rgba(255, 255, 255, 0.1);
+  --sk-lip: rgba(255, 255, 255, 0.07);
+  --sk-shade: rgba(0, 0, 0, 0.6);
+  --sk-well-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.07);
+  --sk-desk-glow: rgba(120, 132, 150, 0.14);
+  --sk-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+
+  --sk-glass-1: #101216;
+  --sk-glass-2: #07080a;
+  --sk-glass-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.08);
+  --sk-legend-off: #7f8792;
+  --sk-bezel: #07080a;
+  --sk-led-off-1: #555b65;
+  --sk-led-off-2: #24282e;
+  --sk-lit: #ffa23a;
+  --sk-lit-hot: #ffe3bd;
+  --sk-lit-deep: #d96a00;
+  --sk-lit-glow: rgba(255, 138, 36, 0.6);
+  --sk-lamp: #ff9424;
+
+  --sk-cap-1: #535a65;
+  --sk-cap-2: #2d3138;
+  --sk-cap-edge: #0d0f12;
+  --sk-cap-shadow: rgba(0, 0, 0, 0.7);
+  --sk-track: #121418;
+  --sk-arc: #ffa23a;
+  --sk-arc-glow: rgba(255, 138, 36, 0.7);
+  --sk-pointer: #ffb45e;
+
+  --background: #15171c;
+  --foreground: #e7eaef;
+  --card: #262a31;
+  --card-foreground: #e7eaef;
+  --popover: #262a31;
+  --popover-foreground: #e7eaef;
+  --primary: #e7eaef;
+  --primary-foreground: #15171c;
+  --secondary: #30353d;
+  --secondary-foreground: #e7eaef;
+  --muted: #1c1f25;
+  --muted-foreground: #a9b0bb;
+  --accent: #30353d;
+  --accent-foreground: #e7eaef;
+  --destructive: #ff8f85;
+  --border: #3a3f48;
+  --input: #5a616c;
+  --ring: #9fb0ff;
+
+  --page-bg: #15171c;
+  --col-bg: transparent;
+  --masthead-bg: #2b2f37;
+  --masthead-fg: #e7eaef;
+  --masthead-dim: #a9b0bb;
+  --masthead-rule: 1px solid #0b0c0f;
+  --mark-on: #ffa23a;
+  --mark-off: #2c3037;
+  --nav-bg: #1c1f24;
+  --nav-rule: 1px solid #0b0c0f;
+  --nav-sep: #0b0c0f;
+  --footer-bg: #101216;
+  --footer-fg: #a9b0bb;
+
+  --btn-bg: #3d424b;
+  --btn-fg: #e7eaef;
+  --btn-border: #0b0c0f;
+  --btn-hi: #4c525c;
+  --btn-ico-bg: #101216;
+  --btn-ico-line: #07080a;
+  --btn-active-bg: #ff9a3c;
+  --btn-active-fg: #1c1206;
+  --btn-active-border: #8a4a00;
+  --btn-on-bg: #25292f;
+  --btn-on-fg: #f2f4f7;
+  --btn-on-border: #050607;
+  --field-bg: #14161a;
+
+  --band-ink: #d5d9e0;
+  --band-bg: transparent;
+  --count-bg: #101216;
+  --count-fg: #ffa23a;
+
+  --m-border: #0b0c0f;
+  --m-frame: #434851;
+  --m-frame-in: #1a1c21;
+  --m-head-bg: #2b2f37;
+  --m-head-fg: #e7eaef;
+  --m-head-dim: #a9b0bb;
+  --m-head-top: transparent;
+  --m-head-hi: #434851;
+  --m-head-line: #14161a;
+  --m-icon-bg: transparent;
+  --m-icon-line: transparent;
+  --m-num-bg: #101216;
+  --m-num-fg: #ffa23a;
+  --m-body-bg: #2b2f37;
+  --m-body-fg: #e7eaef;
+  --m-link: #ffab52;
+  --m-foot-bg: #1f2227;
+  --m-foot-fg: #b4bac4;
+  --m-foot-line: #14161a;
+  --m-strip-bg: transparent;
+  --m-strip-fg: #a9b0bb;
+  --m-blush-bg: #1c1f24;
+  --m-blush-fg: #dfe3e9;
+  --m-blush-line: #0f1114;
+  --m-dots-line: #14161a;
+
+  --tabs-bg: #17191d;
+  --tab-bg: #17191d;
+  --tab-fg: #b4bac4;
+  --tab-on-bg: #3d424b;
+  --tab-on-fg: #ffffff;
+  --tab-border: #0b0c0f;
+  --tag-bg: #353a42;
+  --tag-fg: #e7eaef;
+  --thumb-bg: #101216;
+  --thumb-fg: #ffa23a;
+  --thumb-border: 1px solid #000000;
+  --cell-bg: #101216;
+  --cell-line: #000000;
+  --cell-dim: #9ba3ae;
+  --cell-fg: #ffa23a;
+  --meter-on: #ffa23a;
+  --meter-off: #2a2e35;
+  --warning-bg: #33290b;
+  --warning-fg: #f8e6b0;
+  --warning-border: #8a6d1a;
+  --warning-head-bg: #f6c945;
+  --warning-head-fg: #231a00;
+  --documented-bg: #143422;
+  --documented-fg: #bdf0cf;
+  --best-bg: #ff9a3c;
+  --best-fg: #1c1206;
+}
+
+[data-theme="skeuomorphism"].dark [data-tone="rose"],
+[data-theme="skeuomorphism"].dark .tj-module[data-tone="rose"] {
+  --sk-lit: #a9b4ff;
+  --sk-lit-hot: #eef0ff;
+  --sk-lit-deep: #4f5be0;
+  --sk-lit-glow: rgba(120, 136, 255, 0.65);
+  --sk-lamp: #7d8aff;
+  --m-num-fg: #a9b4ff;
+  --m-link: #b3bcff;
+  --count-fg: #a9b4ff;
+  --thumb-fg: #a9b4ff;
+  --cell-fg: #a9b4ff;
+  --meter-on: #a9b4ff;
+}
+
+/* ---------- page: a matte desk with a soft light from above ---------- */
+
+[data-theme="skeuomorphism"] .tj-app {
+  background:
+    var(--sk-grain),
+    radial-gradient(120% 520px at 50% 0, var(--sk-desk-glow), transparent 100%),
+    var(--page-bg);
+}
+
+[data-theme="skeuomorphism"] .tj-main {
+  padding-block: 18px 40px;
+}
+
+[data-theme="skeuomorphism"] .tj-col {
+  gap: 14px;
+}
+
+[data-theme="skeuomorphism"] ::selection {
+  background: rgba(255, 154, 60, 0.38);
+}
+
+/* ---------- masthead: top panel of the unit, logo on an LED matrix ---------- */
+
+[data-theme="skeuomorphism"] .tj-masthead {
+  background: var(--sk-grain), linear-gradient(180deg, var(--sk-face-1), var(--sk-face-2));
+  box-shadow: inset 0 1px 0 var(--sk-hi);
+}
+
+[data-theme="skeuomorphism"] .tj-masthead-inner {
+  min-height: 62px;
+}
+
+[data-theme="skeuomorphism"] .tj-wordmark {
+  gap: 14px;
+}
+
+[data-theme="skeuomorphism"] .tj-mark {
+  box-sizing: content-box;
+  padding: 6px 7px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--sk-glass-1), var(--sk-glass-2));
+  box-shadow: var(--sk-glass-shadow);
+  shape-rendering: geometricPrecision;
+}
+
+[data-theme="skeuomorphism"] .tj-mark rect {
+  rx: 1px;
+}
+
+[data-theme="skeuomorphism"] .tj-mark-on {
+  filter: drop-shadow(0 0 1.5px var(--sk-lit-glow));
+}
+
+[data-theme="skeuomorphism"] .tj-wordmark-title {
+  font-stretch: expanded;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 0 var(--sk-lip);
+}
+
+[data-theme="skeuomorphism"] .tj-wordmark-sub,
+[data-theme="skeuomorphism"] .tj-masthead-note {
+  font-stretch: normal;
+  letter-spacing: 0.05em;
+}
+
+/* status lamps */
+[data-theme="skeuomorphism"] .tj-masthead-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+[data-theme="skeuomorphism"] .tj-masthead-note::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, var(--sk-lit-hot) 0 14%, var(--sk-lamp) 46%, var(--sk-lit-deep) 100%);
+  box-shadow: 0 0 0 1.5px var(--sk-bezel), 0 0 6px 1px var(--sk-lit-glow);
+}
+
+/* ---------- nav: a recessed channel of keys ---------- */
+
+[data-theme="skeuomorphism"] .tj-nav {
+  box-shadow: inset 0 3px 4px -2px var(--sk-shade), 0 1px 0 var(--sk-lip);
+}
+
+[data-theme="skeuomorphism"] .tj-nav-inner {
+  gap: 8px;
+  padding-block: 10px;
+}
+
+[data-theme="skeuomorphism"] .tj-nav-group,
+[data-theme="skeuomorphism"] .tj-prefs {
+  gap: 8px;
+}
+
+[data-theme="skeuomorphism"] .tj-nav-sep {
+  width: 2px;
+  height: 24px;
+  background: linear-gradient(90deg, var(--nav-sep) 50%, var(--sk-lip) 50%);
+}
+
+/* Keys: nav buttons, icon buttons, the back link, shadcn buttons, the theme select. */
+[data-theme="skeuomorphism"] .tj-nav-btn,
+[data-theme="skeuomorphism"] .tj-icon-btn,
+[data-theme="skeuomorphism"] .tj-back,
+[data-theme="skeuomorphism"] .tj-select,
+[data-theme="skeuomorphism"] [data-slot="button"] {
+  border: 1px solid var(--btn-border);
+  background: linear-gradient(180deg, var(--sk-key-1), var(--sk-key-2));
+  color: var(--btn-fg);
+  box-shadow: var(--sk-key-shadow);
+}
+
+[data-theme="skeuomorphism"] .tj-nav-btn:hover,
+[data-theme="skeuomorphism"] .tj-icon-btn:hover,
+[data-theme="skeuomorphism"] .tj-back:hover,
+[data-theme="skeuomorphism"] .tj-select:hover,
+[data-theme="skeuomorphism"] [data-slot="button"]:hover {
+  filter: none;
+  background: linear-gradient(180deg, var(--sk-key-hover-1), var(--sk-key-hover-2));
+}
+
+[data-theme="skeuomorphism"] .tj-nav-btn:active,
+[data-theme="skeuomorphism"] .tj-icon-btn:active,
+[data-theme="skeuomorphism"] .tj-back:active,
+[data-theme="skeuomorphism"] [data-slot="button"]:active:not(:disabled) {
+  background: linear-gradient(180deg, var(--sk-key-down-1), var(--sk-key-down-2));
+  box-shadow: var(--sk-key-down-shadow);
+  transform: translateY(1px);
+}
+
+[data-theme="skeuomorphism"] .tj-nav-btn {
+  align-items: center;
+  border-radius: var(--radius);
+}
+
+[data-theme="skeuomorphism"] .tj-nav-btn > span:last-child {
+  padding: 0 12px 0 0;
+}
+
+/* legend window: a pixel glyph behind glass, dark when off and lit when on */
+[data-theme="skeuomorphism"] .tj-nav-ico {
+  width: 20px;
+  height: 20px;
+  margin: 0 8px 0 5px;
+  border: 0;
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--sk-glass-1), var(--sk-glass-2));
+  box-shadow: var(--sk-glass-shadow);
+  color: var(--sk-legend-off);
+}
+
+[data-theme="skeuomorphism"] .tj-nav-ico svg {
+  width: 14px;
+  height: 14px;
+}
+
+[data-theme="skeuomorphism"] .tj-nav-btn[aria-current="page"],
+[data-theme="skeuomorphism"] .tj-nav-btn[aria-pressed="true"] {
+  border-color: var(--btn-on-border);
+  background: linear-gradient(180deg, var(--sk-key-down-1), var(--sk-key-down-2));
+  color: var(--btn-on-fg);
+  box-shadow: var(--sk-key-down-shadow);
+}
+
+[data-theme="skeuomorphism"] .tj-nav-btn[aria-current="page"] .tj-nav-ico,
+[data-theme="skeuomorphism"] .tj-nav-btn[aria-pressed="true"] .tj-nav-ico {
+  border: 0;
+  background: linear-gradient(180deg, var(--sk-glass-1), var(--sk-glass-2));
+  color: var(--sk-lit);
+}
+
+[data-theme="skeuomorphism"] .tj-nav-btn[aria-current="page"] .tj-nav-ico svg,
+[data-theme="skeuomorphism"] .tj-nav-btn[aria-pressed="true"] .tj-nav-ico svg {
+  filter: drop-shadow(0 0 3px var(--sk-lit-glow));
+}
+
+[data-theme="skeuomorphism"] .tj-theme {
+  gap: 10px;
+}
+
+[data-theme="skeuomorphism"] .tj-theme-field {
+  position: relative;
+  display: inline-flex;
+  color: var(--btn-fg);
+}
+
+[data-theme="skeuomorphism"] .tj-theme-field::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+[data-theme="skeuomorphism"] .tj-select {
+  appearance: none;
+  padding: 0 30px 0 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+[data-theme="skeuomorphism"] .tj-subbar {
+  min-height: 28px;
+  border-top: 1px solid var(--nav-sep);
+  box-shadow: inset 0 1px 0 var(--sk-lip);
+}
+
+[data-theme="skeuomorphism"] .tj-back {
+  min-height: var(--btn-h);
+  padding: 0 12px 0 10px;
+  border-radius: var(--radius);
+  font: var(--label-font);
+  text-transform: var(--label-transform);
+  letter-spacing: var(--label-tracking);
+}
+
+[data-theme="skeuomorphism"] .tj-back:hover {
+  text-decoration: none;
+}
+
+[data-theme="skeuomorphism"] .tj-back svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- band: engraved in the desk, count on a readout ---------- */
+
+[data-theme="skeuomorphism"] .tj-band {
+  padding: 0 4px;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 0 var(--sk-lip);
+}
+
+[data-theme="skeuomorphism"] .tj-band-count,
+[data-theme="skeuomorphism"] .tj-module-num,
+[data-theme="skeuomorphism"] .tj-source-num,
+[data-theme="skeuomorphism"] .tj-value-main {
+  background: linear-gradient(180deg, var(--sk-glass-1), var(--sk-glass-2));
+  box-shadow: var(--sk-glass-shadow);
+  font-family: var(--tj-mono);
+  font-stretch: normal;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 7px var(--sk-lit-glow);
+}
+
+[data-theme="skeuomorphism"] .tj-band-count {
+  margin-left: 4px;
+  padding: 3px 10px 2px;
+  border-radius: 7px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- module: a moulded faceplate ---------- */
+
+[data-theme="skeuomorphism"] .tj-module {
+  background: var(--sk-grain), linear-gradient(180deg, var(--sk-face-1), var(--sk-face-2));
+  box-shadow: inset 0 1px 0 var(--m-frame), inset 0 -1px 0 var(--m-frame-in), var(--m-shadow);
+}
+
+[data-theme="skeuomorphism"] .tj-module-head,
+[data-theme="skeuomorphism"] [data-slot="dialog-title"] {
+  padding-right: 14px;
+  border-top: 0;
+  border-radius: calc(var(--m-radius) - 1px) calc(var(--m-radius) - 1px) 0 0;
+  background: none;
+  box-shadow: 0 1px 0 var(--sk-lip);
+}
+
+/* power lamp in place of the pixel icon */
+[data-theme="skeuomorphism"] .tj-module-head::before,
+[data-theme="skeuomorphism"] [data-slot="dialog-title"]::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 0 11px 0 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, var(--sk-lit-hot) 0 14%, var(--sk-lamp) 46%, var(--sk-lit-deep) 100%);
+  box-shadow: 0 0 0 1.5px var(--sk-bezel), 0 0 7px 1px var(--sk-lit-glow);
+}
+
+[data-theme="skeuomorphism"] .tj-module-head > .tj-module-title:first-child {
+  padding-left: 0;
+}
+
+/* a closed drawer: lamp off, no groove under the title */
+[data-theme="skeuomorphism"] .tj-details:not([open]) > .tj-module-head {
+  border-bottom-color: transparent;
+  border-radius: calc(var(--m-radius) - 1px);
+  box-shadow: none;
+}
+
+[data-theme="skeuomorphism"] .tj-details:not([open]) > .tj-module-head::before {
+  background: radial-gradient(circle at 38% 32%, var(--sk-led-off-1), var(--sk-led-off-2) 70%);
+  box-shadow: 0 0 0 1.5px var(--sk-bezel);
+}
+
+[data-theme="skeuomorphism"] .tj-details > summary:hover .tj-module-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+[data-theme="skeuomorphism"] .tj-module-num {
+  margin-right: 10px;
+  padding: 2px 7px 1px;
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  vertical-align: middle;
+}
+
+[data-theme="skeuomorphism"] .tj-module-body {
+  gap: 10px;
+}
+
+[data-theme="skeuomorphism"] .tj-module-body-flush {
+  gap: 0;
+}
+
+[data-theme="skeuomorphism"] .tj-module-foot {
+  gap: 8px;
+  padding: 7px 10px 7px 14px;
+  border-radius: 0 0 calc(var(--m-radius) - 1px) calc(var(--m-radius) - 1px);
+  box-shadow: inset 0 3px 4px -3px var(--sk-shade);
+  font-stretch: normal;
+}
+
+/* strips: an engraved legend with a groove running to the edge */
+[data-theme="skeuomorphism"] .tj-strip {
+  gap: 10px;
+  padding: 0;
+}
+
+[data-theme="skeuomorphism"] .tj-strip > span:first-child {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+[data-theme="skeuomorphism"] .tj-strip > span:first-child::after {
+  content: "";
+  flex: 1;
+  min-width: 12px;
+  height: 1px;
+  background: var(--m-dots-line);
+  box-shadow: 0 1px 0 var(--sk-lip);
+}
+
+[data-theme="skeuomorphism"] .tj-blush,
+[data-theme="skeuomorphism"] .tj-plate {
+  border-radius: 10px;
+  box-shadow: var(--sk-well-shadow);
+}
+
+[data-theme="skeuomorphism"] .tj-blush {
+  padding: 6px 12px 10px;
+}
+
+[data-theme="skeuomorphism"] .tj-excerpt {
+  margin: 4px 0 0;
+}
+
+[data-theme="skeuomorphism"] .tj-plate {
+  padding: 12px;
+  border-color: var(--m-blush-line);
+}
+
+[data-theme="skeuomorphism"] .tj-plate-controls,
+[data-theme="skeuomorphism"] .tj-plate-why,
+[data-theme="skeuomorphism"] .tj-divider {
+  border-top: 1px solid var(--m-dots-line);
+  box-shadow: inset 0 1px 0 var(--sk-lip);
+}
+
+[data-theme="skeuomorphism"] .tj-plate-controls,
+[data-theme="skeuomorphism"] .tj-plate-why {
+  padding-top: 10px;
+}
+
+[data-theme="skeuomorphism"] .tj-divider {
+  gap: 10px;
+  padding-top: 12px;
+}
+
+/* setting cells: one small readout each */
+[data-theme="skeuomorphism"] .tj-cells {
+  gap: 6px;
+  margin-top: 8px;
+}
+
+[data-theme="skeuomorphism"] .tj-cells li {
+  gap: 8px;
+  min-height: 26px;
+  padding: 0 9px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--sk-glass-1), var(--sk-glass-2));
+  box-shadow: var(--sk-glass-shadow);
+}
+
+[data-theme="skeuomorphism"] .tj-cell-name {
+  font-stretch: normal;
+}
+
+[data-theme="skeuomorphism"] .tj-cell-value {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 7px var(--sk-lit-glow);
+}
+
+[data-theme="skeuomorphism"] .tj-tag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  box-shadow: var(--sk-well-shadow);
+  font-stretch: normal;
+}
+
+/* LED bar graph */
+[data-theme="skeuomorphism"] .tj-meter {
+  gap: 2px;
+  padding: 3px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--sk-glass-1), var(--sk-glass-2));
+  box-shadow: var(--sk-glass-shadow);
+}
+
+[data-theme="skeuomorphism"] .tj-meter i {
+  width: 4px;
+  height: 10px;
+  border-radius: 1px;
+}
+
+[data-theme="skeuomorphism"] .tj-meter i[data-on] {
+  background: linear-gradient(180deg, var(--sk-lit-hot), var(--meter-on) 45%);
+  box-shadow: 0 0 5px var(--sk-lit-glow);
+}
+
+[data-theme="skeuomorphism"] .tj-meter-text,
+[data-theme="skeuomorphism"] .tj-foot-text {
+  font-stretch: normal;
+}
+
+/* ---------- entry ---------- */
+
+[data-theme="skeuomorphism"] .tj-entry-link {
+  gap: 14px;
+  border-radius: 10px;
+}
+
+[data-theme="skeuomorphism"] .tj-thumb,
+[data-theme="skeuomorphism"] .tj-cover-frame {
+  border-radius: 11px;
+  background: linear-gradient(180deg, var(--sk-glass-1), var(--sk-glass-2));
+  box-shadow: var(--sk-glass-shadow);
+}
+
+[data-theme="skeuomorphism"] .tj-thumb img,
+[data-theme="skeuomorphism"] .tj-cover-frame img {
+  border-radius: 7px;
+}
+
+[data-theme="skeuomorphism"] .tj-initials {
+  font: 600 20px/1 var(--tj-mono);
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 8px var(--sk-lit-glow);
+}
+
+[data-theme="skeuomorphism"] .tj-entry-title {
+  color: var(--m-body-fg);
+  font: 650 17px/22px var(--tj-sans);
+  letter-spacing: -0.005em;
+}
+
+[data-theme="skeuomorphism"] .tj-entry-go {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--btn-border);
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--sk-key-1), var(--sk-key-2));
+  color: var(--btn-fg);
+  box-shadow: var(--sk-key-shadow);
+}
+
+[data-theme="skeuomorphism"] .tj-entry-go svg {
+  width: 14px;
+  height: 14px;
+}
+
+[data-theme="skeuomorphism"] .tj-entry-link:hover .tj-entry-go,
+[data-theme="skeuomorphism"] .tj-entry-link:focus-visible .tj-entry-go {
+  border-color: var(--sk-bezel);
+  background: linear-gradient(180deg, var(--sk-glass-1), var(--sk-glass-2));
+  color: var(--sk-lit);
+  box-shadow: var(--sk-glass-shadow);
+}
+
+[data-theme="skeuomorphism"] .tj-icon-btn {
+  border-radius: 7px;
+}
+
+[data-theme="skeuomorphism"] .tj-icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+[data-theme="skeuomorphism"] .tj-index-list {
+  gap: 14px;
+}
+
+/* ---------- finder ---------- */
+
+[data-theme="skeuomorphism"] .tj-finder {
+  gap: 14px;
+}
+
+[data-theme="skeuomorphism"] .tj-label {
+  gap: 5px;
+  font-stretch: normal;
+}
+
+[data-theme="skeuomorphism"] .tj-field,
+[data-theme="skeuomorphism"] .context-editor {
+  border-radius: var(--radius);
+  background: var(--field-bg);
+  box-shadow: var(--sk-well-shadow);
+}
+
+[data-theme="skeuomorphism"] .tj-field {
+  padding: 0 11px;
+}
+
+[data-theme="skeuomorphism"] .tj-error {
+  border-radius: var(--radius);
+}
+
+/* ---------- sheet ---------- */
+
+[data-theme="skeuomorphism"] .tj-cover-frame {
+  max-width: none;
+}
+
+[data-theme="skeuomorphism"] .tj-cover-empty {
+  text-shadow: 0 0 8px var(--sk-lit-glow);
+}
+
+[data-theme="skeuomorphism"] .tj-documented {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-stretch: normal;
+}
+
+[data-theme="skeuomorphism"] .tj-facts {
+  gap: 12px 18px;
+}
+
+[data-theme="skeuomorphism"] .tj-warning {
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* tabs: a selector switch. Keys sit in a recessed track, the chosen one is raised and its lamp is lit. */
+[data-theme="skeuomorphism"] .tj-tabs {
+  justify-content: flex-start;
+  align-self: flex-start;
+  gap: 3px;
+  width: fit-content;
+  max-width: calc(100% - var(--m-pad) * 2);
+  margin: var(--m-pad) var(--m-pad) 0;
+  padding: 3px;
+  border: 1px solid var(--tab-border);
+  border-radius: 12px;
+  box-shadow: var(--sk-well-shadow);
+}
+
+[data-theme="skeuomorphism"] .tj-canvas-tabs .tj-tabs {
+  max-width: 100%;
+  margin: 0;
+}
+
+[data-theme="skeuomorphism"] .tj-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 12px 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+}
+
+[data-theme="skeuomorphism"] .tj-tab::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, var(--sk-led-off-1), var(--sk-led-off-2) 70%);
+  box-shadow: 0 0 0 1.5px var(--sk-bezel);
+}
+
+[data-theme="skeuomorphism"] .tj-tab:not([data-active]):not([data-selected]):hover {
+  background: color-mix(in srgb, var(--tab-on-bg) 45%, transparent);
+  color: var(--tab-on-fg);
+}
+
+[data-theme="skeuomorphism"] .tj-tab[data-active],
+[data-theme="skeuomorphism"] .tj-tab[data-selected] {
+  border-color: var(--tab-border);
+  background: linear-gradient(180deg, var(--sk-key-1), var(--sk-key-2));
+  box-shadow: var(--sk-key-shadow);
+}
+
+[data-theme="skeuomorphism"] .tj-tab[data-active]::before,
+[data-theme="skeuomorphism"] .tj-tab[data-selected]::before {
+  background: radial-gradient(circle at 38% 32%, var(--sk-lit-hot) 0 14%, var(--sk-lamp) 46%, var(--sk-lit-deep) 100%);
+  box-shadow: 0 0 0 1.5px var(--sk-bezel), 0 0 6px 1px var(--sk-lit-glow);
+}
+
+[data-theme="skeuomorphism"] .tj-tab:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+[data-theme="skeuomorphism"] .tj-best {
+  margin-left: 0;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-stretch: normal;
+}
+
+/* ---------- knobs: the app's own glyphs. Bass plate and GarageBand panel are left alone. ---------- */
+
+[data-theme="skeuomorphism"] .tj-knobs {
+  gap: 16px 32px;
+}
+
+[data-theme="skeuomorphism"] .tj-knobs li {
+  gap: 14px;
+}
+
+/* Range glyph (KnobGlyph): 40-unit viewBox at 76px, cap radius 11 units = 20.9px. */
+[data-theme="skeuomorphism"] .tj-knobs li > svg {
+  overflow: visible;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle 15px at 50% calc(50% - 6px), var(--sk-cap-1), transparent 100%),
+    radial-gradient(circle 21px at 50% 50%, var(--sk-cap-2) 0 20.4px, transparent 21px),
+    radial-gradient(circle 31px at 50% calc(50% + 5px), var(--sk-cap-shadow) 62%, transparent 100%);
+}
+
+[data-theme="skeuomorphism"] .tj-knobs li > svg circle {
+  fill: transparent;
+  stroke: var(--sk-cap-edge);
+  stroke-width: 0.6;
+}
+
+[data-theme="skeuomorphism"] .tj-knobs li > svg path:first-of-type {
+  stroke: var(--sk-track);
+}
+
+[data-theme="skeuomorphism"] .tj-knobs li > svg path:nth-of-type(2) {
+  stroke: var(--sk-arc);
+  filter: drop-shadow(0 0 1.4px var(--sk-arc-glow));
+}
+
+[data-theme="skeuomorphism"] .tj-knobs li > svg line {
+  stroke: var(--sk-pointer);
+  stroke-width: 1.7;
+}
+
+/* Dial (KnobSlider): outer plate > tick ring, pointer wrapper, cap. Selectors follow that order. */
+[data-theme="skeuomorphism"] .tj-knobs .touch-none > div {
+  background: var(--muted);
+  box-shadow: var(--sk-well-shadow);
+}
+
+[data-theme="skeuomorphism"] .tj-knobs .touch-none > div > svg {
+  color: var(--muted-foreground);
+}
+
+/* The stock pointer is a 4px triangle that hides under the cap. Swap it for a lit index bar on the tick ring. */
+[data-theme="skeuomorphism"] .tj-knobs .touch-none > div > div:first-of-type > div {
+  border-bottom-color: transparent;
+}
+
+[data-theme="skeuomorphism"] .tj-knobs .touch-none > div > div:first-of-type::before {
+  content: "";
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  width: 3px;
+  height: 11%;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--sk-arc);
+  box-shadow: 0 0 5px 1px var(--sk-arc-glow);
+}
+
+[data-theme="skeuomorphism"] .tj-knobs .touch-none > div > div:last-of-type {
+  background: radial-gradient(circle at 50% 28%, var(--sk-cap-1), var(--sk-cap-2) 70%);
+  box-shadow: 0 0 0 1px var(--sk-cap-edge), 0 5px 8px -1px var(--sk-cap-shadow);
+}
+
+[data-theme="skeuomorphism"] .tj-knobs .touch-none > div > div:last-of-type > div:first-child {
+  border-color: transparent;
+}
+
+[data-theme="skeuomorphism"] .tj-knobs .touch-none > div > div:last-of-type > div:last-child {
+  color: var(--foreground);
+  font-family: var(--tj-mono);
+}
+
+[data-theme="skeuomorphism"] .tj-knob-name {
+  font-stretch: normal;
+}
+
+[data-theme="skeuomorphism"] .tj-value {
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 4px;
+}
+
+[data-theme="skeuomorphism"] .tj-value-main {
+  display: inline-block;
+  padding: 3px 10px 2px;
+  border-radius: 6px;
+  color: var(--cell-fg);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- sources ---------- */
+
+[data-theme="skeuomorphism"] .tj-sources li {
+  gap: 10px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--m-dots-line);
+  box-shadow: 0 1px 0 var(--sk-lip);
+}
+
+[data-theme="skeuomorphism"] .tj-sources li:last-child {
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+[data-theme="skeuomorphism"] .tj-source-num {
+  min-width: 0;
+  padding: 1px 6px 0;
+  border-radius: 5px;
+  color: var(--cell-fg);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+[data-theme="skeuomorphism"] .tj-footer {
+  padding: 12px 0;
+  border-top: 1px solid var(--nav-sep);
+  box-shadow: inset 0 1px 0 var(--sk-lip);
+}
+
+/* ---------- shadcn buttons ---------- */
+
+[data-theme="skeuomorphism"] [data-slot="button"] {
+  gap: 7px;
+  min-height: var(--btn-h);
+  height: auto;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  font: var(--label-font);
+  font-stretch: normal;
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+}
+
+[data-theme="skeuomorphism"] [data-slot="button"] svg[viewBox="0 0 7 7"] {
+  width: 14px;
+  height: 14px;
+}
+
+[data-theme="skeuomorphism"] [data-slot="button"][data-variant="destructive"] {
+  color: var(--destructive);
+}
+
+/* Find tone: the one backlit key on the unit */
+[data-theme="skeuomorphism"] [data-slot="button"][data-primary] {
+  border-color: var(--btn-active-border);
+  background: linear-gradient(180deg, #ffab52, var(--btn-active-bg));
+  color: var(--btn-active-fg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px var(--sk-shade), 0 0 14px var(--sk-arc-glow);
+}
+
+[data-theme="skeuomorphism"] [data-slot="button"][data-primary]:hover {
+  background: linear-gradient(180deg, #ffb96b, #ff9a3c);
+}
+
+[data-theme="skeuomorphism"] [data-slot="button"][data-primary]:active:not(:disabled) {
+  background: linear-gradient(180deg, #e87a12, #f58a1f);
+  box-shadow: inset 0 1px 3px rgba(60, 24, 0, 0.5);
+}
+
+[data-theme="skeuomorphism"] [data-slot="button"]:disabled {
+  opacity: 0.55;
+}
+
+/* ---------- dialog as a module ---------- */
+
+[data-theme="skeuomorphism"] [data-slot="dialog-overlay"] {
+  background: rgba(10, 12, 16, 0.5);
+}
+
+[data-theme="skeuomorphism"] [data-slot="dialog-content"] {
+  gap: 12px;
+  padding: 0 0 14px;
+  border: 1px solid var(--m-border);
+  border-radius: 16px;
+  background: var(--sk-grain), linear-gradient(180deg, var(--sk-face-1), var(--sk-face-2));
+  color: var(--m-body-fg);
+  box-shadow: inset 0 1px 0 var(--m-frame), 0 2px 6px rgba(0, 0, 0, 0.25), 0 28px 60px -14px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="skeuomorphism"] [data-slot="dialog-content"] > * {
+  margin-inline: 14px;
+}
+
+[data-theme="skeuomorphism"] [data-slot="dialog-header"] {
+  gap: 10px;
+  margin: 0;
+}
+
+[data-theme="skeuomorphism"] [data-slot="dialog-title"] {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-right: 48px;
+  border-bottom: 1px solid var(--m-head-line);
+  border-radius: 15px 15px 0 0;
+  color: var(--m-head-fg);
+  font: var(--label-font);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+}
+
+[data-theme="skeuomorphism"] [data-slot="dialog-description"] {
+  padding: 0 15px;
+  font-size: var(--meta-size);
+}
+
+[data-theme="skeuomorphism"] [data-slot="dialog-close"] {
+  top: 9px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  min-height: 26px;
+  padding: 0;
+  border-radius: 8px;
+}
+
+/* ---------- motion: a key travels 1px. Off for people who ask for less motion. ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme="skeuomorphism"] .tj-nav-btn,
+  [data-theme="skeuomorphism"] .tj-icon-btn,
+  [data-theme="skeuomorphism"] .tj-back,
+  [data-theme="skeuomorphism"] [data-slot="button"] {
+    transition: transform 60ms ease-out, box-shadow 80ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="skeuomorphism"] .tj-nav-btn:active,
+  [data-theme="skeuomorphism"] .tj-icon-btn:active,
+  [data-theme="skeuomorphism"] .tj-back:active,
+  [data-theme="skeuomorphism"] [data-slot="button"]:active:not(:disabled) {
+    transform: none;
+  }
+}

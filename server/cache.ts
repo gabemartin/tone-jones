@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { CacheEntry, SongImage, ToneRequest, ToneResult } from "../shared/types.js";
+import { imageDimensions } from "./uploads.js";
 
 const CACHE_DIR = path.resolve(".cache/tones");
 const FIXTURE_DIR = path.resolve("fixtures");
@@ -16,9 +17,20 @@ export function cacheKey({ song, artist, gear }: ToneRequest) {
 
 const file = (key: string) => path.join(CACHE_DIR, `${key}.json`);
 
+/** Fill width/height from the stored file and write them back so the next read is free. */
+async function withImageSize(entry: CacheEntry): Promise<CacheEntry> {
+  const image = entry.image;
+  if (!image?.src || (image.width && image.height)) return entry;
+  const size = await imageDimensions(image.src);
+  if (!size || !/^[a-z0-9-]+$/.test(entry.key)) return entry;
+  const next: CacheEntry = { ...entry, image: { ...image, ...size } };
+  await writeFile(file(entry.key), JSON.stringify(next, null, 2));
+  return next;
+}
+
 export async function getCached(req: ToneRequest): Promise<CacheEntry | null> {
   try {
-    return JSON.parse(await readFile(file(cacheKey(req)), "utf8"));
+    return withImageSize(JSON.parse(await readFile(file(cacheKey(req)), "utf8")));
   } catch {
     return null;
   }
@@ -36,7 +48,7 @@ export async function putCached(request: ToneRequest, result: ToneResult): Promi
   };
   await mkdir(CACHE_DIR, { recursive: true });
   await writeFile(file(entry.key), JSON.stringify(entry, null, 2));
-  return entry;
+  return withImageSize(entry);
 }
 
 /** Merge a patch into one cached tone. Pass `image: undefined` to clear a featured image. */
@@ -46,7 +58,7 @@ export async function updateCached(key: string, patch: { image?: SongImage }): P
   if (!raw) return null;
   const entry = { ...(JSON.parse(raw) as CacheEntry), ...patch };
   await writeFile(file(key), JSON.stringify(entry, null, 2));
-  return JSON.parse(await readFile(file(key), "utf8")) as CacheEntry;
+  return withImageSize(JSON.parse(await readFile(file(key), "utf8")) as CacheEntry);
 }
 
 export async function listCached(): Promise<CacheEntry[]> {
@@ -54,7 +66,9 @@ export async function listCached(): Promise<CacheEntry[]> {
   const entries = await Promise.all(
     names.filter((n) => n.endsWith(".json")).map((n) => readFile(path.join(CACHE_DIR, n), "utf8").then(JSON.parse)),
   );
-  return entries.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  return Promise.all(entries.map((entry) => withImageSize(entry as CacheEntry))).then((hydrated) =>
+    hydrated.sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+  );
 }
 
 export async function deleteCached(key: string) {

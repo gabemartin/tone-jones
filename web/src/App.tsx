@@ -397,7 +397,7 @@ function SongPage({
           <figure className="tj-cover">
             <div className="tj-cover-frame">
               {entry.image ? (
-                <img src={entry.image.src} alt="" />
+                <img src={entry.image.src} alt="" width={entry.image.width} height={entry.image.height} />
               ) : (
                 <button type="button" className="tj-cover-empty" onClick={() => onPickImage(entry)}>
                   <PixelIcon name="image" size={14} />
