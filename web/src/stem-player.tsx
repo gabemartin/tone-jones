@@ -1,7 +1,7 @@
 /**
  * Prototype page for the stem player, at /stem-player.html.
- * Song audio never ships with the site: in `npm run dev` it plays the stems in web/public/stems/
- * (which git ignores), and anywhere you can pick your own isolated part and backing track.
+ * Songs come from shared/stems.ts (audio in web/public/stems/); you can also pick your own
+ * isolated part and backing track from your computer.
  */
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -9,15 +9,15 @@ import { Module } from "./components/Module";
 import { StemPlayer, type StemTrack } from "./components/StemPlayer";
 import { PART_IDS, PARTS, type Part } from "../../shared/parts";
 import { STATIC } from "./mode";
+import { stemSongsFor } from "../../shared/stems";
 import "./styles.css";
 
 type Song = { title: string; part: Part; isolated: StemTrack; backing: StemTrack };
 
-const DEV_DIR = "/stems/david-bowie--suffragette-city";
-/** Local stems for development; never deployed. */
-const DEV_SONG: Song | null = STATIC
-  ? null
-  : { title: "David Bowie · Suffragette City", part: "bass", isolated: { src: `${DEV_DIR}/bass.mp3` }, backing: { src: `${DEV_DIR}/backing.mp3` } };
+const songs: Song[] = stemSongsFor(STATIC).map((s) => {
+  const dir = `${import.meta.env.BASE_URL}stems/${s.id}`;
+  return { title: s.title, part: s.part, isolated: { src: `${dir}/${s.isolated}` }, backing: { src: `${dir}/${s.backing}` } };
+});
 
 /** A part choice and two file inputs; builds a Song from local files. */
 function StemPicker({ onPick }: { onPick: (song: Song) => void }) {
@@ -55,7 +55,7 @@ function StemPicker({ onPick }: { onPick: (song: Song) => void }) {
 }
 
 function StemPlayerPage() {
-  const [song, setSong] = useState<Song | null>(DEV_SONG);
+  const [song, setSong] = useState<Song | null>(songs[0] ?? null);
   return (
     <main className="mx-auto flex max-w-2xl flex-col gap-4 p-6">
       <a className="text-sm text-muted-foreground" href={import.meta.env.BASE_URL}>← Tone Jones</a>

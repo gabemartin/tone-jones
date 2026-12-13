@@ -1,11 +1,22 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "node:path";
+import { rm } from "node:fs/promises";
+import { STEM_SONGS } from "./shared/stems";
+
+/** Leave unpublished songs' audio out of the build (see shared/stems.ts). */
+const dropUnpublishedStems = (): Plugin => ({
+  name: "drop-unpublished-stems",
+  apply: "build",
+  async closeBundle() {
+    for (const s of STEM_SONGS.filter((s) => !s.published)) await rm(path.resolve(__dirname, "dist/stems", s.id), { recursive: true, force: true });
+  },
+});
 
 export default defineConfig({
   root: "web",
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), dropUnpublishedStems()],
   resolve: { alias: { "@": path.resolve(__dirname, "web/src") } },
   server: { port: 5173, proxy: { "/api": "http://localhost:8787" } },
   build: {
