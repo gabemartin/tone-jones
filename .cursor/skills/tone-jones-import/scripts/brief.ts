@@ -63,7 +63,7 @@ for (const block of await (await import("../../../../server/context.ts")).contex
     out.push(`(image: read ${path.relative(process.cwd(), file)})`);
   }
 }
-if (hit) out.push(spec.anchor(hit.result, part));
+if (hit) out.push(spec.anchor(hit.result, part, hit.library));
 
 const tool = spec.submitTool(part);
 out.push(

@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { CacheEntry, SongImage, ToneRequest, ToneResult } from "../shared/types.js";
+import type { CacheEntry, SongImage, Source, ToneRequest, ToneResult } from "../shared/types.js";
+import { mergeSources } from "./stabilize.js";
 import { imageDimensions } from "./uploads.js";
 import { familyOf, partOf } from "../shared/parts.js";
 
@@ -52,7 +53,8 @@ export async function getCached(req: ToneRequest): Promise<CacheEntry | null> {
   }
 }
 
-export async function putCached(request: ToneRequest, result: ToneResult): Promise<CacheEntry> {
+/** `found`: every source the lookup saw (search results included), added to the saved library. */
+export async function putCached(request: ToneRequest, result: ToneResult, found: Source[] = []): Promise<CacheEntry> {
   const key = cacheKey(request);
   const prev = await readFile(file(key), "utf8").then((raw) => JSON.parse(raw) as CacheEntry).catch(() => null);
   const entry: CacheEntry = {
@@ -61,6 +63,7 @@ export async function putCached(request: ToneRequest, result: ToneResult): Promi
     request,
     result,
     ...(prev?.image ? { image: prev.image } : {}),
+    library: mergeSources(prev?.library, prev?.result.sources, result.sources, found),
   };
   await mkdir(CACHE_DIR, { recursive: true });
   await writeFile(file(entry.key), JSON.stringify(entry, null, 2));

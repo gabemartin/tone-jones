@@ -415,6 +415,7 @@ function SongPage({
       </div>
       <ToneCard
         tone={entry.result}
+        library={entry.library}
         number={number}
         showWhy={prefs.showWhy}
         knobStyle={prefs.knobStyle}

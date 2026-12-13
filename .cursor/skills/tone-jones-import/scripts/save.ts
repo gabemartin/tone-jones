@@ -10,7 +10,7 @@
 import { stat } from "node:fs/promises";
 import path from "node:path";
 import type { ToneResult } from "../../../../shared/types.ts";
-import { cache, draftPaths, readJson, validate, type DraftRequest } from "./lib.ts";
+import { cache, draftPaths, parts, readJson, stabilizer, validate, type DraftRequest } from "./lib.ts";
 
 const args = process.argv.slice(2);
 const report = (label: string, { errors, warnings }: { errors: string[]; warnings: string[] }) => {
@@ -56,6 +56,17 @@ report(key, v);
 if (v.errors.length) process.exit(1);
 if (args.includes("--dry-run")) process.exit(0);
 
-const entry = await cache.putCached(request, result);
+// Same as the Refresh button: settings only change where the new answer cites a source.
+let toSave = result;
+if (kind === "refresh") {
+  const prev = await cache.getCached(request);
+  if (prev) {
+    const { result: merged, changed } = stabilizer.stabilize(prev.result, result, parts.partOf(request));
+    toSave = merged;
+    console.log(changed.length ? `REFRESH: changed with a source: ${changed.join("; ")}` : "REFRESH: no sourced changes; kept the previous settings");
+  }
+}
+
+const entry = await cache.putCached(request, toSave);
 console.log(`SAVED (${kind}): .cache/tones/${entry.key}.json${entry.image ? " (kept existing image)" : ""}`);
 console.log(`Open: http://localhost:5173/#/song/${entry.key}`);

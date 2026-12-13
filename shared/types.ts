@@ -191,4 +191,9 @@ export interface CacheEntry {
   request: ToneRequest;
   result: ToneResult;
   image?: SongImage;
+  /**
+   * Every source any lookup of this song has found, cited or not. Each save keeps the old list and
+   * adds what's new, and Refresh hands it to the model so it builds on it instead of starting over.
+   */
+  library?: Source[];
 }

@@ -21,6 +21,7 @@ const { toGearProfile } = await load<typeof import("../../../../shared/gear.ts")
 const { loadGear } = await load<typeof import("../../../../server/gear-store.ts")>("server/gear-store.ts");
 /** The gear saved in My gear (.cache/gear.json), or the defaults: what the home page sends. */
 export const CURRENT_GEAR = toGearProfile(await loadGear());
+export const stabilizer = await load<typeof import("../../../../server/stabilize.ts")>("server/stabilize.ts");
 
 export const DRAFTS = path.join(ROOT, ".cache/drafts");
 export const draftPaths = (key: string) => ({
