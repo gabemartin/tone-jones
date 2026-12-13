@@ -15,6 +15,7 @@ const load = <T>(rel: string): Promise<T> => import(pathToFileURL(path.join(ROOT
 
 export const spec = await load<typeof import("../../../../server/tone-spec.ts")>("server/tone-spec.ts");
 export const cache = await load<typeof import("../../../../server/cache.ts")>("server/cache.ts");
+export const stabilizer = await load<typeof import("../../../../server/stabilize.ts")>("server/stabilize.ts");
 export const basses = await load<typeof import("../../../../shared/basses.ts")>("shared/basses.ts");
 export const { DEFAULT_GEAR } = await load<typeof import("../../../../web/src/gear.ts")>("web/src/gear.ts");
 

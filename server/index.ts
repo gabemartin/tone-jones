@@ -5,6 +5,7 @@ import type { ToneRequest, ToneResult } from "../shared/types.js";
 import { deleteCached, getCached, listCached, putCached, seedFromFixtures, updateCached } from "./cache.js";
 import { contextBlocks } from "./context.js";
 import { searchImages } from "./images.js";
+import { stabilize } from "./stabilize.js";
 import { anchor, complete, MAX_SEARCHES, prompt, SUBMIT_TOOL } from "./tone-spec.js";
 import { fetchImage, saveUpload, storeImage, UPLOAD_DIR } from "./uploads.js";
 
@@ -150,8 +151,15 @@ app.post("/api/tone", async (req, res) => {
       res.status(502).json({ error: "Model returned incomplete settings — try again", stop_reason });
       return;
     }
-    await putCached(body, result);
-    res.set("X-Cache", "MISS").json(result);
+    // Refresh keeps every setting the new answer doesn't cite a source for, so two refreshes agree.
+    let saved = result;
+    if (kind === "refresh" && hit) {
+      const { result: merged, changed } = stabilize(hit.result, result);
+      saved = merged;
+      console.log(`[refresh] "${body.song}": ${changed.length ? `changed with a source: ${changed.join("; ")}` : "no sourced changes, kept the previous settings"}`);
+    }
+    await putCached(body, saved);
+    res.set("X-Cache", "MISS").json(saved);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: err instanceof Error ? err.message : "Unknown error" });

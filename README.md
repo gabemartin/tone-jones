@@ -2,6 +2,8 @@
 
 Tone Jones looks up a bass tone for a song and fits it to your basses and amp, including GarageBand settings. Each knob is marked documented or inferred.
 
+**Refresh** keeps the saved answer as the baseline. A setting only changes when the new answer cites a source for it, so refreshing the same song twice gives the same bass and settings. The terminal prints a `[refresh]` line listing what changed and why.
+
 A fresh clone already includes 13 songs. They load on startup, with no API key.
 
 ## Requirements

@@ -36,6 +36,20 @@ function SourceTag({ n }: { n: number }) {
   );
 }
 
+/** Quiet marker for a setting no source states: a starting point, adjust by ear. */
+function InferredTag() {
+  return (
+    <span title="Inferred: no cited source states this. A starting point, adjust by ear." className="tj-inferred">
+      inferred
+    </span>
+  );
+}
+
+/** Every setting says where it came from: documented [n] or inferred. */
+function Provenance({ n }: { n?: number }) {
+  return n ? <SourceTag n={n} /> : <InferredTag />;
+}
+
 /** Tuning isn't researched: unsourced means assumed (usually standard), shown quietly. */
 function Tuning({ tuning, source }: { tuning?: string; source?: number }) {
   const label = tuning?.replace(/^unverified:\s*/i, "").trim();
@@ -62,7 +76,7 @@ function KnobRow({ rows, knobStyle, showWhy }: { rows: { parameter: string; valu
         <li key={r.parameter}>
           {r.knob && <KnobDial knob={r.knob} style={knobStyle} />}
           <div className="tj-knob-text">
-            <div className="tj-knob-name">{r.parameter}{r.source && <SourceTag n={r.source} />}</div>
+            <div className="tj-knob-name">{r.parameter}<Provenance n={r.source} /></div>
             <Value knob={r.knob} value={r.value} />
             {r.detail && <div className="tj-knob-detail">{r.detail}</div>}
             {showWhy && r.why && <div className="tj-knob-why">{r.why}</div>}
@@ -128,7 +142,7 @@ export function ToneCard({
               <span className="tj-meter-text">{p.documented} of {p.total} documented</span>
             </div>
             <p className="tj-note">
-              Settings marked <span className="tj-documented"><PixelIcon name="check" /> documented [n]</span> cite a source below. Everything else is inferred: a starting point to adjust by ear. Dimmed “—” controls have no setting.
+              Settings marked <span className="tj-documented"><PixelIcon name="check" /> documented [n]</span> cite a source below. Settings marked <span className="tj-inferred">inferred</span> (or a blue reading on the plates and amp) are a starting point to adjust by ear. Refresh only changes a setting when it finds a source for it. Dimmed “—” controls have no setting.
             </p>
           </Module>
         )}
@@ -174,7 +188,7 @@ export function ToneCard({
                 <dl className="tj-facts">
                   {setupItems.map(([label, value]) => (
                     <div key={label}>
-                      <dt>{label}{label === "Best bass" && setup.bestBassSource && <SourceTag n={setup.bestBassSource} />}</dt>
+                      <dt>{label}{label === "Best bass" && <Provenance n={setup.bestBassSource} />}</dt>
                       <dd className={value ? undefined : "tj-missing"}>{value || "Not returned"}</dd>
                     </div>
                   ))}
@@ -187,7 +201,7 @@ export function ToneCard({
             <dl className="tj-facts">
               {setupItems.map(([label, value]) => (
                 <div key={label}>
-                  <dt>{label}{label === "Best bass" && setup.bestBassSource && <SourceTag n={setup.bestBassSource} />}</dt>
+                  <dt>{label}{label === "Best bass" && <Provenance n={setup.bestBassSource} />}</dt>
                   <dd className={value ? undefined : "tj-missing"}>{value || "Not returned"}</dd>
                 </div>
               ))}
