@@ -6,3 +6,5 @@ dist
 .cache
 .DS_Store
 *.log
+# Song audio for the stem player, kept out of the repo
+web/public/stems/
