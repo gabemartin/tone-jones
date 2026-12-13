@@ -68,6 +68,7 @@
   --m-head-hi: transparent;
   --m-head-line: var(--border);
   --m-icon-display: inline-grid;
+  --m-head-pad: 8px;
   --m-icon-bg: transparent;
   --m-icon-line: var(--border);
   --m-num-bg: var(--foreground);
@@ -470,6 +471,9 @@
   display: flex;
   align-items: center;
   min-height: var(--m-head-h);
+  /* Inset for the title. A visible icon pulls itself back to the edge, so a title with no icon,
+     or with one the theme hides, still sits off the border. */
+  padding-left: var(--m-head-pad);
   padding-right: 8px;
   background: var(--m-head-bg);
   color: var(--m-head-fg);
@@ -485,7 +489,8 @@
   flex: none;
   width: var(--m-head-h);
   align-self: stretch;
-  margin-right: 8px;
+  margin-left: calc(-1 * var(--m-head-pad));
+  margin-right: var(--m-head-pad);
   background: var(--m-icon-bg);
   border-right: 1px solid var(--m-icon-line);
 }
@@ -500,14 +505,6 @@
   letter-spacing: var(--label-tracking);
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.tj-module-icon + .tj-module-title {
-  padding-left: 0;
-}
-
-.tj-module-head > .tj-module-title:first-child {
-  padding-left: 8px;
 }
 
 .tj-module-num {

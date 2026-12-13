@@ -150,6 +150,7 @@
   --m-foot-h: 22px;
   --m-pad: 6px;
   --m-icon-display: inline-grid;
+  --m-head-pad: 6px;
 }
 
 /* olive is the default tone */
@@ -610,11 +611,6 @@
 
 [data-theme="kaliber"] .tj-module-icon {
   width: 18px;
-  margin-right: 6px;
-}
-
-[data-theme="kaliber"] .tj-module-head > .tj-module-title:first-child {
-  padding-left: 6px;
 }
 
 [data-theme="kaliber"] .tj-module-num {

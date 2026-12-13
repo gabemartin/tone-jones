@@ -53,6 +53,8 @@
   --m-radius: 14px;
   --m-shadow: 0 1px 1px rgba(16, 20, 28, 0.1), 0 12px 22px -12px rgba(16, 20, 28, 0.4);
   --m-icon-display: none;
+  /* the power lamp sets the title's inset */
+  --m-head-pad: 0px;
   --thumb: 68px;
   --thumb-mat: 3px;
 
@@ -699,9 +701,6 @@
   box-shadow: 0 0 0 1.5px var(--sk-bezel), 0 0 7px 1px var(--sk-lit-glow);
 }
 
-[data-theme="skeuomorphism"] .tj-module-head > .tj-module-title:first-child {
-  padding-left: 0;
-}
 
 /* a closed drawer: lamp off, no groove under the title */
 [data-theme="skeuomorphism"] .tj-details:not([open]) > .tj-module-head {
