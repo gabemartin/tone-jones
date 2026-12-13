@@ -196,7 +196,7 @@ export function Reading({ value, src }: { value: string; c?: GBControl; src?: nu
       className={`rounded-[3px] px-1.5 py-px font-mono text-[12px] font-semibold leading-tight ${cls}`}
     >
       {value}
-      {src && <span className="ml-1 text-[10px] text-[#7ee2a3]">✓[{src}]</span>}
+      {src && <span className="ml-1 text-[10px] text-[#7ee2a3]">✓</span>}
     </span>
   );
 }
@@ -475,7 +475,7 @@ function Select({ label, value, src, why }: { label: string; value?: string; src
       <span className="text-[13px] text-[#8a8d92]">{label}:</span>
       <span className={`rounded-[4px] px-2.5 py-1 text-[13px] ${src ? "bg-[#0e3b22] font-medium text-[#b6f5c9] ring-1 ring-[#3fcf7a]" : value ? "bg-[#3a3b3e] font-medium text-white" : "bg-[#3a3b3e] text-[#8a8d92]"}`}>
         {value ?? "—"}
-        {src && <span className="ml-1 text-[11px] text-[#7ee2a3]">✓[{src}]</span>}
+        {src && <span className="ml-1 text-[11px] text-[#7ee2a3]">✓</span>}
       </span>
     </div>
   );

@@ -74,8 +74,8 @@ export function AppChrome({
       <footer className="tj-footer">
         <div className="tj-shell">
           {STATIC
-            ? "A read-only copy of the saved tones. Looking up songs, My gear, Refresh and the Canvas run in the local app. Settings marked documented cite a source; everything else is a starting point to adjust by ear."
-            : <>Tone Jones keeps every result and image in <code>.cache/</code> on this computer. Settings marked documented cite a source; everything else is a starting point to adjust by ear.</>}
+            ? "A read-only copy of the saved tones. Looking up songs, My gear, Refresh and the Canvas run in the local app. Settings with a green check cite a source; everything else is a starting point to adjust by ear."
+            : <>Tone Jones keeps every result and image in <code>.cache/</code> on this computer. Settings with a green check cite a source; everything else is a starting point to adjust by ear.</>}
         </div>
       </footer>
     </div>

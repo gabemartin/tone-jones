@@ -6,7 +6,7 @@ import { splitRows } from "../../../shared/garageband";
 import { ControlPlate, plateTitle, tabTitle } from "./ControlPlate";
 import { BassIllustration } from "./BassIllustration";
 import { RIG_MODULES } from "./RigModules";
-import { KnobRow, Provenance, SourceTag } from "./KnobRow";
+import { KnobRow, SourceTag } from "./KnobRow";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { type KnobStyle } from "./KnobDial";
 import { Band, Meter, Module, Strip } from "./Module";
@@ -36,7 +36,7 @@ function Tuning({ tuning, source }: { tuning?: string; source?: number }) {
           <SourceTag n={source} />
         </>
       ) : (
-        <span className="tj-tag" title="Assumed, not looked up">{label} · assumed</span>
+        <span className="tj-tag" title="Assumed, not looked up">{label}</span>
       )}
     </p>
   );
@@ -87,7 +87,7 @@ export function ToneCard({
     <dl className="tj-facts">
       {setupItems.map(([label, value]) => (
         <div key={label}>
-          <dt>{label}{label === bestLabel && <Provenance n={view.bestSource} />}</dt>
+          <dt>{label}{label === bestLabel && <SourceTag n={view.bestSource} />}</dt>
           <dd className={value ? undefined : "tj-missing"}>{value || "Not returned"}</dd>
         </div>
       ))}
@@ -121,7 +121,7 @@ export function ToneCard({
               <span className="tj-meter-text">{p.documented} of {p.total} documented</span>
             </div>
             <p className="tj-note">
-              Settings marked <span className="tj-documented"><PixelIcon name="check" /> documented [n]</span> cite a source below. Settings marked <span className="tj-inferred">inferred</span> (or a blue reading on the plates and amp) are a starting point to adjust by ear. Refresh only changes a setting when it finds a source for it. Dimmed “—” controls have no setting.
+              Settings with a green <span className="tj-documented"><PixelIcon name="check" /></span> cite a source below (hover it for which). Settings without one are inferred: a starting point to adjust by ear. Refresh only changes a setting when it finds a source for it. Dimmed “—” controls have no setting.
             </p>
           </Module>
         )}

@@ -338,7 +338,7 @@ function Home({
         <Module tone="rose" icon="list" title="How this works" bodyClassName="tj-module-body-flush">
           <ol className="tj-sources tj-steps">
             <li><span className="tj-source-num">01</span><span>Pick a part, then type a song and artist. Open <b>My gear</b> once so the answer fits your basses, guitars and amp.</span></li>
-            <li><span className="tj-source-num">02</span><span>You get the best bass or guitar for the part, every knob on it, the interface gain and GarageBand settings. Each is marked documented or inferred.</span></li>
+            <li><span className="tj-source-num">02</span><span>You get the best bass or guitar for the part, every knob on it, the interface gain and GarageBand settings. Settings a source confirms get a green check.</span></li>
             <li><span className="tj-source-num">03</span><span>Results are saved here. <b>Refresh</b> on a tone asks again with your latest context.</span></li>
           </ol>
         </Module>

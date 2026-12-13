@@ -113,6 +113,7 @@
   --warning-head-fg: #3a2306;
   --documented-bg: #e5f6ec;
   --documented-fg: #0e3b22;
+  --documented-check: #1f9d55;
   --best-bg: var(--primary);
   --best-fg: var(--primary-foreground);
   --footer-bg: var(--muted);
@@ -1024,33 +1025,12 @@
   font-size: var(--meta-size);
 }
 
-/* Unsourced setting: same slot as .tj-documented, quieter, so it reads as a guess not a fact. */
-.tj-inferred {
-  display: inline-flex;
-  align-items: center;
-  margin-left: 6px;
-  padding: 0 4px;
-  border: 1px dashed currentColor;
-  color: var(--muted-foreground);
-  font: var(--label-font);
-  font-weight: 500;
-  text-transform: var(--label-transform);
-  letter-spacing: var(--label-tracking);
-  vertical-align: middle;
-  opacity: 0.8;
-}
-
+/* Documented setting: a small green check. Unmarked settings are inferred. */
 .tj-documented {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
   margin-left: 6px;
-  padding: 0 4px;
-  background: var(--documented-bg);
-  color: var(--documented-fg);
-  font: var(--label-font);
-  text-transform: var(--label-transform);
-  letter-spacing: var(--label-tracking);
+  color: var(--documented-check);
   vertical-align: middle;
 }
 
@@ -1428,12 +1408,6 @@ textarea.tj-field {
   gap: 14px;
 }
 
-.tj-settings-legend {
-  margin: 0;
-  color: var(--muted-foreground);
-  font-size: var(--meta-size);
-}
-
 .tj-settings-head {
   margin: 0 0 2px;
   padding-bottom: 4px;
@@ -1494,15 +1468,6 @@ textarea.tj-field {
 .tj-set-note {
   grid-column: 1 / -1;
   margin: 2px 0 0;
-}
-
-.tj-set-doc {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  color: var(--documented-fg);
-  font-size: 11px;
-  font-weight: 700;
 }
 
 .tj-set-bands {

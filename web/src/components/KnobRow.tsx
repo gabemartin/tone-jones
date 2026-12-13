@@ -17,27 +17,13 @@ function Value({ knob, value }: { knob?: Knob; value?: string }) {
   );
 }
 
-/** Green marker for a setting a cited source states; unmarked settings are inferred. */
-export function SourceTag({ n }: { n: number }) {
-  return (
-    <span title={`Documented: source [${n}]`} className="tj-documented">
-      <PixelIcon name="check" /> documented [{n}]
+/** Small green check on a setting a cited source states. No check means inferred: a starting point, adjust by ear. */
+export function SourceTag({ n }: { n?: number }) {
+  return n ? (
+    <span title={`Documented: source [${n}]`} aria-label={`Documented, source ${n}`} className="tj-documented">
+      <PixelIcon name="check" />
     </span>
-  );
-}
-
-/** Quiet marker for a setting no source states: a starting point, adjust by ear. */
-function InferredTag() {
-  return (
-    <span title="Inferred: no cited source states this. A starting point, adjust by ear." className="tj-inferred">
-      inferred
-    </span>
-  );
-}
-
-/** Every setting says where it came from: documented [n] or inferred. */
-export function Provenance({ n }: { n?: number }) {
-  return n ? <SourceTag n={n} /> : <InferredTag />;
+  ) : null;
 }
 
 /** A list of settings, one knob or value per row. The fallback view for any control. */
@@ -48,7 +34,7 @@ export function KnobRow({ rows, knobStyle, showWhy }: { rows: Row[]; knobStyle: 
         <li key={r.parameter}>
           {r.knob && <KnobDial knob={r.knob} style={knobStyle} />}
           <div className="tj-knob-text">
-            <div className="tj-knob-name">{r.parameter}<Provenance n={r.source} /></div>
+            <div className="tj-knob-name">{r.parameter}<SourceTag n={r.source} /></div>
             <Value knob={r.knob} value={r.value} />
             {(r.detail || r.bands) && <div className="tj-knob-detail">{r.detail ?? bandsText(r.bands!)}</div>}
             {showWhy && r.why && <div className="tj-knob-why">{r.why}</div>}

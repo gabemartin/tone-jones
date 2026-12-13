@@ -1,6 +1,6 @@
 import { formatKnob } from "../../../shared/knob";
 import type { Row } from "../../../shared/garageband-guitar";
-import { PixelIcon } from "./PixelIcon";
+import { SourceTag } from "./KnobRow";
 
 /** Rows in order, bucketed by their group heading (first appearance wins the order). */
 function groupRows(rows: Row[]): [string, Row[]][] {
@@ -12,31 +12,13 @@ function groupRows(rows: Row[]): [string, Row[]][] {
   return [...groups];
 }
 
-/** Small check for a documented setting; inferred settings stay unmarked (see the legend). */
-function Mark({ n }: { n?: number }) {
-  return n ? (
-    <span className="tj-set-doc" title={`Documented: source [${n}]`}>
-      <PixelIcon name="check" />[{n}]
-    </span>
-  ) : null;
-}
-
 /**
  * Compact, scannable settings: grouped sections, one aligned row per control
  * (label left, value right). For narrow screens and quick reading.
  */
 export function SettingsList({ rows, showWhy }: { rows: Row[]; showWhy: boolean }) {
-  const anyDocumented = rows.some((r) => r.source);
   return (
     <div className="tj-settings">
-      <p className="tj-settings-legend">
-        {anyDocumented && (
-          <>
-            <Mark n={1} /> documented by that source ·{" "}
-          </>
-        )}
-        unmarked: inferred, adjust by ear
-      </p>
       {groupRows(rows).map(([group, items]) => (
         <section key={group} className="tj-settings-group">
           {group && <h4 className="tj-settings-head">{group}</h4>}
@@ -47,7 +29,7 @@ export function SettingsList({ rows, showWhy }: { rows: Row[]; showWhy: boolean 
                 <div key={r.parameter} className="tj-set-row" title={r.why}>
                   <dt>
                     {r.parameter}
-                    <Mark n={r.source} />
+                    <SourceTag n={r.source} />
                   </dt>
                   <dd>
                     <span className="tj-set-value">{f.primary}</span>

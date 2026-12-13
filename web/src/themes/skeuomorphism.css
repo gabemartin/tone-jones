@@ -966,12 +966,6 @@
   text-shadow: 0 0 8px var(--sk-lit-glow);
 }
 
-[data-theme="skeuomorphism"] .tj-documented {
-  padding: 1px 7px;
-  border-radius: 999px;
-  font-stretch: normal;
-}
-
 [data-theme="skeuomorphism"] .tj-facts {
   gap: 12px 18px;
 }
