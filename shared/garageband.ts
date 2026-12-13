@@ -47,12 +47,12 @@ export interface GBPatch {
 
 /** GarageBand's Library bass patches and what each loads into Bass Amp Designer, read from the app's patch files. */
 export const GB_PATCHES: GBPatch[] = [
-  { name: "60's Combo", category: "Clean Bass", amp: "Flip Top Amp", cabinet: 'Flip Top 1x15"', gain: 6.5, treble: 5.5, directBox: 50 },
-  { name: "Big Stack", category: "Clean Bass", amp: "Classic Amp", cabinet: 'Classic 8x10"', gain: 5.4, treble: 5, directBox: 50 },
-  { name: "Modern Stack", category: "Clean Bass", amp: "Classic Amp", cabinet: 'Classic 8x10"', gain: 6.9, treble: 7.1, directBox: 33 },
-  { name: "Hi-Fi DI", category: "Clean Bass", amp: "Classic Amp", cabinet: "Direct (PowerAmp Out)", gain: 5.6, treble: 9.1, directBox: 100 },
-  { name: "Pick Brightener", category: "Clean Bass", amp: "Modern Amp", cabinet: 'Modern 1x10"', gain: 4.3, treble: 4.9, directBox: 51 },
-  { name: "Sub Station", category: "Clean Bass", amp: "Modern Amp", cabinet: 'Modern 1x15"', gain: 5.5, treble: 5, directBox: 50 },
+  { name: "60's Combo", category: "05 Clean Bass", amp: "Flip Top Amp", cabinet: 'Flip Top 1x15"', gain: 6.5, treble: 5.5, directBox: 50 },
+  { name: "Big Stack", category: "05 Clean Bass", amp: "Classic Amp", cabinet: 'Classic 8x10"', gain: 5.4, treble: 5, directBox: 50 },
+  { name: "Modern Stack", category: "05 Clean Bass", amp: "Classic Amp", cabinet: 'Classic 8x10"', gain: 6.9, treble: 7.1, directBox: 33 },
+  { name: "Hi-Fi DI", category: "05 Clean Bass", amp: "Classic Amp", cabinet: "Direct (PowerAmp Out)", gain: 5.6, treble: 9.1, directBox: 100 },
+  { name: "Pick Brightener", category: "05 Clean Bass", amp: "Modern Amp", cabinet: 'Modern 1x10"', gain: 4.3, treble: 4.9, directBox: 51 },
+  { name: "Sub Station", category: "05 Clean Bass", amp: "Modern Amp", cabinet: 'Modern 1x15"', gain: 5.5, treble: 5, directBox: 50 },
 ];
 
 const mid = (k?: Knob) => (k ? (({ from, to }) => (from + to) / 2)(toTen(k)) : undefined);

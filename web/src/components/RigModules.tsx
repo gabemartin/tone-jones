@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { ToneResult } from "../../../shared/types";
 import type { PluginId } from "../../../shared/parts";
 import { splitTone, startingPatch } from "../../../shared/garageband";
-import { ampDesignerRows, pedalRows } from "../../../shared/garageband-guitar";
+import { adStartingPatch, ampDesignerRows, pedalRows } from "../../../shared/garageband-guitar";
 import { GarageBandAmpPanel } from "./GarageBandAmp";
 import { KnobRow, SourceTag } from "./KnobRow";
 import type { KnobStyle } from "./KnobDial";
@@ -29,6 +29,23 @@ const title = (num: string, text: string) => (
   </>
 );
 
+/** "Load this Library patch, then change these menus": the first steps on any amp plug-in. */
+function PatchSteps({ start, plugin, last }: { start: { patch: { name: string; category: string }; change: { menu: string; to: string }[] }; plugin: string; last: ReactNode }) {
+  return (
+    <ol className="tj-gb-steps">
+      <li>
+        In the Library, open <b>{start.patch.category}</b> and pick <b>{start.patch.name}</b>.
+      </li>
+      {start.change.map((c) => (
+        <li key={c.menu}>
+          In {plugin}, set the <b>{c.menu}</b> menu to <b>{c.to}</b>.
+        </li>
+      ))}
+      <li>{last}</li>
+    </ol>
+  );
+}
+
 function BassAmpDesignerModule({ tone, num, showWhy, knobStyle }: RigModuleProps) {
   const { gb, other } = splitTone(tone);
   const start = startingPatch(gb);
@@ -44,19 +61,7 @@ function BassAmpDesignerModule({ tone, num, showWhy, knobStyle }: RigModuleProps
           This tone was saved before GarageBand-specific settings existed, so it's mapped from the generic settings. Use Refresh for settings written for the Bass Amp Designer.
         </p>
       )}
-      {start && (
-        <ol className="tj-gb-steps">
-          <li>
-            In the Library, open <b>{start.patch.category}</b> and pick <b>{start.patch.name}</b>.
-          </li>
-          {start.change.map((c) => (
-            <li key={c.menu}>
-              In Bass Amp Designer, set the <b>{c.menu}</b> menu to <b>{c.to}</b>.
-            </li>
-          ))}
-          <li>Set the lit controls below.</li>
-        </ol>
-      )}
+      {start && <PatchSteps start={start} plugin="Bass Amp Designer" last="Set the lit controls below." />}
       <FitWidth natural={1000}>
         <GarageBandAmpPanel gb={gb} showWhy={showWhy} />
       </FitWidth>
@@ -72,8 +77,10 @@ function BassAmpDesignerModule({ tone, num, showWhy, knobStyle }: RigModuleProps
 
 function AmpDesignerModule({ tone, num, showWhy, knobStyle }: RigModuleProps) {
   const rows = tone.ampDesigner ? ampDesignerRows(tone.ampDesigner) : [];
+  const start = tone.ampDesigner && adStartingPatch(tone.ampDesigner);
   return (
-    <Module tone="olive" icon="amp" title={title(num, "GarageBand · Amp Designer")} aside="Controls not listed: leave at the preset">
+    <Module tone="olive" icon="amp" title={title(num, "GarageBand · Amp Designer")} aside={start ? "Controls not listed: leave as loaded" : "Controls not listed: leave at the preset"}>
+      {start && <PatchSteps start={start} plugin="Amp Designer" last="Set the controls below. On the Pedalboard, keep only the pedals listed in the next step and switch off the rest." />}
       {rows.length ? <KnobRow rows={rows} knobStyle={knobStyle} showWhy={showWhy} /> : <p className="tj-note">No Amp Designer settings returned. Use Refresh.</p>}
     </Module>
   );
