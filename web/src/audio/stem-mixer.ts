@@ -132,9 +132,14 @@ export class StemMixer {
 /**
  * Gains for an isolated part and its backing track from one mix position:
  * -1 is backing only, 0 is the full song, 1 is the isolated part only.
- * Each side fades on an equal-power curve so the level holds steady mid-move.
+ * In the full song the part plays at `partLevel`, its level in the original mix. Turning toward
+ * either end fades one stem out and brings the other to full, on equal-power curves.
  */
-export function partMix(position: number) {
-  const fade = (amount: number) => Math.cos((Math.max(0, amount) * Math.PI) / 2);
-  return { part: fade(-position), backing: fade(position) };
+export function partMix(position: number, partLevel: number) {
+  const fadeOut = (amount: number) => Math.cos((Math.max(0, amount) * Math.PI) / 2);
+  const fadeIn = (amount: number) => Math.sin((Math.max(0, amount) * Math.PI) / 2);
+  return {
+    part: position < 0 ? partLevel * fadeOut(-position) : partLevel + (1 - partLevel) * fadeIn(position),
+    backing: fadeOut(position),
+  };
 }

@@ -10,18 +10,37 @@ import { SegmentedTabs } from "./components/SegmentedTabs";
 import { StemPlayer, type StemTrack } from "./components/StemPlayer";
 import { PART_IDS, PARTS, type Part } from "../../shared/parts";
 import { STATIC } from "./mode";
-import { stemSongName, stemSongsFor } from "../../shared/stems";
+import { DEFAULT_PART_LEVEL, stemSongName, stemSongsFor } from "../../shared/stems";
 import "./styles.css";
 
-type Song = { id: string; name: string; title: string; part: Part; isolated: StemTrack; backing: StemTrack };
+type Song = { id: string; name: string; title: string; part: Part; partLevel: number; isolated: StemTrack; backing: StemTrack };
 
 const songs: Song[] = stemSongsFor(STATIC).map((s) => {
   const dir = `${import.meta.env.BASE_URL}stems/${s.id}`;
-  return { id: s.id, name: stemSongName(s), title: s.title, part: s.part, isolated: { src: `${dir}/${s.isolated}` }, backing: { src: `${dir}/${s.backing}` } };
+  return { id: s.id, name: stemSongName(s), title: s.title, part: s.part, partLevel: s.partLevel, isolated: { src: `${dir}/${s.isolated}` }, backing: { src: `${dir}/${s.backing}` } };
 });
 
 /** The song named in the URL hash (#<song id>), so a song can be linked to; otherwise the first. */
 const songFromHash = () => songs.find((s) => s.id === location.hash.slice(1)) ?? songs[0] ?? null;
+
+const LEVELS_KEY = "tone-jones:stem-levels";
+
+/** Part levels you've set by ear, by song id. They override the song's `partLevel` on this device. */
+function useSavedLevels() {
+  const [levels, setLevels] = useState<Record<string, number>>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(LEVELS_KEY) ?? "{}");
+    } catch {
+      return {};
+    }
+  });
+  const save = (id: string, level: number) => {
+    const next = { ...levels, [id]: level };
+    localStorage.setItem(LEVELS_KEY, JSON.stringify(next));
+    setLevels(next);
+  };
+  return [levels, save] as const;
+}
 
 /** A part choice and two file inputs; builds a Song from local files. */
 function StemPicker({ onPick }: { onPick: (song: Song) => void }) {
@@ -32,7 +51,7 @@ function StemPicker({ onPick }: { onPick: (song: Song) => void }) {
   useEffect(() => {
     if (!isolated || !backing) return;
     const urls = [URL.createObjectURL(isolated), URL.createObjectURL(backing)];
-    onPick({ id: "", name: "", title: isolated.name.replace(/\.[^.]+$/, ""), part, isolated: { src: urls[0] }, backing: { src: urls[1] } });
+    onPick({ id: "", name: "", title: isolated.name.replace(/\.[^.]+$/, ""), part, partLevel: DEFAULT_PART_LEVEL, isolated: { src: urls[0] }, backing: { src: urls[1] } });
     return () => urls.forEach((u) => URL.revokeObjectURL(u));
   }, [isolated, backing, part, onPick]);
 
@@ -60,6 +79,10 @@ function StemPicker({ onPick }: { onPick: (song: Song) => void }) {
 
 function StemPlayerPage() {
   const [song, setSong] = useState<Song | null>(songFromHash);
+  const [savedLevels, saveLevel] = useSavedLevels();
+  // Stems picked from your computer have no id, so their level lives only on the song itself.
+  const partLevel = song ? (savedLevels[song.id] ?? song.partLevel) : DEFAULT_PART_LEVEL;
+  const setPartLevel = (level: number) => song && (song.id ? saveLevel(song.id, level) : setSong({ ...song, partLevel: level }));
 
   useEffect(() => {
     if (song?.id) history.replaceState(null, "", `#${song.id}`);
@@ -78,7 +101,13 @@ function StemPlayerPage() {
       )}
       {song && (
         <Module title={song.title} icon="note">
-          <StemPlayer label={PARTS[song.part].label} isolated={song.isolated} backing={song.backing} />
+          <StemPlayer
+            label={PARTS[song.part].label}
+            isolated={song.isolated}
+            backing={song.backing}
+            partLevel={partLevel}
+            onPartLevelChange={setPartLevel}
+          />
         </Module>
       )}
       <Module title="Your own stems" icon="list">
