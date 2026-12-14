@@ -85,6 +85,25 @@ export function tuningLabel(tone: ToneResult): string | null {
   return label?.replace(/\b([A-G])b\b/g, "$1♭").replace(/\b([A-G])#/g, "$1♯") || null;
 }
 
+/** Where tuners name a pitch differently from tabs: sharps, except E♭ and B♭. */
+const TUNER_NAME: Record<string, string> = { "D♭": "C♯", "D♯": "E♭", "G♭": "F♯", "A♭": "G♯", "A♯": "B♭" };
+
+export type TuningString = { note: string; tuner?: string };
+
+/** "Half-step down (Eb Ab Db Gb)" as its name plus each string, low to high. Strings is empty when the label lists no notes. */
+export function tuningParts(tone: ToneResult): { name: string; strings: TuningString[] } | null {
+  const label = tuningLabel(tone);
+  if (!label) return null;
+  const match = label.match(/^(.*?)\s*\(([^)]*)\)$/);
+  const notes = match?.[2].match(/[A-G][b#♭♯]?/g);
+  if (!match || !notes || match[2].replace(/[A-G][b#♭♯]?|[\s,]/g, "")) return { name: label, strings: [] };
+  const strings = notes.map((raw) => {
+    const note = raw.replace(/[b♭]$/, "♭").replace(/[#♯]$/, "♯");
+    return { note, tuner: TUNER_NAME[note] };
+  });
+  return { name: match[1] || strings.map((s) => s.note).join(" "), strings };
+}
+
 export function shortDate(iso: string) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";

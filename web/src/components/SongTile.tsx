@@ -1,6 +1,6 @@
 import type { CacheEntry } from "../../../shared/types";
 import { partOf, PARTS } from "../../../shared/parts";
-import { provenance, setupPreview, shortDate, toneNumber, tuningLabel } from "@/setup-preview";
+import { provenance, setupPreview, shortDate, toneNumber, tuningParts } from "@/setup-preview";
 import { Meter, Module, Strip } from "./Module";
 import { PixelIcon } from "./PixelIcon";
 import { SourceTag } from "./KnobRow";
@@ -28,7 +28,7 @@ export function SongTile({
   const part = partOf(entry.request);
   const preview = setupPreview(entry.result);
   const summary = entry.result.summary?.trim();
-  const tuning = tuningLabel(entry.result);
+  const tuning = tuningParts(entry.result);
   const p = provenance(entry.result);
   const share = p.total ? p.documented / p.total : 0;
 
@@ -72,7 +72,11 @@ export function SongTile({
           <h3 className="tj-entry-title">{song}</h3>
           <span className="tj-entry-artist">by {artist}</span>
           <span className="tj-tag tj-part-tag" data-part={part}>{PARTS[part].label}</span>
-          {tuning && <span className="tj-tag">{tuning}<SourceTag n={entry.result.tuningSource} /></span>}
+          {tuning && (
+            <span className="tj-tag" title={tuning.strings.map((s) => s.note).join(" ") || undefined}>
+              {tuning.name}<SourceTag n={entry.result.tuningSource} />
+            </span>
+          )}
         </span>
         <span className="tj-entry-go" aria-hidden="true"><PixelIcon name="arrow" /></span>
       </a>

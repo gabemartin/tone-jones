@@ -993,6 +993,20 @@
   margin: 0;
 }
 
+.tj-strings {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* Out-specifies the themes' .tj-cells li gap and padding, which are tuned for one-line cells. */
+ul.tj-cells.tj-strings > li {
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-width: 2.5em;
+  padding: 3px 6px;
+}
+
 .tj-tuning-label {
   font: var(--label-font);
   text-transform: var(--label-transform);

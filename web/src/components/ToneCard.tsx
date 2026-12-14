@@ -11,7 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { type KnobStyle } from "./KnobDial";
 import { Band, Meter, Module, Strip } from "./Module";
 import { PixelIcon } from "./PixelIcon";
-import { provenance, toneNumber, tuningLabel } from "@/setup-preview";
+import { provenance, toneNumber, tuningParts } from "@/setup-preview";
 import type { AmpView } from "@/prefs";
 
 export type { KnobStyle };
@@ -23,16 +23,26 @@ const ILLUSTRATIONS: Partial<Record<FamilyId, ComponentType<{ className?: string
 
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** Every tone shows its tuning; a green check when a source states it. */
+/** Every tone shows its tuning; a green check when a source states it. Each string shows the tuner's name for it when that differs. */
 function Tuning({ tone }: { tone: ToneResult }) {
-  const label = tuningLabel(tone);
-  if (!label) return null;
+  const tuning = tuningParts(tone);
+  if (!tuning) return null;
   return (
-    <p className="tj-tuning">
+    <div className="tj-tuning">
       <span className="tj-tuning-label">Tuning</span>
-      <span className="tj-tag" data-verified={tone.tuningSource ? "" : undefined}>{label}</span>
+      <span className="tj-tag" data-verified={tone.tuningSource ? "" : undefined}>{tuning.name}</span>
       <SourceTag n={tone.tuningSource} />
-    </p>
+      {tuning.strings.length > 0 && (
+        <ul className="tj-cells tj-strings" aria-label="Strings, low to high">
+          {tuning.strings.map((s, i) => (
+            <li key={i} title={s.tuner ? `Tuners show ${s.tuner}` : undefined}>
+              <span className="tj-cell-value">{s.note}</span>
+              {s.tuner && <span className="tj-cell-name">{s.tuner}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 
