@@ -80,7 +80,9 @@ export const toneNumber = (n: number) => String(n).padStart(4, "0");
 /** Short tuning text for tags; null when the tuning is unverified or missing. */
 /** The tuning label without the legacy "Unverified:" prefix. Its source (if any) is tone.tuningSource. */
 export function tuningLabel(tone: ToneResult): string | null {
-  return tone.tuning?.replace(/^unverified:\s*/i, "").trim() || null;
+  const label = tone.tuning?.replace(/^unverified:\s*/i, "").trim();
+  // Tags are uppercased by CSS, so an ASCII "Eb" would read as "EB".
+  return label?.replace(/\b([A-G])b\b/g, "$1♭").replace(/\b([A-G])#/g, "$1♯") || null;
 }
 
 export function shortDate(iso: string) {
