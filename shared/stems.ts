@@ -1,6 +1,6 @@
 /**
  * Songs the stem player can play: an isolated part and its backing track in web/public/stems/<id>/.
- * Add an entry here to add a song. Set `published: true` to keep a song off the live site: it is
+ * Add an entry here to add a song. Set `published: false` to keep a song off the live site: it is
  * hidden on the Pages build and its audio is left out of the build (it still plays in `npm run dev`).
  */
 import type { Part } from "./parts.js";
@@ -25,7 +25,18 @@ export const STEM_SONGS: StemSong[] = [
     backing: "backing.mp3",
     published: true,
   },
+  {
+    id: "aerosmith--sweet-emotion",
+    title: "Aerosmith · Sweet Emotion",
+    part: "bass",
+    isolated: "bass.mp3",
+    backing: "backing.mp3",
+    published: true,
+  },
 ];
+
+/** The song name without the artist, for tight spots like the song switcher. */
+export const stemSongName = (s: StemSong) => s.title.split(" · ").pop()!;
 
 /** Songs to show: all of them locally, only published ones on the live site. */
 export const stemSongsFor = (live: boolean) => STEM_SONGS.filter((s) => !live || s.published);

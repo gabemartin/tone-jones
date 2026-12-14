@@ -6,18 +6,22 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Module } from "./components/Module";
+import { SegmentedTabs } from "./components/SegmentedTabs";
 import { StemPlayer, type StemTrack } from "./components/StemPlayer";
 import { PART_IDS, PARTS, type Part } from "../../shared/parts";
 import { STATIC } from "./mode";
-import { stemSongsFor } from "../../shared/stems";
+import { stemSongName, stemSongsFor } from "../../shared/stems";
 import "./styles.css";
 
-type Song = { title: string; part: Part; isolated: StemTrack; backing: StemTrack };
+type Song = { id: string; name: string; title: string; part: Part; isolated: StemTrack; backing: StemTrack };
 
 const songs: Song[] = stemSongsFor(STATIC).map((s) => {
   const dir = `${import.meta.env.BASE_URL}stems/${s.id}`;
-  return { title: s.title, part: s.part, isolated: { src: `${dir}/${s.isolated}` }, backing: { src: `${dir}/${s.backing}` } };
+  return { id: s.id, name: stemSongName(s), title: s.title, part: s.part, isolated: { src: `${dir}/${s.isolated}` }, backing: { src: `${dir}/${s.backing}` } };
 });
+
+/** The song named in the URL hash (#<song id>), so a song can be linked to; otherwise the first. */
+const songFromHash = () => songs.find((s) => s.id === location.hash.slice(1)) ?? songs[0] ?? null;
 
 /** A part choice and two file inputs; builds a Song from local files. */
 function StemPicker({ onPick }: { onPick: (song: Song) => void }) {
@@ -28,7 +32,7 @@ function StemPicker({ onPick }: { onPick: (song: Song) => void }) {
   useEffect(() => {
     if (!isolated || !backing) return;
     const urls = [URL.createObjectURL(isolated), URL.createObjectURL(backing)];
-    onPick({ title: isolated.name.replace(/\.[^.]+$/, ""), part, isolated: { src: urls[0] }, backing: { src: urls[1] } });
+    onPick({ id: "", name: "", title: isolated.name.replace(/\.[^.]+$/, ""), part, isolated: { src: urls[0] }, backing: { src: urls[1] } });
     return () => urls.forEach((u) => URL.revokeObjectURL(u));
   }, [isolated, backing, part, onPick]);
 
@@ -55,10 +59,23 @@ function StemPicker({ onPick }: { onPick: (song: Song) => void }) {
 }
 
 function StemPlayerPage() {
-  const [song, setSong] = useState<Song | null>(songs[0] ?? null);
+  const [song, setSong] = useState<Song | null>(songFromHash);
+
+  useEffect(() => {
+    if (song?.id) history.replaceState(null, "", `#${song.id}`);
+  }, [song]);
+
   return (
     <main className="mx-auto flex max-w-2xl flex-col gap-4 p-6">
       <a className="text-sm text-muted-foreground" href={import.meta.env.BASE_URL}>← Tone Jones</a>
+      {songs.length > 1 && (
+        <SegmentedTabs
+          label="Song"
+          value={song?.id ?? ""}
+          onChange={(id) => setSong(songs.find((s) => s.id === id) ?? null)}
+          options={songs.map((s) => ({ value: s.id, label: s.name }))}
+        />
+      )}
       {song && (
         <Module title={song.title} icon="note">
           <StemPlayer label={PARTS[song.part].label} isolated={song.isolated} backing={song.backing} />
