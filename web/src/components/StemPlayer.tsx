@@ -26,12 +26,18 @@ export function StemPlayer({
   label,
   isolated,
   backing,
+  partLevel,
+  onPartLevelChange,
   className,
 }: {
   /** The isolated part's name, e.g. "Bass". */
   label: string;
   isolated: StemTrack;
   backing: StemTrack;
+  /** The part's level (0-1) in "Full song"; see `partLevel` in shared/stems.ts. */
+  partLevel: number;
+  /** Shows a control for `partLevel` when given. */
+  onPartLevelChange?: (level: number) => void;
   className?: string;
 }) {
   const { state, mixer, playing, position, duration, toggle, seek } = useStemMixer([
@@ -39,7 +45,7 @@ export function StemPlayer({
     { id: "backing", ...backing },
   ]);
   const [mix, setMix] = useState(0);
-  const gains = partMix(mix / MIX_STEPS);
+  const gains = partMix(mix / MIX_STEPS, partLevel);
   const mixName = mix === 0 ? "Full song" : mix === MIX_STEPS ? `${label} only` : mix === -MIX_STEPS ? "Backing only" : mix > 0 ? `More ${label.toLowerCase()}` : "More backing";
 
   useEffect(() => {
@@ -102,6 +108,22 @@ export function StemPlayer({
           <span>{label}</span>
         </span>
       </div>
+
+      {onPartLevelChange && (
+        <label className="flex items-center gap-3 text-xs text-muted-foreground">
+          <span className="shrink-0">{label} in full song</span>
+          <input
+            type="range"
+            className="min-w-0 flex-1 accent-primary"
+            min={0}
+            max={1}
+            step={0.05}
+            value={partLevel}
+            onChange={(e) => onPartLevelChange(Number(e.target.value))}
+          />
+          <span className="w-9 shrink-0 text-right font-mono tabular-nums">{Math.round(partLevel * 100)}%</span>
+        </label>
+      )}
     </div>
   );
 }

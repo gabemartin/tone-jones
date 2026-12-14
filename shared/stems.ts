@@ -13,8 +13,17 @@ export interface StemSong {
   /** File names inside the folder. */
   isolated: string;
   backing: string;
+  /**
+   * The isolated part's level (0-1) in "Full song", where the backing plays at 1. Separated stems
+   * come out normalized each on its own, so 1 makes the part far too loud. Find the level that
+   * matches the record with `npm run stems:balance -- <id> <original mix>`.
+   */
+  partLevel: number;
   published: boolean;
 }
+
+/** Starting level for stems with no measured `partLevel` yet, like ones picked from your computer. */
+export const DEFAULT_PART_LEVEL = 0.35;
 
 export const STEM_SONGS: StemSong[] = [
   {
@@ -23,6 +32,7 @@ export const STEM_SONGS: StemSong[] = [
     part: "bass",
     isolated: "bass.mp3",
     backing: "backing.mp3",
+    partLevel: DEFAULT_PART_LEVEL,
     published: true,
   },
   {
@@ -31,6 +41,7 @@ export const STEM_SONGS: StemSong[] = [
     part: "bass",
     isolated: "bass.mp3",
     backing: "backing.mp3",
+    partLevel: DEFAULT_PART_LEVEL,
     published: true,
   },
 ];
