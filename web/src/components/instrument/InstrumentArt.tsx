@@ -27,6 +27,10 @@ const ZONE = { x: 0.05, y: 0.05, w: W - 0.1, h: H - 0.1 };
 
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/** What the thumbnail shows, for screen readers: "3-tone sunburst · white guard. Neck split-coil P on, bridge J single-coil on". */
+const describe = (spec: InstrumentSpec, settings?: Settings) =>
+  `${lookLabel(spec)}. ${capital(spec.pickups.map((p) => `${p.position} ${PICKUP_TYPES[p.type].label} ${pickupOn(spec, p, settings) ? "on" : "off"}`).join(", "))}`;
+
 /**
  * The pickup area: guard, bridge, pickups in their slots and the strings over them, bridge on the
  * left and lowest string on top. Pickups the tone leaves off are dimmed.
@@ -41,7 +45,7 @@ export function PickupDiagram({ spec, settings, className }: { spec: InstrumentS
   const guard = spec.pickguard?.material;
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${spec.layout} pickups`} className={cn("block h-auto w-full", className)} fontFamily="ui-sans-serif, system-ui, sans-serif">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={describe(spec, settings)} className={cn("block h-auto w-full", className)}>
       <Defs id={id} />
       <defs>
         <clipPath id={`${id}-zone`}><rect {...{ x: ZONE.x, y: ZONE.y, width: ZONE.w, height: ZONE.h }} rx={0.9} /></clipPath>
@@ -101,8 +105,8 @@ function FinishPanel({ spec }: { spec: InstrumentSpec }) {
 }
 
 /**
- * One instrument: a small picture of it (finish, guard, pickups) beside its name, fit and which
- * pickups are on, so you can tell which instrument it is at a glance; then its controls with their
+ * One instrument: a small picture of it (finish, guard, pickups) beside its name and fit, so you
+ * can tell which instrument it is at a glance; then its controls with their
  * settings on the instrument's plate (chrome when the spec has one), then the reasons.
  * Returns null for an instrument with no spec in shared/my-instruments.ts.
  */
@@ -119,18 +123,6 @@ export function InstrumentCard({ layout, settings, family, showWhy, knobStyle }:
         <figcaption className="tj-instrument-info">
           <span className="tj-plate-title">{plateTitle(settings, family)}</span>
           {settings.fit && <p className="tj-note">{settings.fit}</p>}
-          <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
-            <span className="font-medium text-foreground">{lookLabel(spec)}</span>
-            {spec.pickups.map((p) => {
-              const on = pickupOn(spec, p, settings);
-              return (
-                <span key={p.position} className="inline-flex items-center gap-1">
-                  <span className={cn("size-1.5 rounded-full", on ? "bg-[#3fcf7a] shadow-[0_0_4px_#3fcf7a]" : "ring-1 ring-muted-foreground")} />
-                  {capital(p.position)} {PICKUP_TYPES[p.type].label} {on ? "on" : "off"}
-                </span>
-              );
-            })}
-          </span>
         </figcaption>
       </div>
       <PlateControls settings={settings} family={family} knobStyle={knobStyle} knobRows={spec.knobRows} className="tj-instrument-controls" plate={spec.controlPlate ? "chrome" : "panel"} />
