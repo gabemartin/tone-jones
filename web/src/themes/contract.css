@@ -1302,7 +1302,7 @@ textarea.tj-field {
 .tj-instrument-thumb {
   position: relative;
   flex: 0 0 auto;
-  width: clamp(110px, 26%, 168px);
+  width: clamp(130px, 30%, 200px);
   overflow: hidden;
   padding: 5px;
   border-radius: 9px;
