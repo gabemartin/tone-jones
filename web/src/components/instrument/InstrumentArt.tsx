@@ -9,34 +9,23 @@ import { Defs, FAMILY_DIMS, FinishFill, GUARD_FILL, isLightGuard, Pickup } from 
 import { pickupOn, type Settings } from "./settings";
 
 /**
- * Any bass or guitar as one card, a diagram rather than a likeness: a body in the finish's color and
- * texture holding the pickup area (in the guard's material, pickups in fixed slots along the
- * strings) and, under it, the controls with their settings on the instrument's plate. Every
- * instrument uses the same frame and slots, so a new spec draws without new geometry.
+ * Any bass or guitar as one card: a small diagram (not a likeness) to recognize it by, in the
+ * finish's color and texture with the pickups in fixed slots along the strings on the guard's
+ * material, and its controls with their settings on the instrument's plate. Every instrument uses
+ * the same frame and slots, so a new spec draws without new geometry.
  */
 
 /** The pickup area, in drawing units. Pickups keep their real proportions (inches), scaled up by SCALE. */
 const W = 26;
-const H = 7.4;
+const H = 6.4;
 const SCALE = 1.4;
 const BRIDGE_X = 1.3;
 /** Where each pickup position sits across the area (0 = bridge end, 1 = neck end). Same for every instrument. */
 const SLOT: Record<PickupPosition, number> = { bridge: 0.3, middle: 0.5, neck: 0.7 };
 const slotX = (p: PickupPosition) => W * SLOT[p];
 const ZONE = { x: 0.05, y: 0.05, w: W - 0.1, h: H - 0.1 };
-const LABEL = "#f3f4f6";
 
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-
-function Tag({ x, y, text, dim }: { x: number; y: number; text: string; dim?: boolean }) {
-  const w = text.length * 0.45 + 0.9;
-  return (
-    <g opacity={dim ? 0.5 : 1}>
-      <rect x={x - w / 2} y={y - 0.55} width={w} height={1.1} rx={0.55} fill="#000" fillOpacity="0.62" />
-      <text x={x} y={y + 0.26} textAnchor="middle" fontSize="0.74" fontWeight="600" fill={LABEL}>{text}</text>
-    </g>
-  );
-}
 
 /**
  * The pickup area: guard, bridge, pickups in their slots and the strings over them, bridge on the
@@ -47,7 +36,7 @@ export function PickupDiagram({ spec, settings, className }: { spec: InstrumentS
   const dims = FAMILY_DIMS[spec.family];
   const n = spec.strings.count;
   const ys = Array.from({ length: n }, (_, i) => -dims.strings + (2 * dims.strings * i) / (n - 1));
-  const midY = (H - 1.0) / 2;
+  const midY = H / 2;
   const stringY = (y: number) => midY + y * SCALE;
   const guard = spec.pickguard?.material;
 
@@ -101,9 +90,6 @@ export function PickupDiagram({ spec, settings, className }: { spec: InstrumentS
           </g>
         ))}
       </g>
-      {spec.pickups.map((p) => (
-        <Tag key={p.position} x={slotX(p.position)} y={H - 0.75} text={`${capital(p.position)} · ${PICKUP_TYPES[p.type].short}`} dim={!pickupOn(spec, p, settings)} />
-      ))}
 
     </svg>
   );
@@ -127,41 +113,40 @@ function FinishPanel({ spec }: { spec: InstrumentSpec }) {
 }
 
 /**
- * One instrument: name and fit, the body with its pickups and its controls on the instrument's
- * plate (chrome when the spec has one), a caption of finish and pickups on/off, then the reasons.
+ * One instrument: a small picture of it (finish, guard, pickups) beside its name, fit and which
+ * pickups are on, so you can tell which instrument it is at a glance; then its controls with their
+ * settings on the instrument's plate (chrome when the spec has one), then the reasons.
  * Returns null for an instrument with no spec in shared/my-instruments.ts.
  */
 export function InstrumentCard({ layout, settings, family, showWhy, knobStyle }: { layout?: string; settings: InstrumentView; family?: FamilyId; showWhy: boolean; knobStyle?: KnobStyle }) {
   const spec = specForLayout(layout);
   if (!spec) return null;
-  const config = spec.pickups.map((p) => PICKUP_TYPES[p.type].short).join("");
   return (
     <figure className="tj-instrument">
-      <div className="tj-instrument-grid">
       <div className="tj-instrument-head">
-        <span className="tj-plate-title">{plateTitle(settings, family)}</span>
-        {settings.fit && <p className="tj-note">{settings.fit}</p>}
+        <div className="tj-instrument-thumb">
+          <FinishPanel spec={spec} />
+          <PickupDiagram spec={spec} settings={settings} className="relative" />
+        </div>
+        <figcaption className="tj-instrument-info">
+          <span className="tj-plate-title">{plateTitle(settings, family)}</span>
+          {settings.fit && <p className="tj-note">{settings.fit}</p>}
+          <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+            <span className="font-medium text-foreground">{lookLabel(spec)}</span>
+            {spec.pickups.map((p) => {
+              const on = pickupOn(spec, p, settings);
+              return (
+                <span key={p.position} className="inline-flex items-center gap-1">
+                  <span className={cn("size-1.5 rounded-full", on ? "bg-[#3fcf7a] shadow-[0_0_4px_#3fcf7a]" : "ring-1 ring-muted-foreground")} />
+                  {capital(p.position)} {PICKUP_TYPES[p.type].label} {on ? "on" : "off"}
+                </span>
+              );
+            })}
+          </span>
+        </figcaption>
       </div>
-      <div className="tj-instrument-body">
-        <FinishPanel spec={spec} />
-        <PickupDiagram spec={spec} settings={settings} className="relative" />
-        <span className="tj-instrument-config">{config}</span>
-        <PlateControls settings={settings} family={family} knobStyle={knobStyle} knobRows={spec.knobRows} className="tj-instrument-controls" plate={spec.controlPlate ? "chrome" : "panel"} />
-      </div>
-      <figcaption className="tj-instrument-caption flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
-        <span className="font-medium text-foreground">{lookLabel(spec)}</span>
-        {spec.pickups.map((p) => {
-          const on = pickupOn(spec, p, settings);
-          return (
-            <span key={p.position} className="inline-flex items-center gap-1">
-              <span className={cn("size-1.5 rounded-full", on ? "bg-[#3fcf7a] shadow-[0_0_4px_#3fcf7a]" : "ring-1 ring-muted-foreground")} />
-              {capital(p.position)} {PICKUP_TYPES[p.type].label} {on ? "on" : "off"}
-            </span>
-          );
-        })}
-      </figcaption>
-      {showWhy && <PlateWhy settings={settings} family={family} className="tj-instrument-why" />}
-      </div>
+      <PlateControls settings={settings} family={family} knobStyle={knobStyle} knobRows={spec.knobRows} className="tj-instrument-controls" plate={spec.controlPlate ? "chrome" : "panel"} />
+      {showWhy && <PlateWhy settings={settings} family={family} />}
     </figure>
   );
 }

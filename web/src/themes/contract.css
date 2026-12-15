@@ -1279,60 +1279,34 @@ textarea.tj-field {
 
 /* One instrument: name and fit, then its body (finish) holding the pickup diagram and the controls plate. */
 .tj-instrument {
-  margin: 0;
-  container-type: inline-size;
-}
-
-.tj-instrument-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-/* Wide: the instrument at a readable size on the left, its name, caption and reasons beside it. */
-@container (min-width: 760px) {
-  .tj-instrument-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr;
-    grid-template-areas: "body head" "body caption" "body why";
-    gap: 10px 24px;
-    align-items: start;
-  }
-
-  .tj-instrument-head { grid-area: head; }
-  .tj-instrument-body { grid-area: body; }
-  .tj-instrument-caption { grid-area: caption; }
-  .tj-instrument-why { grid-area: why; }
-}
-
-.tj-instrument-head {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.tj-instrument-body {
-  position: relative;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  overflow: hidden;
-  padding: clamp(10px, 2.5%, 18px);
-  border-radius: 16px;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.45), 0 6px 16px rgb(0 0 0 / 0.25);
+  margin: 0;
 }
 
-.tj-instrument-config {
-  position: absolute;
-  top: 6px;
-  left: 6px;
-  padding: 1px 6px;
-  border-radius: 6px;
-  background: rgb(0 0 0 / 0.65);
-  color: #fff;
-  font: 600 11px/1.4 ui-monospace, monospace;
-  letter-spacing: 0.04em;
+/* A small picture of the instrument beside its name: enough to recognize it, never the focus. */
+.tj-instrument-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tj-instrument-thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(110px, 28%, 180px);
+  overflow: hidden;
+  padding: 5px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.45), 0 2px 6px rgb(0 0 0 / 0.2);
+}
+
+.tj-instrument-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
 
 /* The controls plate: real controls, recolored for the plate they sit on. */
@@ -1341,9 +1315,10 @@ textarea.tj-field {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  padding: 12px clamp(14px, 4%, 32px);
+  align-self: flex-start;
+  max-width: 100%;
+  gap: 12px 32px;
+  padding: 12px 28px;
   border-radius: 20px;
   --foreground: #f3f4f6;
   --muted-foreground: #d4d7dc;
@@ -1353,7 +1328,8 @@ textarea.tj-field {
   --color-muted-foreground: var(--muted-foreground);
   --color-secondary: var(--secondary);
   --color-border: var(--border);
-  background: rgb(0 0 0 / 0.42);
+  background: linear-gradient(180deg, #24272c, #16181b);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 2px 6px rgb(0 0 0 / 0.35);
   color: var(--foreground);
 }
 

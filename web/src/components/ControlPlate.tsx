@@ -1,4 +1,3 @@
-import { cn } from "cn";
 import type { FamilyId, InstrumentView } from "../../../shared/parts";
 import { layoutForControls, type InstrumentControl } from "../../../shared/instruments";
 import type { ControlSetting } from "../../../shared/types";
@@ -95,11 +94,11 @@ export function PlateControls({ settings, family, knobStyle = "range", knobRows 
 }
 
 /** Why each control is set the way it is. Draws nothing when no control says. */
-export function PlateWhy({ settings, family, className }: { settings: InstrumentView; family?: FamilyId; className?: string }) {
+export function PlateWhy({ settings, family }: { settings: InstrumentView; family?: FamilyId }) {
   const rows = plateRows(settings, family).filter(({ c }) => c?.why);
   if (!rows.length) return null;
   return (
-    <dl className={cn("tj-plate-why", className)}>
+    <dl className="tj-plate-why">
       {rows.map(({ c, name }) => (
         <div key={name}>
           <dt className="tj-knob-name">{name}</dt>
