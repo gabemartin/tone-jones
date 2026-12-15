@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { cn } from "cn";
-import { finishOf, lookLabel, PICKUP_TYPES, type InstrumentSpec, type PickupPosition } from "../../../../shared/instrument-spec";
+import { BRIDGES, finishOf, lookLabel, PICKUP_TYPES, type InstrumentSpec, type PickupPosition } from "../../../../shared/instrument-spec";
 import { layoutFor } from "../../../../shared/instruments";
 import { specForLayout } from "../../../../shared/my-instruments";
 import { Defs, FAMILY_DIMS, FinishFill, GUARD_FILL, isLightGuard, Knob, Pickup } from "./pieces";
@@ -66,8 +66,11 @@ export function InstrumentDrawing({ spec, settings, className }: { spec: Instrum
   };
 
   const guard = spec.pickguard?.material;
+  const ctrlText = spec.controlPlate ? "#16181b" : LABEL;
   const selAt = selector && selectedIndex(spec, settings);
-  const sel = selector && { x0: CTRL.x + CTRL.w - 7.5, x1: CTRL.x + CTRL.w - 1.5, y: CTRL.y + 1.55 };
+  // A plate's screws sit at its ends, so its switch starts a little further in.
+  const selEnd = CTRL.x + CTRL.w - (spec.controlPlate ? 2.0 : 1.5);
+  const sel = selector && { x0: selEnd - 6.0, x1: selEnd, y: CTRL.y + 1.55 };
   const stepX = (i: number) => sel!.x0 + ((sel!.x1 - sel!.x0) * i) / Math.max(1, selector!.labels!.length - 1);
 
   return (
@@ -80,6 +83,11 @@ export function InstrumentDrawing({ spec, settings, className }: { spec: Instrum
         <linearGradient id={`${id}-fade`} x1="0" x2="1">
           <stop offset="0.85" stopColor="#fff" />
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id={`${id}-plate`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f4f6f8" />
+          <stop offset="0.5" stopColor="#c4cad0" />
+          <stop offset="1" stopColor="#9aa1a8" />
         </linearGradient>
         <mask id={`${id}-fademask`} maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}><rect x={0} y={0} width={W - 1.6} height={H} fill={`url(#${id}-fade)`} /></mask>
       </defs>
@@ -106,7 +114,13 @@ export function InstrumentDrawing({ spec, settings, className }: { spec: Instrum
         </g>
       )}
 
-      {/* Bridge, pickups in their slots, then the strings over them. */}
+      {/* Bridge (with its plate under the bridge pickup on a Tele), pickups in their slots, then the strings over them. */}
+      {"plate" in BRIDGES[spec.bridge] && (
+        <g filter={`url(#${id}-shadow)`}>
+          <rect x={BRIDGE_X - 0.8} y={stringY(-dims.strings) - 0.9} width={slotX("bridge") - BRIDGE_X + 2.2} height={2 * dims.strings * SCALE + 1.8} rx={0.35} fill={`url(#${id}-plate)`} stroke="#6f767d" strokeWidth="0.05" />
+          {[-1, 1].map((s) => <circle key={s} cx={BRIDGE_X - 0.35} cy={midY + s * (dims.strings * SCALE + 0.5)} r={0.14} fill="#7d848b" stroke="#4d535a" strokeWidth="0.03" />)}
+        </g>
+      )}
       <rect x={BRIDGE_X - 0.5} y={stringY(-dims.strings) - 0.45} width={0.7} height={(2 * dims.strings) * SCALE + 0.9} rx={0.15} fill={`url(#${id}-chrome)`} filter={`url(#${id}-shadow)`} />
       {spec.pickups.map((p) => (
         <g key={p.position} transform={`translate(${slotX(p.position)} ${midY}) scale(${SCALE})`}>
@@ -126,7 +140,14 @@ export function InstrumentDrawing({ spec, settings, className }: { spec: Instrum
       ))}
 
       {/* Controls, in the instrument's order. */}
-      <rect x={CTRL.x} y={CTRL.y} width={CTRL.w} height={CTRL.h} rx={0.9} fill="#000" fillOpacity="0.38" />
+      {spec.controlPlate ? (
+        <g filter={`url(#${id}-shadow)`}>
+          <rect x={CTRL.x} y={CTRL.y} width={CTRL.w} height={CTRL.h} rx={CTRL.h / 2} fill={`url(#${id}-plate)`} stroke="#6f767d" strokeWidth="0.05" />
+          {[CTRL.x + 0.9, CTRL.x + CTRL.w - 0.9].map((x) => <circle key={x} cx={x} cy={CTRL.y + CTRL.h / 2} r={0.16} fill="#7d848b" stroke="#4d535a" strokeWidth="0.03" />)}
+        </g>
+      ) : (
+        <rect x={CTRL.x} y={CTRL.y} width={CTRL.w} height={CTRL.h} rx={0.9} fill="#000" fillOpacity="0.38" />
+      )}
       {knobs.map((k, i) => {
         const [x, y] = knobAt(i);
         const t = knobT(settings, k.name);
@@ -134,9 +155,9 @@ export function InstrumentDrawing({ spec, settings, className }: { spec: Instrum
           <g key={k.name}>
             <Knob id={id} at={[x, y]} t={t} style={spec.knobs} r={knobR} />
             {rows === 1 ? (
-              <text x={x} y={y + knobR + 1.2} textAnchor="middle" fontSize="0.75" fontWeight="600" fill={LABEL}>{shortName(k.name)}</text>
+              <text x={x} y={y + knobR + 1.2} textAnchor="middle" fontSize="0.75" fontWeight="600" fill={ctrlText}>{shortName(k.name)}</text>
             ) : (
-              <text x={x + knobR + 0.35} y={y + 0.27} fontSize="0.75" fontWeight="600" fill={LABEL}>{shortName(k.name)}</text>
+              <text x={x + knobR + 0.35} y={y + 0.27} fontSize="0.75" fontWeight="600" fill={ctrlText}>{shortName(k.name)}</text>
             )}
           </g>
         );
@@ -147,7 +168,7 @@ export function InstrumentDrawing({ spec, settings, className }: { spec: Instrum
           {selector.labels!.map((label, i) => (
             <g key={label}>
               <circle cx={stepX(i)} cy={sel.y} r={0.09} fill="#6b7178" />
-              <text x={stepX(i)} y={sel.y + 1.97} textAnchor="middle" fontSize="0.75" fontWeight={i === selAt ? 700 : 500} fill={LABEL} fillOpacity={i === selAt ? 1 : 0.55}>{label}</text>
+              <text x={stepX(i)} y={sel.y + 1.97} textAnchor="middle" fontSize="0.75" fontWeight={i === selAt ? 700 : 500} fill={ctrlText} fillOpacity={i === selAt ? 1 : 0.55}>{label}</text>
             </g>
           ))}
           {selAt != null && <circle cx={stepX(selAt)} cy={sel.y} r={0.36} fill={`url(#${id}-dome)`} stroke="#3b4046" strokeWidth="0.05" />}
