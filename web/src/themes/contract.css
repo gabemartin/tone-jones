@@ -1317,6 +1317,20 @@ textarea.tj-field {
   min-width: 0;
 }
 
+/* The instrument's outline as a glyph before its name, in the text color. */
+.tj-instrument-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tj-silhouette {
+  flex: none;
+  height: 22px;
+  width: auto;
+  fill: currentColor;
+  opacity: 0.85;
+}
+
 /* Wide: name and fit read first on the left, the thumbnail sits at the right edge. */
 @container (min-width: 640px) {
   .tj-instrument-thumb {

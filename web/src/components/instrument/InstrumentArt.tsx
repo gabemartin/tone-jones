@@ -7,6 +7,7 @@ import { PlateControls, PlateWhy, plateTitle } from "../ControlPlate";
 import type { KnobStyle } from "../KnobDial";
 import { Defs, FAMILY_DIMS, FinishFill, GUARD_FILL, isLightGuard, Pickup } from "./pieces";
 import { pickupOn, type Settings } from "./settings";
+import { Silhouette } from "./Silhouette";
 
 /**
  * Any bass or guitar as one card: a small diagram (not a likeness) to recognize it by, in the
@@ -121,7 +122,10 @@ export function InstrumentCard({ layout, settings, family, showWhy, knobStyle }:
           <PickupDiagram spec={spec} settings={settings} className="relative" />
         </div>
         <figcaption className="tj-instrument-info">
-          <span className="tj-plate-title">{plateTitle(settings, family)}</span>
+          <span className="tj-instrument-name">
+            <Silhouette spec={spec} />
+            <span className="tj-plate-title">{plateTitle(settings, family)}</span>
+          </span>
           {settings.fit && <p className="tj-note">{settings.fit}</p>}
         </figcaption>
       </div>
