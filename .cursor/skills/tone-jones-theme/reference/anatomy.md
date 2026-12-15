@@ -62,7 +62,7 @@ Inside bodies you will meet: `.tj-strip` (+ `.tj-strip-aside`), `.tj-blush`, `.t
   .tj-col.tj-col-aside.tj-sheet-sources  Sources module (grid-area "sources" under the aside on wide screens)
 ```
 
-Do not style inside `.tj-bass-figure`, `.tj-bass-plate`, or the GarageBand panel (`.tj-fit` wraps it and scales it with CSS zoom). Framing around them is fine.
+Do not style inside `.tj-instrument-figure`, `.tj-instrument-plate`, or the GarageBand panel (`.tj-fit` wraps it and scales it with CSS zoom). Framing around them is fine.
 
 ## Dialog
 
