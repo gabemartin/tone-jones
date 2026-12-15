@@ -1,7 +1,8 @@
 /**
  * How each of the user's instruments looks, matched to its control layout (shared/instruments.ts).
  * Adding an instrument = one entry here, picked from the catalogs in instrument-spec.ts.
- * Details nobody has confirmed yet are marked "assumed" so they're easy to correct.
+ * Details nobody has confirmed yet are marked "assumed" so they're easy to correct. controlRows are
+ * the knobs as they sit on the body, seen from the front with the neck to the right.
  */
 import type { InstrumentSpec } from "./instrument-spec.js";
 
@@ -19,6 +20,7 @@ export const MY_INSTRUMENTS: InstrumentSpec[] = [
     bridge: "fender-bass",
     strings: { count: 4, wound: "flat" },
     knobs: "dome",
+    controlRows: [["Tone", "Volume"]],
     hardware: "chrome",
   },
   {
@@ -35,6 +37,7 @@ export const MY_INSTRUMENTS: InstrumentSpec[] = [
     bridge: "fender-bass",
     strings: { count: 4, wound: "round" },
     knobs: "dome",
+    controlRows: [["Tone", "J volume", "P volume"]],
     hardware: "chrome",
   },
   {
@@ -51,6 +54,7 @@ export const MY_INSTRUMENTS: InstrumentSpec[] = [
     bridge: "fender-bass",
     strings: { count: 4, wound: "round" },
     knobs: "dome",
+    controlRows: [["Tone", "Bridge volume", "Neck volume"]],
     hardware: "chrome",
   },
   {
@@ -84,6 +88,7 @@ export const MY_INSTRUMENTS: InstrumentSpec[] = [
     bridge: "tele-ashtray",
     strings: { count: 6, wound: "round" },
     knobs: "dome",
+    controlRows: [["Tone", "Volume"]],
     hardware: "chrome",
   },
   {
@@ -101,6 +106,10 @@ export const MY_INSTRUMENTS: InstrumentSpec[] = [
     bridge: "tune-o-matic",
     strings: { count: 6, wound: "round" },
     knobs: "top-hat",
+    controlRows: [
+      ["Bridge volume", "Neck volume"],
+      ["Bridge tone", "Neck tone"],
+    ],
     hardware: "chrome",
   },
 ];

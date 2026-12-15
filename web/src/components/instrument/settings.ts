@@ -23,18 +23,17 @@ export function knobT(s: Settings | undefined, name: string): number | null {
 
 const ALIASES: Record<PickupSpec["position"], RegExp> = { neck: /neck|rhythm/i, middle: /middle/i, bridge: /bridge|treble/i };
 
-/** The selected selector label ("Bridge", "Rhythm", "Both"); null when the tone doesn't set it. */
-function selectedLabel(spec: InstrumentSpec, s?: Settings) {
+/** The layout's pickup selector, its position labels and the tone's position (1-based; null when unset). */
+export function selectorState(spec: InstrumentSpec, s?: Settings) {
   const selector = layoutFor(spec.layout, spec.family)?.controls.find((c) => c.kind === "selector");
-  const pos = selector && find(s, selector.name)?.position;
-  return selector && pos ? (selector.labels?.[pos - 1] ?? null) : null;
+  if (!selector?.labels) return null;
+  return { labels: selector.labels, value: find(s, selector.name)?.position ?? null };
 }
 
-/** Which way the selector is thrown: -1 toward the neck pickup, +1 toward the bridge, 0 between. */
-export function selectorShift(spec: InstrumentSpec, s?: Settings): number | null {
-  const label = selectedLabel(spec, s);
-  if (!label) return null;
-  return ALIASES.bridge.test(label) && !ALIASES.neck.test(label) ? 1 : ALIASES.neck.test(label) && !ALIASES.bridge.test(label) ? -1 : 0;
+/** The selected position's label ("Bridge", "Rhythm", "Both"); null when the tone doesn't set it. */
+function selectedLabel(spec: InstrumentSpec, s?: Settings) {
+  const state = selectorState(spec, s);
+  return state?.value ? (state.labels[state.value - 1] ?? null) : null;
 }
 
 /** A pickup is off when the selector leaves it out or its own volume ("Neck volume", "J volume") is at 0. */

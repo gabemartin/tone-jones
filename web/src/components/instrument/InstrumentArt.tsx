@@ -1,77 +1,90 @@
 import { useId } from "react";
 import { cn } from "cn";
-import { finishOf, lookLabel, PICKUP_TYPES, type InstrumentSpec } from "../../../../shared/instrument-spec";
+import { finishOf, lookLabel, PICKUP_TYPES, type InstrumentSpec, type PickupPosition } from "../../../../shared/instrument-spec";
 import { layoutFor } from "../../../../shared/instruments";
 import { specForLayout } from "../../../../shared/my-instruments";
-import { BODIES, PICKGUARDS } from "./geometry";
-import { BRIDGES, Body, ControlPlate, Defs, FAMILY_DIMS, Guard, Knob, Neck, Pickup, Selector, Strings, stringYs } from "./pieces";
-import { knobT, pickupOn, selectorShift, type Settings } from "./settings";
+import { Bridge, Defs, FinishPanel, FrameOverlay, Guard, Knob, Neck, Pickup, Selector, Strings, Tag } from "./pieces";
+import { knobT, pickupOn, selectorState, type Settings } from "./settings";
 
 /**
- * Any bass or guitar, drawn from its spec (shared/my-instruments.ts): the whole body as the audience
- * sees it, neck running off to the right. Pickups the tone leaves off are dimmed, knobs point at
- * the tone's settings and the selector is thrown to its position.
- *
- * geometry.ts lays parts out with the neck toward -x, so the drawing is mirrored into place. Knobs
- * are drawn outside the mirror so their pointers still turn clockwise.
+ * A diagram of any bass or guitar from its spec (shared/my-instruments.ts), not a portrait. Every
+ * instrument uses the same frame, so they read the same way: the body's finish fills it, a panel
+ * of the guard material sits behind the pickups, strings run from the bridge (left) to the neck
+ * (right), pickups sit at fixed neck/middle/bridge slots, and the knobs sit below in the rows the
+ * spec gives, each labeled and pointing at the tone's setting, with the selector beside them.
  */
 
-/** The frame, in inches: wide enough for the biggest bass body plus some neck. */
-const VIEW_W = 24;
-const VIEW_H = 15;
+const W = 400;
+const H = 240;
+/** Center line of the strings. */
+const MID = 70;
+const BRIDGE_X = 30;
+const NECK_X = 318;
+const SLOTS: Record<PickupPosition, number> = { neck: 272, middle: 216, bridge: 160 };
+const GUARD = { x: 118, y: 16, width: 200, height: 108 };
 
-const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const FAMILY = {
+  guitar: { gap: 11, gauges: [2.2, 1.9, 1.6, 1.35, 1.1, 0.95] },
+  bass: { gap: 15, gauges: [2.8, 2.4, 2.0, 1.7] },
+} as const;
+
+/** Controls area: first knob x, pitch, radius, label offset; rows' knob y by row count. */
+const KNOB = { x0: 52, pitch: 66, r: 13, label: 22 };
+const ROW_Y: Record<number, number[]> = { 1: [178], 2: [151, 197] };
+
+/** "Neck volume" → "N VOL", "Tone" → "TONE". */
+const abbr = (name: string) =>
+  name.toUpperCase().replace(/\bVOLUME\b/, "VOL").replace(/^NECK /, "N ").replace(/^BRIDGE /, "B ").replace(/^MIDDLE /, "M ");
+
+const POSITION_TAG: Record<PickupPosition, string> = { neck: "NECK", middle: "MID", bridge: "BRIDGE" };
 
 export function InstrumentDrawing({ spec, settings, className }: { spec: InstrumentSpec; settings?: Settings; className?: string }) {
   const id = useId().replace(/:/g, "");
-  const geo = BODIES[spec.body.shape];
-  const tail = Math.max(...geo.outline.map((p) => p[0]));
-  const left = -(tail + 0.8);
+  const finish = finishOf(spec.body.finish);
+  const fam = FAMILY[spec.family];
+  const n = spec.strings.count;
+  const ys = Array.from({ length: n }, (_, i) => MID + (i - (n - 1) / 2) * fam.gap);
 
-  const layoutControls = layoutFor(spec.layout, spec.family)?.controls ?? [];
-  const knobs = layoutControls.filter((c) => c.kind === "knob");
-  const perRow = Math.ceil(knobs.length / geo.knobRows.length);
-  const knobAt = (i: number) => {
-    const row = geo.knobRows[Math.floor(i / perRow)];
-    const j = i % perRow;
-    const a = (row.angle * Math.PI) / 180;
-    return [row.at[0] + Math.cos(a) * row.gap * j, row.at[1] + Math.sin(a) * row.gap * j] as const;
-  };
-  const knobR = FAMILY_DIMS[spec.family].knob;
-  const plateRow = geo.knobRows[0];
+  const knobNames = (layoutFor(spec.layout, spec.family)?.controls ?? []).filter((c) => c.kind === "knob").map((c) => c.name);
+  const rows = spec.controlRows ?? [knobNames];
+  const rowY = ROW_Y[rows.length] ?? ROW_Y[1];
+  const cols = Math.max(...rows.map((r) => r.length));
+  const selector = selectorState(spec, settings);
 
   return (
-    <svg viewBox={`${left} ${-VIEW_H / 2} ${VIEW_W} ${VIEW_H}`} role="img" aria-label={`${spec.layout}, ${lookLabel(spec)}`} className={cn("block h-auto w-full", className)}>
-      <Defs id={id} />
-      <rect x={left} y={-VIEW_H / 2} width={VIEW_W} height={VIEW_H} fill={`url(#${id}-stage)`} />
-      <g transform="scale(-1 1)">
-      <Body id={id} spec={spec} geo={geo} finish={finishOf(spec.body.finish)} />
-      {spec.pickguard && <Guard id={id} outline={PICKGUARDS[spec.pickguard.shape]} material={spec.pickguard.material} />}
-      {geo.plate && knobs.length > 0 && (
-        <ControlPlate id={id} angle={plateRow.angle} r={knobR * 1.45} points={[...knobs.map((_, i) => knobAt(i)), ...(geo.selector ? [geo.selector.at] : [])]} />
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${spec.layout}, ${lookLabel(spec)}`} className={cn("block h-auto w-full", className)}>
+      <Defs id={id} finish={finish} />
+      <FinishPanel id={id} finish={finish} />
+      {spec.pickguard && <Guard id={id} {...GUARD} material={spec.pickguard.material} />}
+      <Neck id={id} x={NECK_X} y0={ys[0] - fam.gap * 0.9} y1={ys[n - 1] + fam.gap * 0.9} fretboard={spec.neck.fretboard} />
+      <Bridge id={id} x={BRIDGE_X} ys={ys} />
+      {spec.pickups.map((p) => (
+        <Pickup key={p.position} id={id} x={SLOTS[p.position]} ys={ys} p={p} on={pickupOn(spec, p, settings)} />
+      ))}
+      <Strings x0={BRIDGE_X + 14} x1={W} ys={ys} gauges={fam.gauges} wound={spec.strings.wound} />
+      {spec.pickups.map((p) => (
+        <Tag key={p.position} x={SLOTS[p.position]} y={GUARD.y + GUARD.height + 12} text={POSITION_TAG[p.position]} dim={!pickupOn(spec, p, settings)} />
+      ))}
+      {rows.map((row, r) =>
+        row.map((name, c) => {
+          const x = KNOB.x0 + c * KNOB.pitch;
+          return (
+            <g key={name}>
+              <Knob id={id} x={x} y={rowY[r]} t={knobT(settings, name)} style={spec.knobs} r={KNOB.r} />
+              <Tag x={x} y={rowY[r] + KNOB.label} text={abbr(name)} />
+            </g>
+          );
+        }),
       )}
-      <Neck id={id} spec={spec} />
-      <g filter={`url(#${id}-shadow)`}>{BRIDGES[spec.bridge].draw(id, stringYs(spec, geo, 0))}</g>
-      {spec.pickups.map((p) => {
-        const x = geo.slots[p.position] ?? 0;
-        return (
-          <g key={p.position} transform={`translate(${x} 0)`}>
-            <Pickup id={id} p={p} ys={stringYs(spec, geo, x)} on={pickupOn(spec, p, settings)} />
-          </g>
-        );
-      })}
-      <Strings spec={spec} geo={geo} />
-      {geo.selector && layoutControls.some((c) => c.kind === "selector") && <Selector {...geo.selector} shift={selectorShift(spec, settings)} />}
-      </g>
-      {knobs.map((k, i) => {
-        const [x, y] = knobAt(i);
-        return <Knob key={k.name} id={id} at={[-x, y]} t={knobT(settings, k.name)} style={spec.knobs} r={knobR} />;
-      })}
+      {selector && <Selector x={KNOB.x0 + cols * KNOB.pitch - 22} y={(rowY[0] + rowY[rowY.length - 1]) / 2} labels={selector.labels} value={selector.value} />}
+      <FrameOverlay id={id} />
     </svg>
   );
 }
 
-/** The drawing with its pickup-config badge and a caption of finish and pickups on/off. */
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** The diagram with its pickup-config badge and a caption of finish and pickups on/off. */
 export function InstrumentArt({ layout, settings, className }: { layout?: string; settings?: Settings; className?: string }) {
   const spec = specForLayout(layout);
   if (!spec) return null;

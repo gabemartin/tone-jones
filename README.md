@@ -72,7 +72,7 @@ Parts and instruments are data, not code paths:
 
 - `shared/parts.ts`: every part (bass, rhythm, lead), its instrument family, and the GarageBand plug-ins it uses. Add a part here.
 - `shared/instruments.ts`: control layouts (Precision, P/J, Jazz, StingRay, Telecaster, Les Paul). Add one here to get a drawn control plate; otherwise pick Other in My gear and describe the controls.
-- `shared/my-instruments.ts`: how each of your instruments looks (body, finish, pickguard, neck, headstock, pickups, bridge, knobs), built from the catalogs in `shared/instrument-spec.ts`. One entry draws a bass or guitar on the tone sheet. Body and pickguard outlines live in `web/src/components/instrument/geometry.ts`; add a shape there to offer a new one.
+- `shared/my-instruments.ts`: how each of your instruments looks (body, finish, pickguard, neck, headstock, pickups, bridge, knobs), built from the catalogs in `shared/instrument-spec.ts`. One entry draws a bass or guitar on the tone sheet as a diagram: finish and guard texture, pickups at neck/middle/bridge, and knobs in the rows given by `controlRows`. Body, guard and headstock shapes are recorded but not drawn.
 - `shared/gear.ts`: the instrument fields. The edit dialog, validation and the lookup text all come from `INSTRUMENT_FIELDS`, so a new field is one entry.
 - `shared/garageband-guitar.ts`: Amp Designer and Pedalboard names, copied from GarageBand's own files.
 - `web/src/components/RigModules.tsx`: one tone-sheet module per plug-in. Swap one for a richer view without touching data code.

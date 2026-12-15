@@ -1,15 +1,15 @@
 /**
- * What an instrument looks like, as data: body, finish, pickguard, neck, headstock, pickups, bridge
- * and hardware. One InstrumentSpec draws one bass or guitar (web/src/components/instrument), so a new
- * instrument is a small entry in shared/my-instruments.ts, built from the catalogs below.
+ * What an instrument is, as data: body, finish, pickguard, neck, headstock, pickups, bridge, knobs.
+ * A new instrument is a small entry in shared/my-instruments.ts, built from the catalogs below.
  *
- * Every catalog is a plain record of id → description, so a future builder UI can list the choices
- * (labels, which family they suit) without knowing how they are drawn. Geometry lives with the
- * drawing code, keyed by the same ids.
+ * The drawing (web/src/components/instrument) is a diagram, not a portrait: it uses the finish and
+ * guard material for color and texture, and the pickups and control rows for layout. Body,
+ * pickguard and headstock shapes, bridge and inlays are recorded for a future builder UI but not
+ * drawn. Every catalog is a plain record of id → description so a builder can list the choices.
  */
 import type { FamilyId } from "./parts.js";
 
-/** Body outlines. Each one has a matching outline, pickup slots and control spots in bodies.ts. */
+/** Body shapes. Recorded, not drawn. */
 export const BODY_SHAPES = {
   tele: { label: "Telecaster", family: "guitar", note: "Single cutaway slab, flat top." },
   strat: { label: "Stratocaster", family: "guitar", note: "Offset double cutaway, contoured." },
@@ -21,7 +21,7 @@ export const BODY_SHAPES = {
 } as const satisfies Record<string, { label: string; family: FamilyId; note: string }>;
 export type BodyShape = keyof typeof BODY_SHAPES;
 
-/** Pickguard outlines. `body` is the outline each was cut for; they don't fit other bodies. */
+/** Pickguard shapes, by the body each was cut for. Recorded, not drawn: the diagram shows only the material. */
 export const PICKGUARD_SHAPES = {
   tele: { label: "Telecaster", body: "tele" },
   strat: { label: "Stratocaster (11-hole)", body: "strat" },
@@ -42,10 +42,7 @@ export const GUARD_MATERIALS = {
 } as const;
 export type GuardMaterial = keyof typeof GUARD_MATERIALS;
 
-/**
- * Headstock shapes, recorded for each instrument but not drawn yet: the art crops the neck before the
- * nut. When a full-length view is added, each id gets an outline here like the bodies have.
- */
+/** Headstock shapes. Recorded, not drawn. */
 export const HEADSTOCKS = {
   "fender-small": { label: "Fender small (6 in line)", tuners: "6 in line", angle: "flat", seenOn: "Telecaster, '50s/'60s Stratocaster, Squier Tele/Strat", note: "Rounded paddle; Tele is narrower with no flared tip, Strat flares at the end. One or two string trees." },
   "fender-large": { label: "Fender large (6 in line)", tuners: "6 in line", angle: "flat", seenOn: "'70s Stratocaster, some Squier", note: "Big CBS-era Strat paddle." },
@@ -136,6 +133,11 @@ export interface InstrumentSpec {
   bridge: BridgeType;
   strings: { count: 4 | 6; wound: "round" | "flat" };
   knobs: KnobStyle;
+  /**
+   * Where the knobs sit, seen from the front with the neck to the right: each row lists control
+   * names from the layout, top row nearest the strings. Omitted: one row in layout order.
+   */
+  controlRows?: string[][];
   hardware: "chrome" | "nickel" | "gold";
 }
 
