@@ -136,6 +136,8 @@ export interface InstrumentSpec {
   bridge: BridgeType;
   strings: { count: 4 | 6; wound: "round" | "flat" };
   knobs: KnobStyle;
+  /** Rows the knobs sit in, filled in layout order (a Les Paul's 2 x 2 is 2). Default 1. */
+  knobRows?: 1 | 2;
   hardware: "chrome" | "nickel" | "gold";
 }
 

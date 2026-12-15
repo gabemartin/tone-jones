@@ -1,18 +1,17 @@
 /**
- * The drawn parts of an instrument, each from its spec and body geometry. All in inches (see
- * geometry.ts); `id` scopes the gradient and filter ids to one drawing.
+ * The drawn parts of an instrument diagram: finish, guard, pickups and knobs. `id` scopes the
+ * gradient and filter ids to one drawing.
  */
 import type { ReactNode } from "react";
-import type { BridgeType, Finish, GuardMaterial, InstrumentSpec, KnobStyle, PickupSpec } from "../../../../shared/instrument-spec";
+import type { Finish, GuardMaterial, KnobStyle, PickupSpec } from "../../../../shared/instrument-spec";
 import { SWEEP } from "../../../../shared/knob";
-import { fretX, smoothPath, spreadAt, type BodyGeometry, type Pt } from "./geometry";
 
 type Xy = readonly [number, number];
 
-/** Per family: half-widths at the nut and (extended) at the saddle, string gauges, knob size. */
+/** Per family: string spread (outer string to center, inches) and gauges, thickest first. */
 export const FAMILY_DIMS = {
-  guitar: { neck: [0.83, 1.22], strings: 0.69, gauges: [0.075, 0.064, 0.054, 0.045, 0.036, 0.03], knob: 0.38, inlay: 0.12 },
-  bass: { neck: [0.8, 1.46], strings: 0.7, gauges: [0.15, 0.125, 0.105, 0.088], knob: 0.46, inlay: 0.16 },
+  guitar: { strings: 1.0, gauges: [0.075, 0.064, 0.054, 0.045, 0.036, 0.03] },
+  bass: { strings: 1.1, gauges: [0.15, 0.125, 0.105, 0.088] },
 } as const;
 
 const mix = (color: string, pct: number, toward: string) => `color-mix(in srgb, ${color} ${pct}%, ${toward})`;
@@ -118,11 +117,10 @@ export function Defs({ id }: { id: string }) {
   );
 }
 
-/* ---------- body ---------- */
+/* ---------- finish and guard ---------- */
 
-const BIG = { x: -30, y: -10, width: 50, height: 20 };
-
-function FinishFill({ id, finish }: { id: string; finish: Finish }) {
+/** The finish as a gradient with id `${id}-finish`. */
+export function FinishFill({ id, finish }: { id: string; finish: Finish }) {
   const g = `${id}-finish`;
   if (finish.kind === "burst") {
     const n = finish.colors.length;
@@ -148,128 +146,8 @@ function FinishFill({ id, finish }: { id: string; finish: Finish }) {
   );
 }
 
-export function Body({ id, spec, geo, finish }: { id: string; spec: InstrumentSpec; geo: BodyGeometry; finish: Finish }) {
-  const d = smoothPath(geo.outline);
-  const clip = `${id}-bodyclip`;
-  const binding = spec.body.binding === "cream" ? "#efe3c4" : spec.body.binding === "white" ? "#f6f4ee" : null;
-  return (
-    <g>
-      <defs>
-        <FinishFill id={id} finish={finish} />
-        <clipPath id={clip}><path d={d} /></clipPath>
-      </defs>
-      <path d={d} fill={`url(#${id}-finish)`} filter={`url(#${id}-lift)`} />
-      <g clipPath={`url(#${clip})`}>
-        {finish.kind === "burst" && finish.top === "flame" && <rect {...BIG} filter={`url(#${id}-flame)`} />}
-        {finish.kind === "solid" && finish.metallic && <rect {...BIG} filter={`url(#${id}-flake)`} opacity="0.2" />}
-        {geo.carved && <path d={d} fill={`url(#${id}-carve)`} />}
-        <path d={d} fill={`url(#${id}-coat)`} />
-        {binding ? (
-          <path d={d} fill="none" stroke={binding} strokeWidth="0.26" />
-        ) : (
-          <path d={d} fill="none" stroke="#fff" strokeOpacity="0.16" strokeWidth="0.14" />
-        )}
-      </g>
-      <path d={d} fill="none" stroke="#000" strokeOpacity="0.55" strokeWidth="0.05" />
-    </g>
-  );
-}
-
-const GUARD_FILL: Record<GuardMaterial, string> = { black: "#161618", white: "#f4f2ec", cream: "#ece2c6", tortoise: "#640a04", mint: "#dfe8d4" };
-
-export function Guard({ id, outline, material }: { id: string; outline: Pt[]; material: GuardMaterial }) {
-  const d = smoothPath(outline);
-  const clip = `${id}-guardclip`;
-  const light = material !== "black" && material !== "tortoise";
-  return (
-    <g filter={`url(#${id}-shadow)`}>
-      <clipPath id={clip}><path d={d} /></clipPath>
-      <g clipPath={`url(#${clip})`}>
-        <rect {...BIG} fill={GUARD_FILL[material]} />
-        {material === "tortoise" && <rect {...BIG} filter={`url(#${id}-tortoise)`} />}
-        <rect {...BIG} fill={`url(#${id}-sheen)`} opacity={light ? 1 : 0.5} />
-      </g>
-      {/* The bevel shows the layer under the top ply: dark on white guards, white on black ones. */}
-      <path d={d} fill="none" stroke={light ? "rgba(0,0,0,.35)" : "rgba(255,255,255,.55)"} strokeWidth="0.07" />
-    </g>
-  );
-}
-
-/* ---------- neck ---------- */
-
-const MARKERS = [3, 5, 7, 9, 12, 15, 17, 19, 21, 24];
-
-export function Neck({ id, spec }: { id: string; spec: InstrumentSpec }) {
-  const { scale, frets, fretboard, inlays, binding } = spec.neck;
-  const dims = FAMILY_DIMS[spec.family];
-  const half = (x: number) => spreadAt(x, scale, dims.neck[0], dims.neck[1]);
-  const nut = -scale;
-  const end = fretX(scale, frets) + 0.22;
-  const outline = `M${nut} ${-half(nut)}L${end} ${-half(end)}L${end} ${half(end)}L${nut} ${half(nut)}Z`;
-  const dot = fretboard === "maple" ? "#1d1d1d" : "#efe7d6";
-  const mid = (n: number) => (fretX(scale, n - 1) + fretX(scale, n)) / 2;
-
-  return (
-    <g filter={`url(#${id}-shadow)`}>
-      <path d={outline} fill={`url(#${id}-${fretboard})`} />
-      {MARKERS.filter((n) => n <= frets).map((n) => {
-        const x = mid(n);
-        if (inlays === "dots") {
-          const ys = n % 12 === 0 ? [-half(x) * 0.45, half(x) * 0.45] : [0];
-          return ys.map((y) => <circle key={`${n}${y}`} cx={x} cy={y} r={dims.inlay} fill={dot} />);
-        }
-        // Trapezoids and blocks span most of the fret space and board width; trapezoids widen toward the body.
-        const len = (fretX(scale, n) - fretX(scale, n - 1)) * 0.6;
-        const h = half(x) * 0.62;
-        const taper = inlays === "trapezoids" ? h * 0.2 : 0;
-        return (
-          <path key={n} d={`M${x - len / 2} ${-h + taper}L${x + len / 2} ${-h}L${x + len / 2} ${h}L${x - len / 2} ${h - taper}Z`} fill="#efe9dc" opacity="0.92" />
-        );
-      })}
-      {Array.from({ length: frets }, (_, i) => {
-        const x = fretX(scale, i + 1);
-        return (
-          <g key={i}>
-            <line x1={x + 0.035} y1={-half(x)} x2={x + 0.035} y2={half(x)} stroke="#000" strokeOpacity="0.3" strokeWidth="0.03" />
-            <line x1={x} y1={-half(x)} x2={x} y2={half(x)} stroke="#d4d8dc" strokeWidth="0.045" />
-          </g>
-        );
-      })}
-      {binding && (
-        <path d={`M${nut} ${-half(nut)}L${end} ${-half(end)}M${nut} ${half(nut)}L${end} ${half(end)}`} stroke="#efe3c4" strokeWidth="0.08" />
-      )}
-      <path d={outline} fill="none" stroke="#000" strokeOpacity="0.35" strokeWidth="0.04" />
-    </g>
-  );
-}
-
-/** Where each string crosses x (top string first). */
-export function stringYs(spec: InstrumentSpec, geo: BodyGeometry, x: number) {
-  const n = spec.strings.count;
-  const outer = spreadAt(Math.min(x, 0), spec.neck.scale, FAMILY_DIMS[spec.family].strings, geo.saddleSpread);
-  return Array.from({ length: n }, (_, i) => -outer + (2 * outer * i) / (n - 1));
-}
-
-export function Strings({ spec, geo }: { spec: InstrumentSpec; geo: BodyGeometry }) {
-  const color = spec.strings.wound === "flat" ? "#b9b4aa" : "#dfe3e7";
-  const gauges = FAMILY_DIMS[spec.family].gauges;
-  const nut = -spec.neck.scale;
-  const end = BRIDGES[spec.bridge].stringEnd;
-  const [a, b] = [stringYs(spec, geo, nut), stringYs(spec, geo, 0)];
-  return (
-    <g strokeLinecap="round" fill="none">
-      {a.map((y0, i) => {
-        const d = `M${nut} ${y0}L0 ${b[i]}L${end} ${b[i]}`;
-        return (
-          <g key={i}>
-            <path d={d} transform="translate(0 0.06)" stroke="#000" strokeOpacity="0.35" strokeWidth={gauges[i] + 0.03} />
-            <path d={d} stroke={color} strokeWidth={gauges[i]} />
-          </g>
-        );
-      })}
-    </g>
-  );
-}
+export const GUARD_FILL: Record<GuardMaterial, string> = { black: "#161618", white: "#f4f2ec", cream: "#ece2c6", tortoise: "#640a04", mint: "#dfe8d4" };
+export const isLightGuard = (m: GuardMaterial) => m !== "black" && m !== "tortoise";
 
 /* ---------- pickups ---------- */
 
@@ -336,88 +214,6 @@ export function Pickup({ id, p, ys, on }: { id: string; p: PickupSpec; ys: numbe
   );
 }
 
-/* ---------- bridges ---------- */
-
-interface BridgePart {
-  /** Where the strings end (anchor, ferrule or tailpiece). */
-  stringEnd: number;
-  draw: (id: string, ys: number[]) => ReactNode;
-}
-
-const chrome = (id: string) => `url(#${id}-chrome)`;
-const screw = (x: number, y: number, r = 0.07) => <circle key={`${x},${y}`} cx={x} cy={y} r={r} fill="#5d646b" />;
-
-export const BRIDGES: Record<BridgeType, BridgePart> = {
-  "tele-ashtray": {
-    stringEnd: 0.75,
-    draw: (id, ys) => (
-      <>
-        <rect x={-2.45} y={-1.7} width={3.45} height={3.4} rx={0.18} fill={chrome(id)} />
-        <rect x={-2.3} y={-1.55} width={0.15} height={3.1} rx={0.05} fill="#000" opacity="0.15" />
-        {[0, 2, 4].map((i) => (
-          <rect key={i} x={-0.05} y={ys[i] - 0.12} width={0.36} height={ys[i + 1] - ys[i] + 0.24} rx={0.15} fill={chrome(id)} stroke="#6f767d" strokeWidth="0.02" />
-        ))}
-        {ys.map((y) => screw(0.75, y, 0.06))}
-      </>
-    ),
-  },
-  "strat-trem": {
-    stringEnd: 0.45,
-    draw: (id, ys) => (
-      <>
-        <rect x={-0.55} y={-1.45} width={1.55} height={2.9} rx={0.12} fill={chrome(id)} />
-        {ys.map((y) => <rect key={y} x={-0.08} y={y - 0.16} width={0.48} height={0.32} rx={0.05} fill={chrome(id)} stroke="#6f767d" strokeWidth="0.02" />)}
-        {[-1.2, -0.72, -0.24, 0.24, 0.72, 1.2].map((y) => screw(-0.38, y, 0.05))}
-      </>
-    ),
-  },
-  "tune-o-matic": {
-    stringEnd: 1.55,
-    draw: (id, ys) => (
-      <>
-        <rect x={-0.16} y={-1.62} width={0.32} height={3.24} rx={0.14} fill={chrome(id)} />
-        {ys.map((y) => <rect key={y} x={-0.1} y={y - 0.1} width={0.2} height={0.2} rx={0.04} fill="#c9ced3" stroke="#6f767d" strokeWidth="0.02" />)}
-        {screw(0, -1.5, 0.11)}
-        {screw(0, 1.5, 0.11)}
-        <rect x={1.38} y={-1.6} width={0.34} height={3.2} rx={0.17} fill={chrome(id)} />
-        {screw(1.55, -1.42, 0.12)}
-        {screw(1.55, 1.42, 0.12)}
-      </>
-    ),
-  },
-  "fender-bass": {
-    stringEnd: 1.45,
-    draw: (id, ys) => (
-      <>
-        <rect x={-0.6} y={-1.45} width={2.3} height={2.9} rx={0.1} fill={chrome(id)} />
-        {ys.map((y) => (
-          <g key={y}>
-            <rect x={-0.1} y={y - 0.2} width={1.0} height={0.4} rx={0.08} fill={chrome(id)} stroke="#6f767d" strokeWidth="0.025" />
-            {screw(0.15, y, 0.06)}
-            {screw(0.6, y, 0.06)}
-          </g>
-        ))}
-        {[-1.15, 1.15].map((y) => screw(1.45, y, 0.08))}
-      </>
-    ),
-  },
-  "musicman-bass": {
-    stringEnd: 1.75,
-    draw: (id, ys) => (
-      <>
-        <path d="M-0.7 -1.75H1.6A0.9 1.75 0 0 1 1.6 1.75H-0.7Z" fill={chrome(id)} />
-        {ys.map((y) => (
-          <g key={y}>
-            <rect x={-0.15} y={y - 0.2} width={1.05} height={0.4} rx={0.1} fill={chrome(id)} stroke="#6f767d" strokeWidth="0.025" />
-            {screw(1.75, y, 0.09)}
-          </g>
-        ))}
-        {[-1.45, 1.45].map((y) => screw(-0.45, y, 0.08))}
-      </>
-    ),
-  },
-};
-
 /* ---------- controls ---------- */
 
 /** A knob whose pointer sits at the tone's setting; dimmed when the tone doesn't set it. */
@@ -450,43 +246,6 @@ export function Knob({ id, at, t, style, r }: { id: string; at: Xy; t: number | 
           {ptr(0.7, 0.98, "#222", r * 0.12)}
         </>
       )}
-    </g>
-  );
-}
-
-/** Blade (thrown along the strings) or toggle (thrown across them); shift −1 neck … +1 bridge. */
-export function Selector({ at, angle, kind, shift }: { at: Xy; angle: number; kind: "blade" | "toggle"; shift: number | null }) {
-  const s = shift ?? 0;
-  return (
-    <g transform={`translate(${at[0]} ${at[1]}) rotate(${angle})`} opacity={shift === null ? 0.55 : 1}>
-      {kind === "blade" ? (
-        <>
-          <rect x={-0.42} y={-0.08} width={0.84} height={0.16} rx={0.08} fill="#1d1f22" />
-          <rect x={s * 0.3 - 0.15} y={-0.12} width={0.3} height={0.24} rx={0.1} fill="#f3f4f6" stroke="#555" strokeWidth="0.02" />
-        </>
-      ) : (
-        <>
-          <circle r={0.5} fill="#efe6cf" stroke="rgba(0,0,0,.35)" strokeWidth="0.03" />
-          <circle r={0.2} fill="#c9ced3" stroke="#6f767d" strokeWidth="0.02" />
-          <line x1={0} y1={0} x2={0} y2={s * 0.42} stroke="#c9ced3" strokeWidth="0.09" strokeLinecap="round" />
-          <circle cx={0} cy={s * 0.42} r={0.15} fill="#f3ecd8" stroke="rgba(0,0,0,.4)" strokeWidth="0.02" />
-        </>
-      )}
-    </g>
-  );
-}
-
-/** A chrome plate around a row of controls (Tele, Jazz, StingRay). */
-export function ControlPlate({ id, points, angle, r }: { id: string; points: Xy[]; angle: number; r: number }) {
-  const rad = (angle * Math.PI) / 180;
-  const [ux, uy] = [Math.cos(rad), Math.sin(rad)];
-  const along = points.map(([x, y]) => x * ux + y * uy);
-  const across = points.map(([x, y]) => -x * uy + y * ux);
-  const [lo, hi] = [Math.min(...along) - r, Math.max(...along) + r];
-  const c = across.reduce((a, b) => a + b, 0) / across.length;
-  return (
-    <g filter={`url(#${id}-shadow)`} transform={`rotate(${angle})`}>
-      <rect x={lo} y={c - r} width={hi - lo} height={2 * r} rx={r} fill={`url(#${id}-chrome)`} />
     </g>
   );
 }

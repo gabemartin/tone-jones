@@ -101,6 +101,7 @@ export const MY_INSTRUMENTS: InstrumentSpec[] = [
     bridge: "tune-o-matic",
     strings: { count: 6, wound: "round" },
     knobs: "top-hat",
+    knobRows: 2,
     hardware: "chrome",
   },
 ];

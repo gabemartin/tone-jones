@@ -1346,9 +1346,9 @@ textarea.tj-field {
 }
 
 .tj-instrument-figure {
-  flex: 1 1 220px;
+  flex: 1 1 300px;
   min-width: 0;
-  max-width: 320px;
+  max-width: 420px;
 }
 
 .tj-instrument-plate {
