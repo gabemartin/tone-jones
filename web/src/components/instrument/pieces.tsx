@@ -1,11 +1,10 @@
 /**
- * The drawn parts of an instrument diagram: finish, guard and pickups. `id` scopes the
- * gradient and filter ids to one drawing.
+ * The drawn parts of the instrument thumbnail: finish and guard textures, and pickups as plain
+ * shapes by type. Deliberately abstract: enough to recognize the instrument, nothing more. `id`
+ * scopes the gradient and filter ids to one drawing.
  */
 import type { ReactNode } from "react";
 import type { Finish, GuardMaterial, PickupSpec } from "../../../../shared/instrument-spec";
-
-type Xy = readonly [number, number];
 
 /** Per family: string spread (outer string to center, inches) and gauges, thickest first. */
 export const FAMILY_DIMS = {
@@ -15,51 +14,10 @@ export const FAMILY_DIMS = {
 
 const mix = (color: string, pct: number, toward: string) => `color-mix(in srgb, ${color} ${pct}%, ${toward})`;
 
-/* ---------- defs ---------- */
-
+/** Textures: sheen and coat over guards and finishes, flake on metallics, flame on figured tops, tortoise guards. */
 export function Defs({ id }: { id: string }) {
   return (
     <defs>
-      <linearGradient id={`${id}-chrome`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#fbfcfd" />
-        <stop offset="0.45" stopColor="#aab1b9" />
-        <stop offset="0.55" stopColor="#e9ecef" />
-        <stop offset="1" stopColor="#7f868e" />
-      </linearGradient>
-      <radialGradient id={`${id}-dome`} cx="38%" cy="32%" r="70%">
-        <stop offset="0" stopColor="#ffffff" />
-        <stop offset="0.5" stopColor="#c3c9cf" />
-        <stop offset="1" stopColor="#6d747b" />
-      </radialGradient>
-      <radialGradient id={`${id}-amber`} cx="40%" cy="35%" r="70%">
-        <stop offset="0" stopColor="#f2b54e" />
-        <stop offset="0.6" stopColor="#a5600f" />
-        <stop offset="1" stopColor="#4a2405" />
-      </radialGradient>
-      <radialGradient id={`${id}-gold`} cx="38%" cy="32%" r="70%">
-        <stop offset="0" stopColor="#fff4c4" />
-        <stop offset="0.55" stopColor="#d6b04c" />
-        <stop offset="1" stopColor="#8a6a18" />
-      </radialGradient>
-      <linearGradient id={`${id}-cover`} x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stopColor="#333335" />
-        <stop offset="0.15" stopColor="#18181a" />
-        <stop offset="1" stopColor="#0a0a0b" />
-      </linearGradient>
-      <linearGradient id={`${id}-rosewood`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#5a3522" />
-        <stop offset="0.5" stopColor="#3b2216" />
-        <stop offset="1" stopColor="#24140c" />
-      </linearGradient>
-      <linearGradient id={`${id}-ebony`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#2a2220" />
-        <stop offset="1" stopColor="#100c0b" />
-      </linearGradient>
-      <linearGradient id={`${id}-maple`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#f2d49a" />
-        <stop offset="0.5" stopColor="#e8c47f" />
-        <stop offset="1" stopColor="#c99a55" />
-      </linearGradient>
       <linearGradient id={`${id}-sheen`} x1="0" y1="0" x2="0.6" y2="1">
         <stop offset="0" stopColor="#fff" stopOpacity="0.28" />
         <stop offset="0.5" stopColor="#fff" stopOpacity="0" />
@@ -68,22 +26,6 @@ export function Defs({ id }: { id: string }) {
         <stop offset="0" stopColor="#fff" stopOpacity="0.1" />
         <stop offset="0.3" stopColor="#fff" stopOpacity="0" />
       </linearGradient>
-      <radialGradient id={`${id}-carve`} cx="0.42" cy="0.4" r="0.6">
-        <stop offset="0" stopColor="#fff" stopOpacity="0.2" />
-        <stop offset="0.55" stopColor="#fff" stopOpacity="0" />
-        <stop offset="0.85" stopColor="#000" stopOpacity="0" />
-        <stop offset="1" stopColor="#000" stopOpacity="0.35" />
-      </radialGradient>
-      <radialGradient id={`${id}-stage`} cx="0.6" cy="0.45" r="0.8">
-        <stop offset="0" stopColor="#2a2c31" />
-        <stop offset="1" stopColor="#0d0e10" />
-      </radialGradient>
-      <filter id={`${id}-shadow`} x="-20%" y="-20%" width="140%" height="140%">
-        <feDropShadow dx="0" dy="0.07" stdDeviation="0.07" floodColor="#000" floodOpacity="0.5" />
-      </filter>
-      <filter id={`${id}-lift`} x="-10%" y="-10%" width="120%" height="125%">
-        <feDropShadow dx="0" dy="0.2" stdDeviation="0.25" floodColor="#000" floodOpacity="0.7" />
-      </filter>
       <filter id={`${id}-flake`} x="0" y="0" width="100%" height="100%">
         <feTurbulence type="fractalNoise" baseFrequency="9" numOctaves="1" seed="4" />
         <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -1.25" />
@@ -116,8 +58,6 @@ export function Defs({ id }: { id: string }) {
   );
 }
 
-/* ---------- finish and guard ---------- */
-
 /** The finish as a gradient with id `${id}-finish`. */
 export function FinishFill({ id, finish }: { id: string; finish: Finish }) {
   const g = `${id}-finish`;
@@ -148,66 +88,44 @@ export function FinishFill({ id, finish }: { id: string; finish: Finish }) {
 export const GUARD_FILL: Record<GuardMaterial, string> = { black: "#161618", white: "#f4f2ec", cream: "#ece2c6", tortoise: "#640a04", mint: "#dfe8d4" };
 export const isLightGuard = (m: GuardMaterial) => m !== "black" && m !== "tortoise";
 
-/* ---------- pickups ---------- */
+const COVER_FILL: Record<PickupSpec["cover"], string> = { chrome: "#9aa1a8", black: "#141416", open: "#141416", white: "#f1eee6", cream: "#ece1c2" };
 
-function Poles({ x, ys, r }: { x: number; ys: number[]; r: number }) {
-  return <>{ys.map((y) => <circle key={y} cx={x} cy={y} r={r} fill="#d7dce1" stroke="#5d646b" strokeWidth="0.02" />)}</>;
-}
-
-const COVER_FILL: Record<PickupSpec["cover"], string> = { chrome: "chrome", black: "cover", open: "cover", white: "#f1eee6", cream: "#ece1c2" };
-const fillOf = (id: string, cover: PickupSpec["cover"]) => (COVER_FILL[cover].startsWith("#") ? COVER_FILL[cover] : `url(#${id}-${COVER_FILL[cover]})`);
-
-/** A pickup centered on (0, 0), sized to span the strings at its slot. */
-export function Pickup({ id, p, ys, on }: { id: string; p: PickupSpec; ys: number[]; on: boolean }) {
+/**
+ * A pickup centered on (0, 0) as a plain shape that spans the strings: one bar per coil, so a
+ * single-coil, a humbucker and a split P read differently at a glance. Dimmed when the tone leaves it off.
+ */
+export function Pickup({ p, ys, on }: { p: PickupSpec; ys: number[]; on: boolean }) {
   const span = ys[ys.length - 1] - ys[0];
-  const box = (w: number, h: number, rx: number, fill: string, cx = 0, cy = 0) => (
-    <rect x={cx - w / 2} y={cy - h / 2} width={w} height={h} rx={rx} fill={fill} stroke={p.cover === "chrome" ? "#6f767d" : "rgba(255,255,255,.22)"} strokeWidth="0.03" />
+  const fill = COVER_FILL[p.cover];
+  const edge = p.cover === "black" || p.cover === "open" ? "rgba(255,255,255,.55)" : "rgba(0,0,0,.45)";
+  const bar = (w: number, h: number, cx = 0, cy = 0, rx = Math.min(w, h) / 2) => (
+    <rect key={`${cx},${cy}`} x={cx - w / 2} y={cy - h / 2} width={w} height={h} rx={rx} fill={fill} stroke={edge} strokeWidth="0.1" />
   );
-  const fill = fillOf(id, p.cover);
+  const h = span + 0.6;
   let body: ReactNode;
   switch (p.type) {
     case "single":
-      body = <>{box(0.72, span + 0.9, 0.3, fill)}{p.cover !== "chrome" && <Poles x={0} ys={ys} r={0.09} />}</>;
+      body = bar(0.6, h);
+      break;
+    case "jazz-single":
+      body = bar(0.7, h + 0.4);
       break;
     case "p90":
-      body = <>{box(1.35, span + 1.2, 0.12, fill)}<Poles x={0} ys={ys} r={0.1} /></>;
+      body = bar(1.1, h, 0, 0, 0.15);
       break;
     case "humbucker":
-      body = (
-        <>
-          {p.ring && box(1.85, span + 1.25, 0.22, p.ring === "cream" ? "#ece1c2" : "#1a1a1c")}
-          {p.cover === "open" ? (
-            <>{box(0.68, span + 0.65, 0.12, fill, -0.36)}{box(0.68, span + 0.65, 0.12, fill, 0.36)}<Poles x={-0.36} ys={ys} r={0.08} /><Poles x={0.36} ys={ys} r={0.08} /></>
-          ) : (
-            <>{box(1.45, span + 0.65, 0.12, fill)}<Poles x={-0.36} ys={ys} r={0.085} /></>
-          )}
-        </>
-      );
+    case "bass-humbucker":
+      body = [bar(0.6, h, -0.38, 0, 0.2), bar(0.6, h, 0.38, 0, 0.2)];
       break;
     case "split-coil": {
-      // Two halves: E/A toward the neck, D/G toward the bridge, two poles per string.
-      const halves = [ys.slice(0, ys.length / 2), ys.slice(ys.length / 2)];
-      body = halves.map((h, i) => {
-        const cx = i === 0 ? -0.42 : 0.42;
-        const cy = (h[0] + h[h.length - 1]) / 2;
-        return (
-          <g key={i}>
-            {box(0.78, h[h.length - 1] - h[0] + 1.25, 0.18, fill, cx, cy)}
-            <Poles x={cx} ys={h.flatMap((y) => [y - 0.2, y + 0.2])} r={0.11} />
-          </g>
-        );
-      });
+      // Two halves offset along the strings: E/A toward the neck, D/G toward the bridge.
+      const half = span / 2 + 0.35;
+      body = [bar(0.65, half, -0.4, -span / 4 - 0.05, 0.2), bar(0.65, half, 0.4, span / 4 + 0.05, 0.2)];
       break;
     }
-    case "jazz-single":
-      body = <>{box(0.8, span + 1.45, 0.4, fill)}<Poles x={0} ys={ys.flatMap((y) => [y - 0.17, y + 0.17])} r={0.09} /></>;
-      break;
-    case "bass-humbucker":
-      body = <>{box(1.6, span + 1.4, 0.3, fill)}<Poles x={-0.4} ys={ys} r={0.18} /><Poles x={0.4} ys={ys} r={0.18} /></>;
-      break;
   }
   return (
-    <g opacity={on ? 1 : 0.32} filter={`url(#${id}-shadow)`} transform={p.slant ? `rotate(${p.slant})` : undefined}>
+    <g opacity={on ? 1 : 0.3} transform={p.slant ? `rotate(${p.slant})` : undefined}>
       {body}
     </g>
   );

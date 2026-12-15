@@ -49,48 +49,36 @@ export function PickupDiagram({ spec, settings, className }: { spec: InstrumentS
           <stop offset="0.85" stopColor="#fff" />
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
-        <linearGradient id={`${id}-plate`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f4f6f8" />
-          <stop offset="0.5" stopColor="#c4cad0" />
-          <stop offset="1" stopColor="#9aa1a8" />
-        </linearGradient>
         <mask id={`${id}-fademask`} maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}><rect x={0} y={0} width={W - 0.4} height={H} fill={`url(#${id}-fade)`} /></mask>
       </defs>
 
       {/* Guard: the pickup area in the guard's material. */}
       {guard && (
-        <g filter={`url(#${id}-shadow)`}>
+        <g>
           <g clipPath={`url(#${id}-zone)`}>
             <rect x={ZONE.x} y={ZONE.y} width={ZONE.w} height={ZONE.h} fill={GUARD_FILL[guard]} />
             {guard === "tortoise" && <rect x={ZONE.x} y={ZONE.y} width={ZONE.w} height={ZONE.h} filter={`url(#${id}-tortoise)`} />}
             <rect x={ZONE.x} y={ZONE.y} width={ZONE.w} height={ZONE.h} fill={`url(#${id}-sheen)`} opacity={isLightGuard(guard) ? 1 : 0.5} />
           </g>
-          <rect x={ZONE.x} y={ZONE.y} width={ZONE.w} height={ZONE.h} rx={0.9} fill="none" stroke={isLightGuard(guard) ? "rgba(0,0,0,.3)" : "rgba(255,255,255,.45)"} strokeWidth="0.07" />
+          <rect x={ZONE.x} y={ZONE.y} width={ZONE.w} height={ZONE.h} rx={0.9} fill="none" stroke={isLightGuard(guard) ? "rgba(0,0,0,.3)" : "rgba(255,255,255,.45)"} strokeWidth="0.12" />
         </g>
       )}
 
-      {/* Bridge (with its plate under the bridge pickup on a Tele), pickups in their slots, then the strings over them. */}
+      {/* Bridge (on a plate under the bridge pickup on a Tele), pickups in their slots, strings over them. */}
       {"plate" in BRIDGES[spec.bridge] && (
-        <g filter={`url(#${id}-shadow)`}>
-          <rect x={BRIDGE_X - 0.8} y={stringY(-dims.strings) - 0.9} width={slotX("bridge") - BRIDGE_X + 2.2} height={2 * dims.strings * SCALE + 1.8} rx={0.35} fill={`url(#${id}-plate)`} stroke="#6f767d" strokeWidth="0.05" />
-          {[-1, 1].map((s) => <circle key={s} cx={BRIDGE_X - 0.35} cy={midY + s * (dims.strings * SCALE + 0.5)} r={0.14} fill="#7d848b" stroke="#4d535a" strokeWidth="0.03" />)}
-        </g>
+        <rect x={BRIDGE_X - 0.8} y={stringY(-dims.strings) - 0.9} width={slotX("bridge") - BRIDGE_X + 2.2} height={2 * dims.strings * SCALE + 1.8} rx={0.35} fill="#c4cad0" stroke="#6f767d" strokeWidth="0.08" />
       )}
-      <rect x={BRIDGE_X - 0.5} y={stringY(-dims.strings) - 0.45} width={0.7} height={(2 * dims.strings) * SCALE + 0.9} rx={0.15} fill={`url(#${id}-chrome)`} filter={`url(#${id}-shadow)`} />
+      <rect x={BRIDGE_X - 0.5} y={stringY(-dims.strings) - 0.45} width={0.7} height={2 * dims.strings * SCALE + 0.9} rx={0.15} fill="#b8bec5" stroke="#6f767d" strokeWidth="0.08" />
       {spec.pickups.map((p) => (
         <g key={p.position} transform={`translate(${slotX(p.position)} ${midY}) scale(${SCALE})`}>
-          <Pickup id={id} p={p} ys={ys} on={pickupOn(spec, p, settings)} />
+          <Pickup p={p} ys={ys} on={pickupOn(spec, p, settings)} />
         </g>
       ))}
-      <g mask={`url(#${id}-fademask)`} strokeLinecap="round">
+      <g mask={`url(#${id}-fademask)`} opacity="0.5">
         {ys.map((y, i) => (
-          <g key={i}>
-            <line x1={BRIDGE_X} y1={stringY(y) + 0.05} x2={W} y2={stringY(y) + 0.05} stroke="#000" strokeOpacity="0.45" strokeWidth={dims.gauges[i] * SCALE + 0.05} />
-            <line x1={BRIDGE_X} y1={stringY(y)} x2={W} y2={stringY(y)} stroke={spec.strings.wound === "flat" ? "#b9b4aa" : "#dfe3e7"} strokeWidth={dims.gauges[i] * SCALE} />
-          </g>
+          <line key={i} x1={BRIDGE_X} y1={stringY(y)} x2={W} y2={stringY(y)} stroke={isLightGuard(guard ?? "black") ? "#6b7178" : "#c9ced3"} strokeWidth={Math.max(0.12, dims.gauges[i] * SCALE)} />
         ))}
       </g>
-
     </svg>
   );
 }
