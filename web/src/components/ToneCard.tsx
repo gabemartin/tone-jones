@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import type { Source, ToneResult } from "../../../shared/types";
 import { layoutForControls } from "../../../shared/instruments";
-import { instrumentView, partOf, PARTS } from "../../../shared/parts";
+import { instrumentView, partOf, PARTS, type InstrumentView } from "../../../shared/parts";
 import { splitRows } from "../../../shared/garageband";
 import { ControlPlate, plateTitle, tabTitle } from "./ControlPlate";
-import { InstrumentArt } from "./instrument/InstrumentArt";
+import { InstrumentCard } from "./instrument/InstrumentArt";
+import { specForLayout } from "../../../shared/my-instruments";
 import { RIG_MODULES } from "./RigModules";
 import { KnobRow, SourceTag } from "./KnobRow";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -61,6 +62,7 @@ export function ToneCard({
   const alsoFound = library.filter((s) => !cited.has(s.url));
   const { family } = view;
   const familyId = PARTS[partOf(tone)].family;
+  const layoutOf = (b: InstrumentView) => layoutForControls(b.name, b.controls.map((c) => c.control), familyId)?.label;
   const { instrumentRows, interfaceRows, rest } = splitRows(tone);
   // The Bass Amp Designer module lists leftover rows itself; other families get their own module.
   const extras = family.plugins.includes("bassAmpDesigner") ? [] : rest;
@@ -138,17 +140,12 @@ export function ToneCard({
             >
               {instruments.map((b, i) => (
                 <TabsContent key={i} value={i} className="tj-tab-panel">
-                  <div className="tj-instrument-setup" data-family={familyId}>
-                    {/* Draws nothing for an instrument with no spec in shared/my-instruments.ts. */}
-                    <InstrumentArt
-                      className="tj-instrument-figure"
-                      layout={layoutForControls(b.name, b.controls.map((control) => control.control), familyId)?.label}
-                      settings={b}
-                    />
-                    <div className="tj-instrument-plate">
-                      <ControlPlate settings={b} family={familyId} showWhy={showWhy} knobStyle={knobStyle} />
-                    </div>
-                  </div>
+                  {/* An instrument with no spec in shared/my-instruments.ts gets the plate on its own. */}
+                  {specForLayout(layoutOf(b)) ? (
+                    <InstrumentCard layout={layoutOf(b)} settings={b} family={familyId} showWhy={showWhy} knobStyle={knobStyle} />
+                  ) : (
+                    <ControlPlate settings={b} family={familyId} showWhy={showWhy} knobStyle={knobStyle} />
+                  )}
                 </TabsContent>
               ))}
               <div className="tj-divider">

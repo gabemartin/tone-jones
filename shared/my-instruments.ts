@@ -51,6 +51,7 @@ export const MY_INSTRUMENTS: InstrumentSpec[] = [
     bridge: "fender-bass",
     strings: { count: 4, wound: "round" },
     knobs: "dome",
+    controlPlate: true,
     hardware: "chrome",
   },
   {
@@ -67,6 +68,7 @@ export const MY_INSTRUMENTS: InstrumentSpec[] = [
     bridge: "musicman-bass",
     strings: { count: 4, wound: "round" },
     knobs: "dome",
+    controlPlate: true,
     hardware: "chrome",
   },
   {
@@ -84,6 +86,7 @@ export const MY_INSTRUMENTS: InstrumentSpec[] = [
     bridge: "tele-ashtray",
     strings: { count: 6, wound: "round" },
     knobs: "dome",
+    controlPlate: true,
     hardware: "chrome",
   },
   {
@@ -101,6 +104,7 @@ export const MY_INSTRUMENTS: InstrumentSpec[] = [
     bridge: "tune-o-matic",
     strings: { count: 6, wound: "round" },
     knobs: "top-hat",
+    knobRows: 2,
     hardware: "chrome",
   },
 ];

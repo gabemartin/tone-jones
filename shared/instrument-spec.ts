@@ -104,12 +104,13 @@ export interface PickupSpec {
 }
 
 export const BRIDGES = {
-  "tele-ashtray": { label: "Tele plate, 3 barrel saddles", family: "guitar" },
+  // plate: the bridge is a chrome plate the bridge pickup sits in.
+  "tele-ashtray": { label: "Tele plate, 3 barrel saddles", family: "guitar", plate: true },
   "strat-trem": { label: "Strat tremolo, 6 saddles", family: "guitar" },
   "tune-o-matic": { label: "Tune-o-matic and stopbar", family: "guitar" },
   "fender-bass": { label: "Fender 4-saddle bass bridge", family: "bass" },
   "musicman-bass": { label: "Music Man string-through plate", family: "bass" },
-} as const satisfies Record<string, { label: string; family: FamilyId }>;
+} as const satisfies Record<string, { label: string; family: FamilyId; plate?: boolean }>;
 export type BridgeType = keyof typeof BRIDGES;
 
 export const KNOB_STYLES = {
@@ -136,6 +137,10 @@ export interface InstrumentSpec {
   bridge: BridgeType;
   strings: { count: 4 | 6; wound: "round" | "flat" };
   knobs: KnobStyle;
+  /** The knobs and selector sit on a chrome control plate (Tele, Jazz, StingRay). */
+  controlPlate?: boolean;
+  /** Rows the knobs sit in, filled in layout order (a Les Paul's 2 x 2 is 2). Default 1. */
+  knobRows?: 1 | 2;
   hardware: "chrome" | "nickel" | "gold";
 }
 
