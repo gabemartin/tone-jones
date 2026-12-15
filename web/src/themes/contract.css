@@ -1279,10 +1279,31 @@ textarea.tj-field {
 
 /* One instrument: name and fit, then its body (finish) holding the pickup diagram and the controls plate. */
 .tj-instrument {
+  margin: 0;
+  container-type: inline-size;
+}
+
+.tj-instrument-grid {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin: 0;
+}
+
+/* Wide: the instrument at a readable size on the left, its name, caption and reasons beside it. */
+@container (min-width: 760px) {
+  .tj-instrument-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "body head" "body caption" "body why";
+    gap: 10px 24px;
+    align-items: start;
+  }
+
+  .tj-instrument-head { grid-area: head; }
+  .tj-instrument-body { grid-area: body; }
+  .tj-instrument-caption { grid-area: caption; }
+  .tj-instrument-why { grid-area: why; }
 }
 
 .tj-instrument-head {

@@ -137,6 +137,7 @@ export function InstrumentCard({ layout, settings, family, showWhy, knobStyle }:
   const config = spec.pickups.map((p) => PICKUP_TYPES[p.type].short).join("");
   return (
     <figure className="tj-instrument">
+      <div className="tj-instrument-grid">
       <div className="tj-instrument-head">
         <span className="tj-plate-title">{plateTitle(settings, family)}</span>
         {settings.fit && <p className="tj-note">{settings.fit}</p>}
@@ -147,7 +148,7 @@ export function InstrumentCard({ layout, settings, family, showWhy, knobStyle }:
         <span className="tj-instrument-config">{config}</span>
         <PlateControls settings={settings} family={family} knobStyle={knobStyle} knobRows={spec.knobRows} className="tj-instrument-controls" plate={spec.controlPlate ? "chrome" : "panel"} />
       </div>
-      <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+      <figcaption className="tj-instrument-caption flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
         <span className="font-medium text-foreground">{lookLabel(spec)}</span>
         {spec.pickups.map((p) => {
           const on = pickupOn(spec, p, settings);
@@ -159,7 +160,8 @@ export function InstrumentCard({ layout, settings, family, showWhy, knobStyle }:
           );
         })}
       </figcaption>
-      {showWhy && <PlateWhy settings={settings} family={family} />}
+      {showWhy && <PlateWhy settings={settings} family={family} className="tj-instrument-why" />}
+      </div>
     </figure>
   );
 }
