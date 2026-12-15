@@ -1,10 +1,11 @@
-import type { ComponentType, ReactNode } from "react";
-import type { ControlSetting, Source, ToneResult } from "../../../shared/types";
+import type { ReactNode } from "react";
+import type { Source, ToneResult } from "../../../shared/types";
 import { layoutForControls } from "../../../shared/instruments";
-import { instrumentView, partOf, PARTS, type FamilyId } from "../../../shared/parts";
+import { instrumentView, partOf, PARTS, type InstrumentView } from "../../../shared/parts";
 import { splitRows } from "../../../shared/garageband";
 import { ControlPlate, plateTitle, tabTitle } from "./ControlPlate";
-import { BassIllustration } from "./BassIllustration";
+import { InstrumentCard } from "./instrument/InstrumentArt";
+import { specForLayout } from "../../../shared/my-instruments";
 import { RIG_MODULES } from "./RigModules";
 import { KnobRow, SourceTag } from "./KnobRow";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -15,11 +16,6 @@ import { provenance, toneNumber, tuningParts } from "@/setup-preview";
 import type { AmpView } from "@/prefs";
 
 export type { KnobStyle };
-
-/** Instrument drawings by family. A family without one shows just its control plate. */
-const ILLUSTRATIONS: Partial<Record<FamilyId, ComponentType<{ className?: string; layout?: string; settings?: { controls: ControlSetting[] } }>>> = {
-  bass: BassIllustration,
-};
 
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -76,7 +72,7 @@ export function ToneCard({
   const alsoFound = library.filter((s) => !cited.has(s.url));
   const { family } = view;
   const familyId = PARTS[partOf(tone)].family;
-  const Illustration = ILLUSTRATIONS[familyId];
+  const layoutOf = (b: InstrumentView) => layoutForControls(b.name, b.controls.map((c) => c.control), familyId)?.label;
   const { instrumentRows, interfaceRows, rest } = splitRows(tone);
   // The Bass Amp Designer module lists leftover rows itself; other families get their own module.
   const extras = family.plugins.includes("bassAmpDesigner") ? [] : rest;
@@ -154,18 +150,12 @@ export function ToneCard({
             >
               {instruments.map((b, i) => (
                 <TabsContent key={i} value={i} className="tj-tab-panel">
-                  <div className="tj-bass-setup" data-family={familyId}>
-                    {Illustration && (
-                      <Illustration
-                        className="tj-bass-figure"
-                        layout={layoutForControls(b.name, b.controls.map((control) => control.control), familyId)?.label}
-                        settings={b}
-                      />
-                    )}
-                    <div className="tj-bass-plate">
-                      <ControlPlate settings={b} family={familyId} showWhy={showWhy} knobStyle={knobStyle} />
-                    </div>
-                  </div>
+                  {/* An instrument with no spec in shared/my-instruments.ts gets the plate on its own. */}
+                  {specForLayout(layoutOf(b)) ? (
+                    <InstrumentCard layout={layoutOf(b)} settings={b} family={familyId} showWhy={showWhy} knobStyle={knobStyle} />
+                  ) : (
+                    <ControlPlate settings={b} family={familyId} showWhy={showWhy} knobStyle={knobStyle} />
+                  )}
                 </TabsContent>
               ))}
               <div className="tj-divider">

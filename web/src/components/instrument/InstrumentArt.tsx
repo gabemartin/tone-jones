@@ -1,0 +1,132 @@
+import { useId } from "react";
+import { cn } from "cn";
+import { BRIDGES, finishOf, lookLabel, PICKUP_TYPES, type InstrumentSpec, type PickupPosition } from "../../../../shared/instrument-spec";
+import type { FamilyId, InstrumentView } from "../../../../shared/parts";
+import { specForLayout } from "../../../../shared/my-instruments";
+import { PlateControls, PlateWhy, plateTitle } from "../ControlPlate";
+import type { KnobStyle } from "../KnobDial";
+import { Defs, FAMILY_DIMS, FinishFill, GUARD_FILL, isLightGuard, Pickup } from "./pieces";
+import { pickupOn, type Settings } from "./settings";
+
+/**
+ * Any bass or guitar as one card: a small diagram (not a likeness) to recognize it by, in the
+ * finish's color and texture with the pickups in fixed slots along the strings on the guard's
+ * material, and its controls with their settings on the instrument's plate. Every instrument uses
+ * the same frame and slots, so a new spec draws without new geometry.
+ */
+
+/** The pickup area, in drawing units. Pickups keep their real proportions (inches), scaled up by SCALE. */
+const W = 26;
+const H = 6.4;
+const SCALE = 1.4;
+const BRIDGE_X = 1.3;
+/** Where each pickup position sits across the area (0 = bridge end, 1 = neck end). Same for every instrument. */
+const SLOT: Record<PickupPosition, number> = { bridge: 0.3, middle: 0.5, neck: 0.7 };
+const slotX = (p: PickupPosition) => W * SLOT[p];
+const ZONE = { x: 0.05, y: 0.05, w: W - 0.1, h: H - 0.1 };
+
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** What the thumbnail shows, for screen readers: "3-tone sunburst · white guard. Neck split-coil P on, bridge J single-coil on". */
+const describe = (spec: InstrumentSpec, settings?: Settings) =>
+  `${lookLabel(spec)}. ${capital(spec.pickups.map((p) => `${p.position} ${PICKUP_TYPES[p.type].label} ${pickupOn(spec, p, settings) ? "on" : "off"}`).join(", "))}`;
+
+/**
+ * The pickup area: guard, bridge, pickups in their slots and the strings over them, bridge on the
+ * left and lowest string on top. Pickups the tone leaves off are dimmed.
+ */
+export function PickupDiagram({ spec, settings, className }: { spec: InstrumentSpec; settings?: Settings; className?: string }) {
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const dims = FAMILY_DIMS[spec.family];
+  const n = spec.strings.count;
+  const ys = Array.from({ length: n }, (_, i) => -dims.strings + (2 * dims.strings * i) / (n - 1));
+  const midY = H / 2;
+  const stringY = (y: number) => midY + y * SCALE;
+  const guard = spec.pickguard?.material;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={describe(spec, settings)} className={cn("block h-auto w-full", className)}>
+      <Defs id={id} />
+      <defs>
+        <clipPath id={`${id}-zone`}><rect {...{ x: ZONE.x, y: ZONE.y, width: ZONE.w, height: ZONE.h }} rx={0.9} /></clipPath>
+        <linearGradient id={`${id}-fade`} x1="0" x2="1">
+          <stop offset="0.85" stopColor="#fff" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <mask id={`${id}-fademask`} maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}><rect x={0} y={0} width={W - 0.4} height={H} fill={`url(#${id}-fade)`} /></mask>
+      </defs>
+
+      {/* Guard: the pickup area in the guard's material. */}
+      {guard && (
+        <g>
+          <g clipPath={`url(#${id}-zone)`}>
+            <rect x={ZONE.x} y={ZONE.y} width={ZONE.w} height={ZONE.h} fill={GUARD_FILL[guard]} />
+            {guard === "tortoise" && <rect x={ZONE.x} y={ZONE.y} width={ZONE.w} height={ZONE.h} filter={`url(#${id}-tortoise)`} />}
+            <rect x={ZONE.x} y={ZONE.y} width={ZONE.w} height={ZONE.h} fill={`url(#${id}-sheen)`} opacity={isLightGuard(guard) ? 1 : 0.5} />
+          </g>
+          <rect x={ZONE.x} y={ZONE.y} width={ZONE.w} height={ZONE.h} rx={0.9} fill="none" stroke={isLightGuard(guard) ? "rgba(0,0,0,.3)" : "rgba(255,255,255,.45)"} strokeWidth="0.12" />
+        </g>
+      )}
+
+      {/* Bridge (on a plate under the bridge pickup on a Tele), strings, then the pickups over them so their shapes stay clean. */}
+      {"plate" in BRIDGES[spec.bridge] && (
+        <rect x={BRIDGE_X - 0.8} y={stringY(-dims.strings) - 0.9} width={slotX("bridge") - BRIDGE_X + 2.2} height={2 * dims.strings * SCALE + 1.8} rx={0.35} fill="#c4cad0" stroke="#6f767d" strokeWidth="0.08" />
+      )}
+      <rect x={BRIDGE_X - 0.5} y={stringY(-dims.strings) - 0.45} width={0.7} height={2 * dims.strings * SCALE + 0.9} rx={0.15} fill="#b8bec5" stroke="#6f767d" strokeWidth="0.08" />
+      <g mask={`url(#${id}-fademask)`} opacity="0.5">
+        {ys.map((y, i) => (
+          <line key={i} x1={BRIDGE_X} y1={stringY(y)} x2={W} y2={stringY(y)} stroke={isLightGuard(guard ?? "black") ? "#6b7178" : "#c9ced3"} strokeWidth={Math.max(0.12, dims.gauges[i] * SCALE)} />
+        ))}
+      </g>
+      {spec.pickups.map((p) => (
+        <g key={p.position} transform={`translate(${slotX(p.position)} ${midY}) scale(${SCALE})`}>
+          <Pickup p={p} ys={ys} on={pickupOn(spec, p, settings)} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** The finish as a background: color, flake on metallics, flame on figured tops. Fills its parent. */
+function FinishPanel({ spec }: { spec: InstrumentSpec }) {
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const finish = finishOf(spec.body.finish);
+  const S = 26;
+  return (
+    <svg viewBox={`0 0 ${S} ${S}`} preserveAspectRatio="xMidYMid slice" aria-hidden className="absolute inset-0 h-full w-full">
+      <Defs id={id} />
+      <defs><FinishFill id={id} finish={finish} /></defs>
+      <rect width={S} height={S} fill={`url(#${id}-finish)`} />
+      {finish.kind === "burst" && finish.top === "flame" && <rect width={S} height={S} filter={`url(#${id}-flame)`} />}
+      {finish.kind === "solid" && finish.metallic && <rect width={S} height={S} filter={`url(#${id}-flake)`} opacity="0.2" />}
+      <rect width={S} height={S} fill={`url(#${id}-coat)`} />
+    </svg>
+  );
+}
+
+/**
+ * One instrument: a small picture of it (finish, guard, pickups) beside its name and fit, so you
+ * can tell which instrument it is at a glance; then its controls with their
+ * settings on the instrument's plate (chrome when the spec has one), then the reasons.
+ * Returns null for an instrument with no spec in shared/my-instruments.ts.
+ */
+export function InstrumentCard({ layout, settings, family, showWhy, knobStyle }: { layout?: string; settings: InstrumentView; family?: FamilyId; showWhy: boolean; knobStyle?: KnobStyle }) {
+  const spec = specForLayout(layout);
+  if (!spec) return null;
+  return (
+    <figure className="tj-instrument">
+      <div className="tj-instrument-head">
+        <div className="tj-instrument-thumb">
+          <FinishPanel spec={spec} />
+          <PickupDiagram spec={spec} settings={settings} className="relative" />
+        </div>
+        <figcaption className="tj-instrument-info">
+          <span className="tj-plate-title">{plateTitle(settings, family)}</span>
+          {settings.fit && <p className="tj-note">{settings.fit}</p>}
+        </figcaption>
+      </div>
+      <PlateControls settings={settings} family={family} knobStyle={knobStyle} knobRows={spec.knobRows} className="tj-instrument-controls" plate={spec.controlPlate ? "chrome" : "panel"} />
+      {showWhy && <PlateWhy settings={settings} family={family} />}
+    </figure>
+  );
+}

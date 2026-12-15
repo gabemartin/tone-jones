@@ -1,12 +1,13 @@
 import type { FamilyId, InstrumentView } from "../../../shared/parts";
-import { layoutForControls } from "../../../shared/instruments";
+import { layoutForControls, type InstrumentControl } from "../../../shared/instruments";
+import type { ControlSetting } from "../../../shared/types";
 import { GBKnob, Reading, tenLabel } from "./GarageBandAmp";
 import { KnobDial, type KnobStyle } from "./KnobDial";
 
 /**
- * An instrument's control plate (any bass or guitar in shared/instruments.ts): one chrome knob per
- * control and the pickup selector, in the order they sit on the instrument. Controls the instrument
- * has but the result left out are dimmed.
+ * An instrument's controls (any bass or guitar in shared/instruments.ts): one knob per control and
+ * the pickup selector, in the order they sit on the instrument, each with its setting. Controls the
+ * instrument has but the result left out are dimmed.
  */
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
@@ -43,45 +44,79 @@ export function tabTitle(settings: InstrumentView, family?: FamilyId) {
   return layoutOf(settings, family)?.short ?? plateTitle(settings, family);
 }
 
-export function ControlPlate({ settings, family, showWhy, knobStyle = "range" }: { settings: InstrumentView; family?: FamilyId; showWhy: boolean; knobStyle?: KnobStyle }) {
-  const layout = layoutOf(settings, family);
-  const title = plateTitle(settings, family);
-  const given = new Map(settings.controls.map((c) => [norm(c.control), c]));
-  // Layout order first (so every control on the bass appears), then anything extra the model named.
-  const rows = [
-    ...(layout?.controls ?? []).map((lc) => ({ lc, c: given.get(norm(lc.name)), name: lc.name })),
-    ...settings.controls.filter((c) => !layout?.controls.some((lc) => norm(lc.name) === norm(c.control))).map((c) => ({ lc: undefined, c, name: c.control })),
-  ];
+type PlateRow = { name: string; lc?: InstrumentControl; c?: ControlSetting };
 
+/** Layout order first (so every control on the instrument appears), then anything extra the model named. */
+function plateRows(settings: InstrumentView, family?: FamilyId): PlateRow[] {
+  const layout = layoutOf(settings, family);
+  const given = new Map(settings.controls.map((c) => [norm(c.control), c]));
+  return [
+    ...(layout?.controls ?? []).map((lc) => ({ lc, c: given.get(norm(lc.name)), name: lc.name })),
+    ...settings.controls.filter((c) => !layout?.controls.some((lc) => norm(lc.name) === norm(c.control))).map((c) => ({ c, name: c.control })),
+  ];
+}
+
+const isSelector = ({ lc, c }: PlateRow) => lc?.kind === "selector" || !!c?.position;
+
+function PlateControl({ row: { lc, c, name }, knobStyle }: { row: PlateRow; knobStyle: KnobStyle }) {
+  return (
+    <div className="tj-plate-control" title={c?.why}>
+      {isSelector({ lc, c, name }) ? (
+        <Selector labels={lc?.labels ?? Array.from({ length: Math.max(3, c?.position ?? 0) }, (_, i) => `${i + 1}`)} value={c?.position} />
+      ) : c?.knob ? (
+        <KnobDial knob={c.knob} style={knobStyle} />
+      ) : lc?.kind === "knob" ? (
+        <GBKnob tick="currentColor" />
+      ) : null}
+      <span className="tj-knob-name">{name}</span>
+      <Reading value={c?.position ? lc?.labels?.[c.position - 1] ?? `pos ${c.position}` : c?.knob ? tenLabel(c.knob) : c?.value ?? "—"} src={c?.source} />
+    </div>
+  );
+}
+
+/**
+ * Every control with its setting. `knobRows` lays the knobs out in that many rows, as they sit on
+ * the instrument (a Les Paul's 2 x 2); the selector goes beside them.
+ */
+export function PlateControls({ settings, family, knobStyle = "range", knobRows = 1, className, plate }: { settings: InstrumentView; family?: FamilyId; knobStyle?: KnobStyle; knobRows?: number; className?: string; plate?: "chrome" | "panel" }) {
+  const rows = plateRows(settings, family);
+  const knobs = rows.filter((r) => !isSelector(r));
+  const selectors = rows.filter(isSelector);
+  const cols = Math.ceil(knobs.length / Math.max(1, knobRows));
+  return (
+    <div className={className} data-plate={plate}>
+      <div className="tj-plate-knobs" style={{ gridTemplateColumns: `repeat(${cols}, auto)` }}>
+        {knobs.map((row) => <PlateControl key={row.name} row={row} knobStyle={knobStyle} />)}
+      </div>
+      {selectors.map((row) => <PlateControl key={row.name} row={row} knobStyle={knobStyle} />)}
+    </div>
+  );
+}
+
+/** Why each control is set the way it is. Draws nothing when no control says. */
+export function PlateWhy({ settings, family }: { settings: InstrumentView; family?: FamilyId }) {
+  const rows = plateRows(settings, family).filter(({ c }) => c?.why);
+  if (!rows.length) return null;
+  return (
+    <dl className="tj-plate-why">
+      {rows.map(({ c, name }) => (
+        <div key={name}>
+          <dt className="tj-knob-name">{name}</dt>
+          <dd>{c!.why}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** The plate on its own, for an instrument with no drawing (no spec in shared/my-instruments.ts). */
+export function ControlPlate({ settings, family, showWhy, knobStyle = "range" }: { settings: InstrumentView; family?: FamilyId; showWhy: boolean; knobStyle?: KnobStyle }) {
   return (
     <div className="tj-plate">
-      <span className="tj-plate-title">{title}</span>
+      <span className="tj-plate-title">{plateTitle(settings, family)}</span>
       {settings.fit && <p className="tj-note">{settings.fit}</p>}
-      <div className="tj-plate-controls">
-        {rows.map(({ lc, c, name }) => (
-          <div key={name} className="tj-plate-control" title={c?.why}>
-            {lc?.kind === "selector" || c?.position ? (
-              <Selector labels={lc?.labels ?? Array.from({ length: Math.max(3, c?.position ?? 0) }, (_, i) => `${i + 1}`)} value={c?.position} />
-            ) : c?.knob ? (
-              <KnobDial knob={c.knob} style={knobStyle} />
-            ) : lc?.kind === "knob" ? (
-              <GBKnob tick="currentColor" />
-            ) : null}
-            <span className="tj-knob-name">{name}</span>
-            <Reading value={c?.position ? lc?.labels?.[c.position - 1] ?? `pos ${c.position}` : c?.knob ? tenLabel(c.knob) : c?.value ?? "—"} src={c?.source} />
-          </div>
-        ))}
-      </div>
-      {showWhy && settings.controls.some((c) => c.why) && (
-        <dl className="tj-plate-why">
-          {rows.filter(({ c }) => c?.why).map(({ c, name }) => (
-            <div key={name}>
-              <dt className="tj-knob-name">{name}</dt>
-              <dd>{c!.why}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
+      <PlateControls settings={settings} family={family} knobStyle={knobStyle} className="tj-plate-controls" />
+      {showWhy && <PlateWhy settings={settings} family={family} />}
     </div>
   );
 }
