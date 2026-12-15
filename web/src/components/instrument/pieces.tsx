@@ -1,10 +1,9 @@
 /**
- * The drawn parts of an instrument diagram: finish, guard, pickups and knobs. `id` scopes the
+ * The drawn parts of an instrument diagram: finish, guard and pickups. `id` scopes the
  * gradient and filter ids to one drawing.
  */
 import type { ReactNode } from "react";
-import type { Finish, GuardMaterial, KnobStyle, PickupSpec } from "../../../../shared/instrument-spec";
-import { SWEEP } from "../../../../shared/knob";
+import type { Finish, GuardMaterial, PickupSpec } from "../../../../shared/instrument-spec";
 
 type Xy = readonly [number, number];
 
@@ -210,42 +209,6 @@ export function Pickup({ id, p, ys, on }: { id: string; p: PickupSpec; ys: numbe
   return (
     <g opacity={on ? 1 : 0.32} filter={`url(#${id}-shadow)`} transform={p.slant ? `rotate(${p.slant})` : undefined}>
       {body}
-    </g>
-  );
-}
-
-/* ---------- controls ---------- */
-
-/** A knob whose pointer sits at the tone's setting; dimmed when the tone doesn't set it. */
-export function Knob({ id, at, t, style, r }: { id: string; at: Xy; t: number | null; style: KnobStyle; r: number }) {
-  const a = ((-SWEEP / 2 + (t ?? 0.5) * SWEEP) * Math.PI) / 180;
-  const [x, y] = at;
-  const ptr = (from: number, to: number, color: string, w: number) => (
-    <line x1={x + Math.sin(a) * r * from} y1={y - Math.cos(a) * r * from} x2={x + Math.sin(a) * r * to} y2={y - Math.cos(a) * r * to} stroke={color} strokeWidth={w} strokeLinecap="round" />
-  );
-  return (
-    <g opacity={t === null ? 0.55 : 1}>
-      <circle cx={x} cy={y + r * 0.13} r={r * 1.05} fill="#000" opacity="0.4" />
-      {style === "dome" && (
-        <>
-          <circle cx={x} cy={y} r={r} fill={`url(#${id}-dome)`} stroke="#5b6168" strokeWidth={r * 0.08} />
-          {ptr(0.28, 0.83, "#1d2024", r * 0.2)}
-        </>
-      )}
-      {style === "top-hat" && (
-        <>
-          <circle cx={x} cy={y} r={r} fill={`url(#${id}-amber)`} stroke="#3a1c04" strokeWidth={r * 0.06} />
-          <circle cx={x} cy={y} r={r * 0.62} fill={`url(#${id}-gold)`} />
-          {ptr(0.66, 0.96, "#fff3cf", r * 0.13)}
-        </>
-      )}
-      {style === "skirted" && (
-        <>
-          <circle cx={x} cy={y} r={r} fill="#e9e5da" stroke="#8d897e" strokeWidth={r * 0.06} />
-          <circle cx={x} cy={y} r={r * 0.7} fill="#f6f3ea" />
-          {ptr(0.7, 0.98, "#222", r * 0.12)}
-        </>
-      )}
     </g>
   );
 }

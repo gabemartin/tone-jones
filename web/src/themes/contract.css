@@ -1277,11 +1277,100 @@ textarea.tj-field {
   color: var(--best-fg);
 }
 
-.tj-instrument-setup {
+/* One instrument: name and fit, then its body (finish) holding the pickup diagram and the controls plate. */
+.tj-instrument {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.tj-instrument-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tj-instrument-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  padding: clamp(10px, 2.5%, 18px);
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.45), 0 6px 16px rgb(0 0 0 / 0.25);
+}
+
+.tj-instrument-config {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.65);
+  color: #fff;
+  font: 600 11px/1.4 ui-monospace, monospace;
+  letter-spacing: 0.04em;
+}
+
+/* The controls plate: real controls, recolored for the plate they sit on. */
+.tj-instrument-controls {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 12px clamp(14px, 4%, 32px);
+  border-radius: 20px;
+  --foreground: #f3f4f6;
+  --muted-foreground: #d4d7dc;
+  --secondary: #2a2d31;
+  --border: rgb(255 255 255 / 0.28);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary: var(--secondary);
+  --color-border: var(--border);
+  background: rgb(0 0 0 / 0.42);
+  color: var(--foreground);
+}
+
+.tj-instrument-controls[data-plate="chrome"] {
+  --foreground: #16181b;
+  --muted-foreground: #2c3036;
+  --secondary: #eef0f2;
+  --border: rgb(0 0 0 / 0.22);
+  background: linear-gradient(180deg, #f4f6f8, #c4cad0 50%, #9aa1a8);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), inset 0 -1px 0 rgb(0 0 0 / 0.25), 0 2px 6px rgb(0 0 0 / 0.45);
+}
+
+/* Screws at the plate's ends. */
+.tj-instrument-controls[data-plate="chrome"]::before,
+.tj-instrument-controls[data-plate="chrome"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: #7d848b;
+  box-shadow: inset 0 0 0 1px #4d535a;
+}
+
+.tj-instrument-controls[data-plate="chrome"]::before {
+  left: 6px;
+}
+
+.tj-instrument-controls[data-plate="chrome"]::after {
+  right: 6px;
+}
+
+.tj-plate-knobs {
+  display: grid;
+  gap: 12px 24px;
+  align-items: start;
 }
 
 .tj-plate {
@@ -1343,17 +1432,6 @@ textarea.tj-field {
 
 .tj-fit .overflow-x-auto {
   overflow: visible;
-}
-
-.tj-instrument-figure {
-  flex: 1 1 300px;
-  min-width: 0;
-  max-width: 420px;
-}
-
-.tj-instrument-plate {
-  flex: 999 1 280px;
-  min-width: 0;
 }
 
 .tj-knobs {

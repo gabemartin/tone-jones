@@ -1,7 +1,6 @@
 /**
- * Reads a tone's control settings for the drawing: where each knob points, which selector
- * position is picked, and which pickups are on. Works from control names and selector labels in
- * shared/instruments.ts, so any instrument with a layout gets them.
+ * Reads a tone's control settings for the drawing: which pickups are on. Works from control names
+ * and selector labels in shared/instruments.ts, so any instrument with a layout gets them.
  */
 import type { ControlSetting } from "../../../../shared/types";
 import { layoutFor } from "../../../../shared/instruments";
@@ -28,13 +27,6 @@ function selectedLabel(spec: InstrumentSpec, s?: Settings) {
   const selector = layoutFor(spec.layout, spec.family)?.controls.find((c) => c.kind === "selector");
   const pos = selector && find(s, selector.name)?.position;
   return selector && pos ? (selector.labels?.[pos - 1] ?? null) : null;
-}
-
-/** The selected selector position, 0-based; null when the tone doesn't set it. */
-export function selectedIndex(spec: InstrumentSpec, s?: Settings): number | null {
-  const selector = layoutFor(spec.layout, spec.family)?.controls.find((c) => c.kind === "selector");
-  const pos = selector && find(s, selector.name)?.position;
-  return selector && pos && pos <= (selector.labels?.length ?? 0) ? pos - 1 : null;
 }
 
 /** A pickup is off when the selector leaves it out or its own volume ("Neck volume", "J volume") is at 0. */
