@@ -91,8 +91,9 @@ export const isLightGuard = (m: GuardMaterial) => m !== "black" && m !== "tortoi
 const COVER_FILL: Record<PickupSpec["cover"], string> = { chrome: "#9aa1a8", black: "#141416", open: "#141416", white: "#f1eee6", cream: "#ece1c2" };
 
 /**
- * A pickup centered on (0, 0) as a plain shape that spans the strings: one bar per coil, so a
- * single-coil, a humbucker and a split P read differently at a glance. Dimmed when the tone leaves it off.
+ * A pickup centered on (0, 0) as a plain shape that spans the strings, so a single-coil (a narrow
+ * bar), a humbucker (a wide block split down the middle) and a split P (two offset halves) read
+ * differently at a glance. Dimmed when the tone leaves it off.
  */
 export function Pickup({ p, ys, on }: { p: PickupSpec; ys: number[]; on: boolean }) {
   const span = ys[ys.length - 1] - ys[0];
@@ -114,9 +115,18 @@ export function Pickup({ p, ys, on }: { p: PickupSpec; ys: number[]; on: boolean
       body = bar(1.1, h, 0, 0, 0.15);
       break;
     case "humbucker":
-    case "bass-humbucker":
-      body = [bar(0.6, h, -0.38, 0, 0.2), bar(0.6, h, 0.38, 0, 0.2)];
+    case "bass-humbucker": {
+      // One wide block with a seam down the middle: reads as a single pickup with two coils, unlike
+      // two single-coils side by side or a P-90's plain block.
+      const w = p.type === "bass-humbucker" ? 1.5 : 1.3;
+      body = (
+        <>
+          {bar(w, h, 0, 0, 0.28)}
+          <line x1={0} y1={-h / 2 + 0.22} x2={0} y2={h / 2 - 0.22} stroke={edge} strokeWidth="0.12" strokeLinecap="round" />
+        </>
+      );
       break;
+    }
     case "split-coil": {
       // Two halves offset along the strings: E/A toward the neck, D/G toward the bridge.
       const half = span / 2 + 0.35;

@@ -68,21 +68,21 @@ export function PickupDiagram({ spec, settings, className }: { spec: InstrumentS
         </g>
       )}
 
-      {/* Bridge (on a plate under the bridge pickup on a Tele), pickups in their slots, strings over them. */}
+      {/* Bridge (on a plate under the bridge pickup on a Tele), strings, then the pickups over them so their shapes stay clean. */}
       {"plate" in BRIDGES[spec.bridge] && (
         <rect x={BRIDGE_X - 0.8} y={stringY(-dims.strings) - 0.9} width={slotX("bridge") - BRIDGE_X + 2.2} height={2 * dims.strings * SCALE + 1.8} rx={0.35} fill="#c4cad0" stroke="#6f767d" strokeWidth="0.08" />
       )}
       <rect x={BRIDGE_X - 0.5} y={stringY(-dims.strings) - 0.45} width={0.7} height={2 * dims.strings * SCALE + 0.9} rx={0.15} fill="#b8bec5" stroke="#6f767d" strokeWidth="0.08" />
-      {spec.pickups.map((p) => (
-        <g key={p.position} transform={`translate(${slotX(p.position)} ${midY}) scale(${SCALE})`}>
-          <Pickup p={p} ys={ys} on={pickupOn(spec, p, settings)} />
-        </g>
-      ))}
       <g mask={`url(#${id}-fademask)`} opacity="0.5">
         {ys.map((y, i) => (
           <line key={i} x1={BRIDGE_X} y1={stringY(y)} x2={W} y2={stringY(y)} stroke={isLightGuard(guard ?? "black") ? "#6b7178" : "#c9ced3"} strokeWidth={Math.max(0.12, dims.gauges[i] * SCALE)} />
         ))}
       </g>
+      {spec.pickups.map((p) => (
+        <g key={p.position} transform={`translate(${slotX(p.position)} ${midY}) scale(${SCALE})`}>
+          <Pickup p={p} ys={ys} on={pickupOn(spec, p, settings)} />
+        </g>
+      ))}
     </svg>
   );
 }
