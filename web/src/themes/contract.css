@@ -1277,7 +1277,7 @@ textarea.tj-field {
   color: var(--best-fg);
 }
 
-.tj-bass-setup {
+.tj-instrument-setup {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -1345,13 +1345,13 @@ textarea.tj-field {
   overflow: visible;
 }
 
-.tj-bass-figure {
+.tj-instrument-figure {
   flex: 1 1 220px;
   min-width: 0;
   max-width: 320px;
 }
 
-.tj-bass-plate {
+.tj-instrument-plate {
   flex: 999 1 280px;
   min-width: 0;
 }
