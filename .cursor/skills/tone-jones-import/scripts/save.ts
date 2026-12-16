@@ -10,7 +10,7 @@
 import { stat } from "node:fs/promises";
 import path from "node:path";
 import type { ToneResult } from "../../../../shared/types.ts";
-import { cache, draftPaths, parts, readJson, stabilizer, validate, type DraftRequest } from "./lib.ts";
+import { cache, draftPaths, lookup, parts, readJson, stabilizer, validate, type DraftRequest } from "./lib.ts";
 
 const args = process.argv.slice(2);
 const report = (label: string, { errors, warnings }: { errors: string[]; warnings: string[] }) => {
@@ -40,7 +40,7 @@ if (!(await stat(paths.request).catch(() => null))) {
   console.error(`No brief for ${key}. Run brief.ts first.`);
   process.exit(2);
 }
-const { kind, request } = await readJson<DraftRequest>(paths.request);
+const { kind, request, prevKey } = await readJson<DraftRequest>(paths.request);
 const result = await readJson<ToneResult>(paths.result).catch((err) => {
   console.error(`Could not read ${path.relative(process.cwd(), paths.result)}: ${err instanceof Error ? err.message : err}`);
   process.exit(1);
@@ -56,17 +56,16 @@ report(key, v);
 if (v.errors.length) process.exit(1);
 if (args.includes("--dry-run")) process.exit(0);
 
-// Same as the Refresh button: settings only change where the new answer cites a source.
+// Same as the Refresh button: settings only change where the new answer cites a source (or a newly
+// added instrument is the better match). An entry carried over from older gear is replaced.
+const prev = prevKey ? (await cache.listCached()).find((e) => e.key === prevKey) : undefined;
 let toSave = result;
-if (kind === "refresh") {
-  const prev = await cache.getCached(request);
-  if (prev) {
-    const { result: merged, changed } = stabilizer.stabilize(prev.result, result, parts.partOf(request));
-    toSave = merged;
-    console.log(changed.length ? `REFRESH: changed with a source: ${changed.join("; ")}` : "REFRESH: no sourced changes; kept the previous settings");
-  }
+if (prev && lookup.isAnchored(kind)) {
+  const { result: merged, changed } = stabilizer.stabilize(prev.result, result, parts.partOf(request));
+  toSave = merged;
+  console.log(changed.length ? `${kind.toUpperCase()}: changed: ${changed.join("; ")}` : `${kind.toUpperCase()}: no sourced changes; kept the previous settings`);
 }
 
-const entry = await cache.putCached(request, toSave);
+const entry = await cache.putCached(request, toSave, [], prev && prev.key !== key ? prev : undefined);
 console.log(`SAVED (${kind}): .cache/tones/${entry.key}.json${entry.image ? " (kept existing image)" : ""}`);
 console.log(`Open: http://localhost:5173/#/song/${entry.key}`);

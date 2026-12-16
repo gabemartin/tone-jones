@@ -12,6 +12,7 @@ export const DEFAULT_SETUP: Gear = {
     { id: "stingray", family: "bass", make: "Sterling by Music Man", model: "StingRay", pickups: "two humbuckers (HH)", layout: "StingRay HH", finish: "Candy apple red, white pickguard; roundwound strings" },
     { id: "telecaster", family: "guitar", make: "Squier", model: "Telecaster", pickups: "two single-coil pickups (standard)", layout: "Telecaster", finish: "Candy apple red, black pickguard" },
     { id: "les-paul", family: "guitar", make: "Epiphone", model: "Les Paul", pickups: "two humbuckers (standard)", layout: "Les Paul", finish: "Sunburst, white pickguard" },
+    { id: "cutlass", family: "guitar", make: "Sterling by Music Man", model: "Cutlass HSS", pickups: "humbucker at the bridge, single-coils in the middle and neck (HSS)", strings: "nickel 9–42", scale: '25.5" scale, maple board, vintage tremolo', layout: "Cutlass HSS", finish: "White, white pickguard, maple neck", year: "Intro Series" },
   ],
   rig: "Focusrite Scarlett Solo into an amp sim (GarageBand)",
   altAmp: "Roland DB-500",

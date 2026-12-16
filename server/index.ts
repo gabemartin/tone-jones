@@ -2,7 +2,8 @@ import { mkdir } from "node:fs/promises";
 import express from "express";
 import Anthropic from "@anthropic-ai/sdk";
 import type { Source, ToneRequest, ToneResult } from "../shared/types.js";
-import { deleteCached, getCached, listCached, putCached, seedFromFixtures, updateCached } from "./cache.js";
+import { deleteCached, listCached, putCached, seedFromFixtures, updateCached } from "./cache.js";
+import { isAnchored, planLookup, replaces, type LookupPlan } from "./lookup.js";
 import { contextBlocks } from "./context.js";
 import { searchImages } from "./images.js";
 import { stabilize } from "./stabilize.js";
@@ -101,26 +102,21 @@ type Attempt = { result?: ToneResult; found: Source[]; stop_reason?: string | nu
 const findSubmit = (msg: Anthropic.Message) =>
   msg.content.find((b): b is Anthropic.ToolUseBlock => b.type === "tool_use" && b.name === SUBMIT_TOOL_NAME);
 
-async function generate(
-  body: ToneRequest,
-  prev?: ToneResult,
-  kind: "new" | "refresh" | "context" = prev ? "refresh" : "new",
-  library: Source[] = [],
-): Promise<Attempt> {
-  const label = `${kind} ${PARTS[partOf(body)].label.toLowerCase()} "${body.song}" by ${body.artist}`;
+async function generate(body: ToneRequest, plan: LookupPlan): Promise<Attempt> {
+  const label = `${plan.kind} ${PARTS[partOf(body)].label.toLowerCase()} "${body.song}" by ${body.artist}`;
   const tally = newTally();
   try {
-    return await attempt(body, tally, prev, library);
+    return await attempt(body, tally, plan);
   } finally {
     logUsage(label, tally);
   }
 }
 
-async function attempt(body: ToneRequest, tally: Tally, prev?: ToneResult, library: Source[] = []): Promise<Attempt> {
+async function attempt(body: ToneRequest, tally: Tally, { prev, added }: LookupPlan): Promise<Attempt> {
   const part = partOf(body);
   const tool = submitTool(part);
   const content: Anthropic.ContentBlockParam[] = [{ type: "text", text: prompt(body) }, ...(await contextBlocks(body.context))];
-  if (prev) content.push({ type: "text", text: anchor(prev, part, library) });
+  if (prev) content.push({ type: "text", text: anchor(prev.result, part, prev.library, added) });
   const messages: Anthropic.MessageParam[] = [{ role: "user", content }];
   let msg = await anthropic().messages.create({
     model: MODEL,
@@ -167,10 +163,10 @@ app.post("/api/tone", async (req, res) => {
     res.status(400).json({ error: `part must be one of ${Object.keys(PARTS).join(", ")}` });
     return;
   }
-  const hit = await getCached(body);
-  const contextChanged = !!hit && (hit.request.context ?? "") !== (body.context ?? "");
-  if (hit && !refresh && !contextChanged) {
-    res.set("X-Cache", "HIT").json(hit.result);
+  const plan = await planLookup(body, refresh);
+  const { kind, prev } = plan;
+  if (kind === "saved" && prev) {
+    res.set("X-Cache", "HIT").json(prev.result);
     return;
   }
   if (!process.env.ANTHROPIC_API_KEY?.trim()) {
@@ -178,21 +174,20 @@ app.post("/api/tone", async (req, res) => {
     return;
   }
   try {
-    const kind = !hit ? "new" : refresh ? "refresh" : "context";
-    const { result, found, stop_reason, cost } = await generate(body, hit?.result, kind, hit?.library);
+    const { result, found, stop_reason, cost } = await generate(body, plan);
     res.set("X-Cost-USD", cost.toFixed(4));
     if (!result) {
       res.status(502).json({ error: "Model returned incomplete settings — try again", stop_reason });
       return;
     }
-    // Refresh keeps every setting the new answer doesn't cite a source for, so two refreshes agree.
+    // Refresh (and a carry-over to new gear) keeps every setting the new answer doesn't cite a source for, so two refreshes agree.
     let saved = result;
-    if (kind === "refresh" && hit) {
-      const { result: merged, changed } = stabilize(hit.result, result, partOf(body));
+    if (isAnchored(kind) && prev) {
+      const { result: merged, changed } = stabilize(prev.result, result, partOf(body));
       saved = merged;
-      console.log(`[refresh] "${body.song}": ${changed.length ? `changed with a source: ${changed.join("; ")}` : "no sourced changes, kept the previous settings"}`);
+      console.log(`[${kind}] "${body.song}": ${changed.length ? `changed: ${changed.join("; ")}` : "no sourced changes, kept the previous settings"}`);
     }
-    await putCached(body, saved, found);
+    await putCached(body, saved, found, replaces(plan));
     res.set("X-Cache", "MISS").json(saved);
   } catch (err) {
     console.error(err);

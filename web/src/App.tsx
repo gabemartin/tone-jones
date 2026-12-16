@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
-import type { CacheEntry } from "../../shared/types";
+import type { CacheEntry, ToneRequest } from "../../shared/types";
 import { toGearProfile, type Gear } from "../../shared/gear";
 import { DEFAULT_SETUP } from "../../shared/default-gear";
 import { DEFAULT_PART, PART_IDS, PARTS, partField, partOf, withPart, type Part } from "../../shared/parts";
@@ -116,21 +116,27 @@ function Main({ prefs, setPrefs, hash }: { prefs: Prefs; setPrefs: SetPrefs; has
     setPickerFor(null);
   }
 
-  async function run() {
+  /**
+   * Look a tone up with the current gear and open the saved entry. Refresh does the same with the
+   * entry's own song, part and context: when the gear changed since (say a guitar was added), the
+   * server carries the old answer over to it.
+   */
+  async function lookUp(request: ToneRequest, refresh = false) {
     setLoading(true);
     setError(null);
     try {
       const res = await fetch("/api/tone", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ song, artist, ...partField(part), gear: toGearProfile(gear), context }),
+        body: JSON.stringify({ ...request, gear: toGearProfile(gear), ...(refresh ? { refresh: true } : {}) }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Request failed");
       const list = await loadSaved();
-      const gearJson = JSON.stringify(gear);
+      const gearJson = JSON.stringify(toGearProfile(gear));
+      const p = partOf(request);
       const found = list
-        .filter((item) => item.request.song === song && item.request.artist === artist && partOf(item.request) === part)
+        .filter((item) => item.request.song === request.song && item.request.artist === request.artist && partOf(item.request) === p)
         .sort((a, b) => (JSON.stringify(b.request.gear) === gearJson ? 1 : 0) - (JSON.stringify(a.request.gear) === gearJson ? 1 : 0) || b.createdAt.localeCompare(a.createdAt))[0];
       if (found) location.hash = `#/song/${found.key}`;
     } catch (err) {
@@ -140,24 +146,9 @@ function Main({ prefs, setPrefs, hash }: { prefs: Prefs; setPrefs: SetPrefs; has
     }
   }
 
-  async function refresh(target: CacheEntry) {
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/tone", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...target.request, refresh: true }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Request failed");
-      await loadSaved();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Request failed");
-    } finally {
-      setLoading(false);
-    }
-  }
+  const run = () => lookUp({ song, artist, ...partField(part), gear: toGearProfile(gear), context });
+  const refresh = (target: CacheEntry) => lookUp(target.request, true);
+
 
   async function remove(target: CacheEntry) {
     if (!confirm(`Delete "${target.request.song} — ${target.request.artist}"?`)) return;

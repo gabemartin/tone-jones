@@ -53,10 +53,14 @@ export async function getCached(req: ToneRequest): Promise<CacheEntry | null> {
   }
 }
 
-/** `found`: every source the lookup saw (search results included), added to the saved library. */
-export async function putCached(request: ToneRequest, result: ToneResult, found: Source[] = []): Promise<CacheEntry> {
+/**
+ * `found`: every source the lookup saw (search results included), added to the saved library.
+ * `replacing`: an entry saved under older gear that this one takes over from: its image and library
+ * carry over and its file is removed.
+ */
+export async function putCached(request: ToneRequest, result: ToneResult, found: Source[] = [], replacing?: CacheEntry): Promise<CacheEntry> {
   const key = cacheKey(request);
-  const prev = await readFile(file(key), "utf8").then((raw) => JSON.parse(raw) as CacheEntry).catch(() => null);
+  const prev = (await readFile(file(key), "utf8").then((raw) => JSON.parse(raw) as CacheEntry).catch(() => null)) ?? replacing ?? null;
   const entry: CacheEntry = {
     key,
     createdAt: new Date().toISOString(),
@@ -67,6 +71,7 @@ export async function putCached(request: ToneRequest, result: ToneResult, found:
   };
   await mkdir(CACHE_DIR, { recursive: true });
   await writeFile(file(entry.key), JSON.stringify(entry, null, 2));
+  if (replacing && replacing.key !== key) await deleteCached(replacing.key);
   return withImageSize(entry);
 }
 
@@ -104,8 +109,23 @@ export async function seedFromFixtures() {
   for (const n of names.filter((n) => n.endsWith(".json"))) {
     const src = path.join(FIXTURE_DIR, n);
     const { request, result } = JSON.parse(await readFile(src, "utf8"));
+    const fixtureTime = (await stat(src)).mtimeMs;
     const cached = await stat(file(cacheKey(request))).catch(() => null);
-    if (cached && cached.mtimeMs >= (await stat(src)).mtimeMs) continue;
+    if (cached && cached.mtimeMs >= fixtureTime) continue;
+    // Carried over to newer gear (a new key) since the fixture was written: don't bring the old one back.
+    if (!cached && (await carriedSince(request, fixtureTime))) continue;
     await putCached(request, result);
   }
+}
+
+/** Whether this song and part has an entry under other gear, saved after `time`. */
+async function carriedSince(request: ToneRequest, time: number) {
+  const prefix = songPrefix(request);
+  const part = partOf(request);
+  const names = (await readdir(CACHE_DIR).catch(() => [])).filter((n) => n.startsWith(prefix) && n.endsWith(".json"));
+  for (const n of names) {
+    const entry = JSON.parse(await readFile(path.join(CACHE_DIR, n), "utf8")) as CacheEntry;
+    if (partOf(entry.request) === part && Date.parse(entry.createdAt) > time) return true;
+  }
+  return false;
 }

@@ -345,9 +345,13 @@ Tuning: don't spend any searches on it; put them all into the tone. Set "tuning"
 In "${keys.settings}", include EVERY ${noun} the user owns, best match first, and give a setting for every control on each (each knob, and the pickup selector position if it has one) that gets that ${noun} as close as it can to the record; don't leave any to "if it has". ${pluginsOf(part).map((p) => p.prompt).join(" ")} Mark a setting as documented (its "source" / "documented" index) ONLY when a cited source states that specific fact; everything else is inferred, and inferred is fine. Never mark something documented to make it look stronger. Use knob positions (clock face or 1-10) and ranges, not vague words. Keep each quickDial value terse so it can be scanned and dialed in at a glance. Fill in every setup field. Only cite sources you actually found${pasted}. Finish by calling ${SUBMIT_TOOL_NAME}.`;
 }
 
-/** On Refresh, the previous answer is the starting point: change only what new evidence contradicts. */
-export function anchor(prev: ToneResult, part: Part = partOf(prev), library: Source[] = []) {
-  const { noun } = familyOf(part);
+/**
+ * On Refresh, the previous answer is the starting point: change only what new evidence contradicts.
+ * `added`: the user's instruments the previous answer didn't have (gear added or edited since), which
+ * get judged fresh, best-match pick included.
+ */
+export function anchor(prev: ToneResult, part: Part = partOf(prev), library: Source[] = [], added: string[] = []) {
+  const { noun, plural } = familyOf(part);
   const { sources, part: _part, ...rest } = prev;
   const known = library.filter((l) => !sources.some((s) => s.url === l.url));
   const libraryText = known.length
@@ -356,10 +360,17 @@ export function anchor(prev: ToneResult, part: Part = partOf(prev), library: Sou
 Other sources earlier lookups found for this song (saved, not cited yet). Use them if they state a setting; cite them by adding them to "sources":
 ${known.map((s) => `- ${s.title}: ${s.url}`).join("\n")}`
     : "";
+  const gearChange = added.length
+    ? `
+
+The user's ${plural} have changed since that answer. New or changed since then:
+${added.map((a) => `- ${a}`).join("\n")}
+Give each of them a setting for every control. Then judge the best ${noun} again across ALL the ${plural} listed above: if one of these is a closer match to the record than the previous best, make it the best ${noun} (list it first) and say why; otherwise keep the previous best.`
+    : "";
   return `
 
-A previous answer for this exact song and gear is below. Treat it as the baseline, not a draft to rewrite:
-- Keep the same best ${noun} and every setting unless a source you find states something that contradicts it. Different-but-equally-plausible is NOT a reason to change.
+A previous answer for this ${added.length ? "song" : "exact song and gear"} is below. Treat it as the baseline, not a draft to rewrite:
+- Keep the same best ${noun} and every setting unless a source you find states something that contradicts it${added.length ? `, or a newly added ${noun} is the closer match` : ""}. Different-but-equally-plausible is NOT a reason to change.
 - If you do change a setting, it must be because of a cited source; set that setting's "source" to it.
 - The control lists in this prompt are authoritative. Where the previous answer used controls a ${noun} doesn't have, map them onto the real controls and drop the rest.
 - Keep the previous answer's sources unless they are wrong.
@@ -367,7 +378,7 @@ A previous answer for this exact song and gear is below. Treat it as the baselin
 - The sources below are already saved and stay saved. Don't spend searches finding them again: search for NEW sources (interviews, session notes, gear rundowns, transcriptions) that aren't listed, and add what you find.
 
 Previous answer:
-${JSON.stringify({ ...rest, sources })}${libraryText}`;
+${JSON.stringify({ ...rest, sources })}${gearChange}${libraryText}`;
 }
 
 const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);

@@ -6,6 +6,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type { CacheEntry, Part, ToneRequest, ToneResult } from "../../../../shared/types.ts";
+import type { LookupKind } from "../../../../server/lookup.ts";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 // server/cache.ts resolves `.cache/tones` against the working directory.
@@ -15,6 +16,7 @@ const load = <T>(rel: string): Promise<T> => import(pathToFileURL(path.join(ROOT
 
 export const spec = await load<typeof import("../../../../server/tone-spec.ts")>("server/tone-spec.ts");
 export const cache = await load<typeof import("../../../../server/cache.ts")>("server/cache.ts");
+export const lookup = await load<typeof import("../../../../server/lookup.ts")>("server/lookup.ts");
 export const instruments = await load<typeof import("../../../../shared/instruments.ts")>("shared/instruments.ts");
 export const parts = await load<typeof import("../../../../shared/parts.ts")>("shared/parts.ts");
 const { toGearProfile } = await load<typeof import("../../../../shared/gear.ts")>("shared/gear.ts");
@@ -29,10 +31,11 @@ export const draftPaths = (key: string) => ({
   result: path.join(DRAFTS, `${key}.json`),
 });
 
-export type Kind = "new" | "refresh" | "context";
 export interface DraftRequest {
-  kind: Kind;
+  kind: LookupKind;
   request: ToneRequest;
+  /** The baseline entry's key (refresh, context, or carried over from older gear). */
+  prevKey?: string;
 }
 
 export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -47,11 +50,8 @@ export async function writeJson(file: string, value: unknown) {
 }
 
 /** Newest saved entry for this song and part, any gear: what the browser's Refresh button re-sends. */
-export async function latestFor(song: string, artist: string, part: Part = "bass"): Promise<CacheEntry | null> {
-  // Match on slugs and the part, not a key prefix: "artist--song--" is also the start of every guitar key for that song.
-  const same = (e: CacheEntry) => parts.partOf(e.request) === part && slug(e.request.song) === slug(song) && slug(e.request.artist) === slug(artist);
-  return (await cache.listCached()).find(same) ?? null;
-}
+export const latestFor = (song: string, artist: string, part: Part = "bass"): Promise<CacheEntry | null> =>
+  lookup.latestForSong({ song, artist, ...parts.partField(part) });
 
 type Schema = {
   type?: string;

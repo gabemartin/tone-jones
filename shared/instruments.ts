@@ -90,6 +90,18 @@ export const LAYOUTS: InstrumentLayout[] = [
   },
   {
     family: "guitar",
+    match: /cutlass/i,
+    label: "Cutlass HSS",
+    short: "Cutlass",
+    controls: [
+      { name: "Volume", kind: "knob", hint: "0–10" },
+      { name: "Tone", kind: "knob", hint: PASSIVE_TONE },
+      { name: "Pickup selector", kind: "selector", labels: ["Bridge", "Bridge + mid", "Mid", "Mid + neck", "Neck"] },
+    ],
+    note: "Bridge humbucker, middle and neck single-coils. 5-way blade: 1 = bridge humbucker, 2 = humbucker + middle, 3 = middle, 4 = middle + neck, 5 = neck.",
+  },
+  {
+    family: "guitar",
     match: /les\s*paul|\blp\b/i,
     label: "Les Paul",
     short: "Les Paul",
@@ -119,7 +131,8 @@ export function layoutForControls(name: string, controls: string[], family?: Fam
   for (const l of layoutsOf(family)) {
     const hits = l.controls.filter((c) => names.has(norm(c.name))).length;
     // Prefer full coverage of the returned controls, then fewer unmatched layout controls.
-    const s = hits * 10 - (l.controls.length - hits);
+    // Layouts with the same controls (Tele and Cutlass: Volume, Tone, selector) tie; the name decides.
+    const s = hits * 10 - (l.controls.length - hits) + (l.match.test(name) ? 0.5 : 0);
     if (hits > 0 && s > score) { best = l; score = s; }
   }
   return best ?? layoutFor(name, family);

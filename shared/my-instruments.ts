@@ -107,6 +107,24 @@ export const MY_INSTRUMENTS: InstrumentSpec[] = [
     knobRows: 2,
     hardware: "chrome",
   },
+  {
+    // Sterling by Music Man Cutlass HSS, Intro Series (CT20HSS).
+    family: "guitar",
+    layout: "Cutlass HSS",
+    body: { shape: "cutlass", finish: "white" },
+    pickguard: { shape: "cutlass", material: "white" },
+    neck: { scale: 25.5, frets: 22, fretboard: "maple", inlays: "dots" },
+    headstock: "musicman-4-2",
+    pickups: [
+      { position: "neck", type: "single", cover: "white" },
+      { position: "middle", type: "single", cover: "white" },
+      { position: "bridge", type: "humbucker", cover: "white" },
+    ],
+    bridge: "strat-trem",
+    strings: { count: 6, wound: "round" },
+    knobs: "skirted",
+    hardware: "chrome",
+  },
 ];
 
 export const specForLayout = (layout?: string) => MY_INSTRUMENTS.find((s) => s.layout === layout);

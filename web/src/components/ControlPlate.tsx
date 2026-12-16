@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import type { FamilyId, InstrumentView } from "../../../shared/parts";
 import { layoutForControls, type InstrumentControl } from "../../../shared/instruments";
 import type { ControlSetting } from "../../../shared/types";
@@ -12,18 +13,33 @@ import { KnobDial, type KnobStyle } from "./KnobDial";
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 
+/** "Bridge + mid" → "B+M": initials for a narrow plate. The reading under the selector spells it out. */
+const initials = (label: string) => label.split(/\s*\+\s*/).map((w) => w.trim().charAt(0).toUpperCase()).join("+");
+
+/** More positions than this get initials on a narrow plate (a 5-way blade), so the pills stay on one line. */
+const FULL_LABELS_MAX = 3;
+
 function Selector({ labels, value }: { labels: string[]; value?: number }) {
+  const compact = labels.length > FULL_LABELS_MAX;
   return (
     <div className={`flex h-[62px] items-center ${value ? "" : "opacity-45"}`}>
       <div className="flex items-center gap-[3px] rounded-full bg-[#111] p-1 shadow-[inset_0_1px_3px_rgba(0,0,0,.9)]">
         {labels.map((l, i) => (
           <div
             key={l}
-            className={`rounded-full px-3 py-1 text-[12px] font-semibold ${
+            title={compact ? l : undefined}
+            className={`whitespace-nowrap rounded-full px-3 py-1 text-[12px] font-semibold ${
               value === i + 1 ? "bg-gradient-to-b from-[#fafafa] to-[#9b9b9b] text-black shadow-[0_0_6px_#8fdcff]" : "text-[#8a8d92]"
             }`}
           >
-            {l}
+            {compact ? (
+              <>
+                <span className="@[30rem]:hidden">{initials(l)}</span>
+                <span className="hidden @[30rem]:inline">{l}</span>
+              </>
+            ) : (
+              l
+            )}
           </div>
         ))}
       </div>
@@ -84,7 +100,7 @@ export function PlateControls({ settings, family, knobStyle = "range", knobRows 
   const selectors = rows.filter(isSelector);
   const cols = Math.ceil(knobs.length / Math.max(1, knobRows));
   return (
-    <div className={className} data-plate={plate}>
+    <div className={cn("@container", className)} data-plate={plate}>
       <div className="tj-plate-knobs" style={{ gridTemplateColumns: `repeat(${cols}, auto)` }}>
         {knobs.map((row) => <PlateControl key={row.name} row={row} knobStyle={knobStyle} />)}
       </div>

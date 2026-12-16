@@ -1,6 +1,6 @@
 /**
- * Step 1 of an in-editor import. Decides new / refresh / context / already-saved exactly like
- * POST /api/tone, prints the prompt and tool schema the API would send, and saves the request
+ * Step 1 of an in-editor import. Decides new / refresh / context / gear / already-saved exactly like
+ * POST /api/tone (server/lookup.ts), prints the prompt and tool schema the API would send, and saves the request
  * for save.ts.
  *
  *   npx tsx .cursor/skills/tone-jones-import/scripts/brief.ts "<song>" "<artist>" [--part bass|rhythm|lead] [--refresh] [--context <file.html>]
@@ -10,7 +10,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { ToneRequest } from "../../../../shared/types.ts";
-import { cache, CURRENT_GEAR, DRAFTS, draftPaths, latestFor, parts, spec, writeJson, type DraftRequest, type Kind } from "./lib.ts";
+import { CURRENT_GEAR, DRAFTS, draftPaths, latestFor, lookup, parts, spec, writeJson, type DraftRequest } from "./lib.ts";
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(name);
@@ -26,28 +26,27 @@ if (!song?.trim() || !artist?.trim() || !parts.isPart(partArg)) {
 }
 const part = partArg;
 
-// Refresh re-sends the saved request (its gear and context); a new search uses the gear from My gear, as the home page does.
+// Refresh re-sends the saved song, part and context with the gear from My gear, as the Refresh button
+// does; a new search uses that gear too, as the home page does.
 const saved = refresh ? await latestFor(song.trim(), artist.trim(), part) : null;
 if (refresh && !saved) {
   console.error(`Nothing saved for the ${part} part of "${song}" by ${artist} to refresh. Run without --refresh.`);
   process.exit(2);
 }
 const request: ToneRequest = saved
-  ? { ...saved.request }
+  ? { ...saved.request, gear: CURRENT_GEAR }
   : { song: song.trim(), artist: artist.trim(), ...parts.partField(part), gear: CURRENT_GEAR, context: "" };
 if (contextFile) request.context = await readFile(path.resolve(contextFile), "utf8");
 
-const hit = await cache.getCached(request);
-const contextChanged = !!hit && (hit.request.context ?? "") !== (request.context ?? "");
-const key = cache.cacheKey(request);
+const plan = await lookup.planLookup(request, refresh);
+const { kind, key, prev } = plan;
 
-if (hit && !refresh && !contextChanged) {
+if (kind === "saved") {
   console.log(`ALREADY SAVED: ${key}\nThe browser would return this entry without calling the API. Re-run with --refresh to redo it.`);
   process.exit(3);
 }
 
-const kind: Kind = !hit ? "new" : refresh ? "refresh" : "context";
-await writeJson(draftPaths(key).request, { kind, request } satisfies DraftRequest);
+await writeJson(draftPaths(key).request, { kind, request, ...(prev ? { prevKey: prev.key } : {}) } satisfies DraftRequest);
 
 const out: string[] = [];
 out.push(`KIND: ${kind}`, `PART: ${part}`, `KEY: ${key}`, `WRITE RESULT TO: ${path.relative(process.cwd(), draftPaths(key).result)}`, `MAX WEB SEARCHES: ${spec.MAX_SEARCHES}`, "");
@@ -63,7 +62,7 @@ for (const block of await (await import("../../../../server/context.ts")).contex
     out.push(`(image: read ${path.relative(process.cwd(), file)})`);
   }
 }
-if (hit) out.push(spec.anchor(hit.result, part, hit.library));
+if (prev) out.push(spec.anchor(prev.result, part, prev.library, plan.added));
 
 const tool = spec.submitTool(part);
 out.push(

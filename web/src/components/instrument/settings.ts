@@ -20,7 +20,7 @@ export function knobT(s: Settings | undefined, name: string): number | null {
   return (t0 + t1) / 2;
 }
 
-const ALIASES: Record<PickupSpec["position"], RegExp> = { neck: /neck|rhythm/i, middle: /middle/i, bridge: /bridge|treble/i };
+const ALIASES: Record<PickupSpec["position"], RegExp> = { neck: /neck|rhythm/i, middle: /\bmid/i, bridge: /bridge|treble/i };
 
 /** The selected selector label ("Bridge", "Rhythm", "Both"); null when the tone doesn't set it. */
 function selectedLabel(spec: InstrumentSpec, s?: Settings) {

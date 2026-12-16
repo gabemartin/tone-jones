@@ -38,12 +38,13 @@ Pass the song and artist as the user typed them. They become part of the cache k
 | `ALREADY SAVED: <key>` (exit 3) | The browser would return the cached entry without calling the API | Stop. Tell the user, and offer `--refresh` |
 | `KIND: new` | First time for this song with the default gear | Continue |
 | `KIND: refresh` | `--refresh` given: re-sends the saved request, with the previous answer as the baseline | Continue. Follow the anchor rules printed under "A previous answer". `save.ts` then keeps every previous setting your draft doesn't cite a source for, and prints what changed. The anchor also lists the song's saved source library: search for new sources rather than re-finding those, and put every useful page you read in `sources` so the library grows |
+| `KIND: gear` | The gear for this part changed since the newest saved entry (e.g. a guitar was added) | Continue, as for refresh. The anchor lists the new or changed instruments: give each a setting for every control and judge the best one again. `save.ts` saves under the new key and replaces the old entry (image and source library carry over) |
 | `KIND: context` | `--context file.html` given and it differs from what's saved | Continue. The pasted context is a primary source |
 
 Flags:
 
 - `--part bass|rhythm|lead`: which part to dial in. Default bass.
-- `--refresh`: the Refresh button. It reuses the newest saved request for that song, including its gear and context.
+- `--refresh`: the Refresh button. It reuses the newest saved request for that song and part, including its context, with the gear from My gear. If that gear differs from the saved entry's, the kind is `gear`.
 - `--context <file.html>`: the "expanded context" editor. Pass HTML. Images in it with `/api/uploads/...` URLs are written next to the draft as `.context-N.webp`. Read them.
 
 The brief prints the exact user message the API sends, followed by the tool's input schema. That prompt is your instruction set. Follow it the way the API model would. New songs use `DEFAULT_GEAR` from `web/src/gear.ts`, as the home page does.
@@ -107,7 +108,7 @@ Prefer the original album's cover (iTunes or Cover Art Archive) over compilation
 
 ## Don't
 
-- Don't change gear in the request. If the user has new gear, edit `web/src/gear.ts` first, then brief.
+- Don't change gear in the request. If the user has new gear, add it in My gear (or `.cache/gear.json`) first, then brief.
 - Don't re-run a saved song without `--refresh`; the browser wouldn't either.
 - Don't mark a setting documented to make it look stronger.
 - Don't delete `.cache/drafts/`. It's gitignored scratch space and the record of what was submitted.

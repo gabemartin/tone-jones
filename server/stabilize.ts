@@ -121,11 +121,21 @@ export function stabilize(prev: ToneResult, next: ToneResult, part: Part = partO
   const setup = clone(prev.setup) as Record<string, unknown>;
   const nextSetup = next.setup as Record<string, unknown> | undefined;
   const bestSrc = cited(nextSetup?.[keys.bestSource] as number | undefined);
-  if (bestSrc && nextSetup) {
-    if (norm(nextSetup[keys.best] as string) !== norm(setup[keys.best] as string)) changed.push(`best ${noun}`);
+  // Per-instrument controls, read under neutral names.
+  const owned = (r: ToneResult): Owned[] =>
+    [field<Record<string, unknown>[] | Record<string, unknown>>(r, keys.settings) ?? []].flat().map((o) => ({ name: String(o[keys.item] ?? ""), fit: o.fit as string | undefined, controls: (o.controls as ControlSetting[]) ?? [] }));
+  const prevOwned = owned(prev);
+  const nextOwned = owned(next);
+  // An instrument the previous answer didn't list (added to the gear since) may take over as best
+  // without a source: it wasn't there to compare against.
+  const isNew = (b: Owned) => !prevOwned.some((pb) => norm(pb.name) === norm(b.name));
+  const newBest = prevOwned.length > 0 && nextOwned[0] && isNew(nextOwned[0]) && norm(nextSetup?.[keys.best] as string).includes(norm(nextOwned[0].name)) ? nextOwned[0] : undefined;
+  if ((bestSrc || newBest) && nextSetup) {
+    if (norm(nextSetup[keys.best] as string) !== norm(setup[keys.best] as string)) changed.push(newBest ? `best ${noun}: ${newBest.name} (new)` : `best ${noun}`);
     setup[keys.best] = nextSetup[keys.best];
     setup.pickupsAndTone = nextSetup.pickupsAndTone;
-    setup[keys.bestSource] = bestSrc;
+    if (bestSrc) setup[keys.bestSource] = bestSrc;
+    else delete setup[keys.bestSource];
   }
 
   // Tuning.
@@ -138,9 +148,6 @@ export function stabilize(prev: ToneResult, next: ToneResult, part: Part = partO
     tuningSource = tSrc;
   }
 
-  // Per-instrument controls.
-  const owned = (r: ToneResult): Owned[] =>
-    [field<Record<string, unknown>[] | Record<string, unknown>>(r, keys.settings) ?? []].flat().map((o) => ({ name: String(o[keys.item] ?? ""), fit: o.fit as string | undefined, controls: (o.controls as ControlSetting[]) ?? [] }));
   const mergeControls = (pc: ControlSetting[], nc: ControlSetting[], names: string[], label: string) => {
     let anyChange = false;
     const controls = names
@@ -162,8 +169,6 @@ export function stabilize(prev: ToneResult, next: ToneResult, part: Part = partO
       .filter((c): c is ControlSetting => c !== null);
     return { controls, anyChange };
   };
-  const prevOwned = owned(prev);
-  const nextOwned = owned(next);
   let instruments: Owned[] | undefined;
   if (!prevOwned.length) instruments = clone(nextOwned);
   else {
@@ -191,7 +196,8 @@ export function stabilize(prev: ToneResult, next: ToneResult, part: Part = partO
       return pb ? prevOwned.indexOf(pb) : prevOwned.length;
     };
     // Keep the previous order (best instrument first) unless the best instrument itself changed with a source.
-    const list = bestSrc ? nextOwned : [...nextOwned].sort((a, b) => order(a) - order(b));
+    // A new instrument that took over as best leads, then the previous order.
+    const list = bestSrc ? nextOwned : [...nextOwned].sort((a, b) => (b === newBest ? 1 : 0) - (a === newBest ? 1 : 0) || order(a) - order(b));
     instruments = list.map((nb) => {
       const pb = pairs.get(nb);
       if (!pb) return clone(nb);
