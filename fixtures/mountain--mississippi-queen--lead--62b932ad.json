@@ -12,7 +12,8 @@
       ],
       "guitars": [
         "Squier Telecaster: two single-coil pickups (standard)",
-        "Epiphone Les Paul: two humbuckers (standard)"
+        "Epiphone Les Paul: two humbuckers (standard)",
+        "Sterling by Music Man Cutlass HSS: humbucker at the bridge, single-coils in the middle and neck (HSS), nickel 9–42, 25.5\" scale, maple board, vintage tremolo"
       ],
       "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
       "altAmp": "Roland DB-500"
@@ -22,11 +23,10 @@
   "result": {
     "song": "Mississippi Queen",
     "artist": "Mountain",
-    "tuning": "Standard (E A D G B E)",
     "summary": "A thick, snarling single-coil lead pushed hard through a loud tube head and a wall of 4x12s, with the grit coming from the amp and an aggressive pick hand rather than pedals.",
     "caveat": "The guitar and amp are documented; the Amp Designer and pedal values are inferred to get close to a P-90 into a cranked Sunn head.",
     "setup": {
-      "bestGuitar": "2. Epiphone Les Paul: its bridge humbucker gets closest to the fat, gritty bridge P-90 of West's Les Paul Junior.",
+      "bestGuitar": "2. Epiphone Les Paul: its bridge humbucker, shorter scale and mahogany body still get closest to the fat, gritty bridge P-90 of West's Les Paul Junior; the Cutlass's bridge humbucker is a close second but brighter and snappier.",
       "pickupsAndTone": "Toggle to Treble (bridge), bridge tone wide open, bridge volume on 10 for the solo; back the volume to 7-9 for the dirtier rhythm feel.",
       "pickingAndTechnique": "Dig in hard with the pick for extra bite, wide finger vibrato on held notes, and keep idle strings muted so the gain doesn't feed back.",
       "bestGuitarSource": 1
@@ -83,6 +83,36 @@
         ]
       },
       {
+        "guitar": "Sterling by Music Man Cutlass HSS",
+        "fit": "Close second: the bridge humbucker gives the grind, but the longer scale and trem make it brighter and snappier than a Junior.",
+        "controls": [
+          {
+            "control": "Volume",
+            "knob": {
+              "unit": "ten",
+              "from": 10,
+              "to": 10
+            },
+            "why": "Full volume for the lead push, as West played.",
+            "source": 1
+          },
+          {
+            "control": "Tone",
+            "knob": {
+              "unit": "ten",
+              "from": 8,
+              "to": 9
+            },
+            "why": "Slightly off full to round off the 25.5\" scale's extra treble."
+          },
+          {
+            "control": "Pickup selector",
+            "position": 1,
+            "why": "Bridge humbucker alone is the nearest to a single bridge P-90."
+          }
+        ]
+      },
+      {
         "guitar": "Squier Telecaster",
         "fit": "Brighter and thinner; let the amp's mids and a little drive fill it out.",
         "controls": [
@@ -111,6 +141,25 @@
             "why": "Bridge single-coil is the nearest to a bridge P-90."
           }
         ]
+      }
+    ],
+    "quickDial": [
+      {
+        "section": "Interface",
+        "parameter": "Scarlett Solo input gain",
+        "knob": {
+          "unit": "clock",
+          "from": 11,
+          "to": 12
+        },
+        "detail": "INST on",
+        "why": "Hot but clean into GarageBand; peaks just short of red."
+      },
+      {
+        "section": "Mix",
+        "parameter": "Pan",
+        "value": "Slightly left",
+        "why": "Inferred: leaves the center for bass and vocals."
       }
     ],
     "ampDesigner": {
@@ -205,25 +254,6 @@
         "why": "A low-drive boost stands in for a P.A. head run flat out."
       }
     ],
-    "quickDial": [
-      {
-        "section": "Interface",
-        "parameter": "Scarlett Solo input gain",
-        "knob": {
-          "unit": "clock",
-          "from": 11,
-          "to": 12
-        },
-        "detail": "INST on",
-        "why": "Hot but clean into GarageBand; peaks just short of red."
-      },
-      {
-        "section": "Mix",
-        "parameter": "Pan",
-        "value": "Slightly left",
-        "why": "Inferred: leaves the center for bass and vocals."
-      }
-    ],
     "sources": [
       {
         "title": "Leslie West Decodes His \"Mississippi Queen\" Tone (Guitar Player)",
@@ -232,7 +262,12 @@
       {
         "title": "The trailblazing tone of Leslie West on Mississippi Queen (Rocksmith+)",
         "url": "https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates/33ZEJPBG3ThJryMNBTbKxJ/the-trailblazing-tone-of-leslie-west-on-mississippi-queen"
+      },
+      {
+        "title": "Interview: Leslie West Discusses the Gibson Les Paul Jr. (Guitar World)",
+        "url": "https://www.guitarworld.com/features/interview-leslie-west-discusses-gibson-les-paul-jr-his-health-influences-and-upcoming-iridium-shows"
       }
-    ]
+    ],
+    "tuning": "Standard (E A D G B E)"
   }
 }

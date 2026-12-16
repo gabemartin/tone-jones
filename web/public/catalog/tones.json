@@ -1,7 +1,7 @@
 [
   {
-    "key": "mountain--mississippi-queen--lead--14d83b16",
-    "createdAt": "2026-12-13T19:04:30.839Z",
+    "key": "mountain--mississippi-queen--lead--62b932ad",
+    "createdAt": "2026-12-16T20:33:41.804Z",
     "request": {
       "song": "Mississippi Queen",
       "artist": "Mountain",
@@ -15,7 +15,8 @@
         ],
         "guitars": [
           "Squier Telecaster: two single-coil pickups (standard)",
-          "Epiphone Les Paul: two humbuckers (standard)"
+          "Epiphone Les Paul: two humbuckers (standard)",
+          "Sterling by Music Man Cutlass HSS: humbucker at the bridge, single-coils in the middle and neck (HSS), nickel 9–42, 25.5\" scale, maple board, vintage tremolo"
         ],
         "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
         "altAmp": "Roland DB-500"
@@ -24,11 +25,10 @@
     "result": {
       "song": "Mississippi Queen",
       "artist": "Mountain",
-      "tuning": "Standard (E A D G B E)",
       "summary": "A thick, snarling single-coil lead pushed hard through a loud tube head and a wall of 4x12s, with the grit coming from the amp and an aggressive pick hand rather than pedals.",
       "caveat": "The guitar and amp are documented; the Amp Designer and pedal values are inferred to get close to a P-90 into a cranked Sunn head.",
       "setup": {
-        "bestGuitar": "2. Epiphone Les Paul: its bridge humbucker gets closest to the fat, gritty bridge P-90 of West's Les Paul Junior.",
+        "bestGuitar": "2. Epiphone Les Paul: its bridge humbucker, shorter scale and mahogany body still get closest to the fat, gritty bridge P-90 of West's Les Paul Junior; the Cutlass's bridge humbucker is a close second but brighter and snappier.",
         "pickupsAndTone": "Toggle to Treble (bridge), bridge tone wide open, bridge volume on 10 for the solo; back the volume to 7-9 for the dirtier rhythm feel.",
         "pickingAndTechnique": "Dig in hard with the pick for extra bite, wide finger vibrato on held notes, and keep idle strings muted so the gain doesn't feed back.",
         "bestGuitarSource": 1
@@ -85,6 +85,36 @@
           ]
         },
         {
+          "guitar": "Sterling by Music Man Cutlass HSS",
+          "fit": "Close second: the bridge humbucker gives the grind, but the longer scale and trem make it brighter and snappier than a Junior.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Full volume for the lead push, as West played.",
+              "source": 1
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 8,
+                "to": 9
+              },
+              "why": "Slightly off full to round off the 25.5\" scale's extra treble."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 1,
+              "why": "Bridge humbucker alone is the nearest to a single bridge P-90."
+            }
+          ]
+        },
+        {
           "guitar": "Squier Telecaster",
           "fit": "Brighter and thinner; let the amp's mids and a little drive fill it out.",
           "controls": [
@@ -113,6 +143,25 @@
               "why": "Bridge single-coil is the nearest to a bridge P-90."
             }
           ]
+        }
+      ],
+      "quickDial": [
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo input gain",
+          "knob": {
+            "unit": "clock",
+            "from": 11,
+            "to": 12
+          },
+          "detail": "INST on",
+          "why": "Hot but clean into GarageBand; peaks just short of red."
+        },
+        {
+          "section": "Mix",
+          "parameter": "Pan",
+          "value": "Slightly left",
+          "why": "Inferred: leaves the center for bass and vocals."
         }
       ],
       "ampDesigner": {
@@ -207,25 +256,6 @@
           "why": "A low-drive boost stands in for a P.A. head run flat out."
         }
       ],
-      "quickDial": [
-        {
-          "section": "Interface",
-          "parameter": "Scarlett Solo input gain",
-          "knob": {
-            "unit": "clock",
-            "from": 11,
-            "to": 12
-          },
-          "detail": "INST on",
-          "why": "Hot but clean into GarageBand; peaks just short of red."
-        },
-        {
-          "section": "Mix",
-          "parameter": "Pan",
-          "value": "Slightly left",
-          "why": "Inferred: leaves the center for bass and vocals."
-        }
-      ],
       "sources": [
         {
           "title": "Leslie West Decodes His \"Mississippi Queen\" Tone (Guitar Player)",
@@ -234,8 +264,20 @@
         {
           "title": "The trailblazing tone of Leslie West on Mississippi Queen (Rocksmith+)",
           "url": "https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates/33ZEJPBG3ThJryMNBTbKxJ/the-trailblazing-tone-of-leslie-west-on-mississippi-queen"
+        },
+        {
+          "title": "Interview: Leslie West Discusses the Gibson Les Paul Jr. (Guitar World)",
+          "url": "https://www.guitarworld.com/features/interview-leslie-west-discusses-gibson-les-paul-jr-his-health-influences-and-upcoming-iridium-shows"
         }
-      ]
+      ],
+      "tuning": "Standard (E A D G B E)"
+    },
+    "image": {
+      "src": "catalog/images/f83146df9509192c4b6e28a9f1008641c54d8641.webp",
+      "width": 1034,
+      "height": 582,
+      "source": "Wikipedia",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Mountain_1970_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     "library": [
       {
@@ -245,12 +287,16 @@
       {
         "title": "The trailblazing tone of Leslie West on Mississippi Queen (Rocksmith+)",
         "url": "https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates/33ZEJPBG3ThJryMNBTbKxJ/the-trailblazing-tone-of-leslie-west-on-mississippi-queen"
+      },
+      {
+        "title": "Interview: Leslie West Discusses the Gibson Les Paul Jr. (Guitar World)",
+        "url": "https://www.guitarworld.com/features/interview-leslie-west-discusses-gibson-les-paul-jr-his-health-influences-and-upcoming-iridium-shows"
       }
     ]
   },
   {
-    "key": "pink-floyd--time--lead--14d83b16",
-    "createdAt": "2026-12-13T08:02:11.704Z",
+    "key": "pink-floyd--time--lead--62b932ad",
+    "createdAt": "2026-12-16T20:33:20.514Z",
     "request": {
       "song": "Time",
       "artist": "Pink Floyd",
@@ -264,7 +310,8 @@
         ],
         "guitars": [
           "Squier Telecaster: two single-coil pickups (standard)",
-          "Epiphone Les Paul: two humbuckers (standard)"
+          "Epiphone Les Paul: two humbuckers (standard)",
+          "Sterling by Music Man Cutlass HSS: humbucker at the bridge, single-coils in the middle and neck (HSS), nickel 9–42, 25.5\" scale, maple board, vintage tremolo"
         ],
         "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
         "altAmp": "Roland DB-500"
@@ -273,12 +320,11 @@
     "result": {
       "song": "Time",
       "artist": "Pink Floyd",
-      "tuning": "Standard (E A D G B E)",
       "summary": "Gilmour's solo is a Strat with a Fuzz Face-type fuzz pushing a loud, fairly clean Hiwatt stack, with a roughly 300ms echo and a little plate reverb. The result is singing, compressed sustain with a smooth, round midrange, and the fuzz still cleans up when he picks softly.",
       "caveat": "Sources disagree on fuzz type (Fuzz Face vs Big Muff); the Fuzz Face is used here, and all knob positions are inferred.",
       "setup": {
-        "bestGuitar": "1 Squier Telecaster. Its single-coil bridge pickup is closest to Gilmour's Strat bridge-position sound and gives more clarity through fuzz than the Epiphone's humbuckers.",
-        "bestGuitarSource": 1,
+        "bestGuitar": "1 Squier Telecaster. Its single-coil bridge pickup is still closest to Gilmour's Strat bridge-position sound, which the solo is played on; the Cutlass's bridge is a humbucker, so it gets close but is thicker.",
+        "bestGuitarSource": 5,
         "pickupsAndTone": "Use the Squier's bridge pickup (selector 1) with Volume at 8-9 and Tone around 6-7 to tame the Tele twang. Backing the volume off lets the fuzz clean up, as it does on the record.",
         "pickingAndTechnique": "Pick firmly near the bridge side of the pickup, and use wide, slow, vocal-like bends and finger vibrato. Dig in for sustain and let notes ring into the echo. Mute unused strings, because fuzz amplifies every noise."
       },
@@ -308,7 +354,37 @@
             {
               "control": "Pickup selector",
               "position": 1,
-              "why": "Bridge pickup for the solo; position 2 is a softer alternative."
+              "why": "Bridge pickup, as on the record's solo; position 2 is a softer alternative.",
+              "source": 5
+            }
+          ]
+        },
+        {
+          "guitar": "Sterling by Music Man Cutlass HSS",
+          "fit": "Close second: Strat-style body, scale and trem, but the bridge is a humbucker, so blend in the middle single-coil to thin it toward a Strat bridge sound.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 8,
+                "to": 9
+              },
+              "why": "Leaves headroom so the fuzz can clean up when you pick lightly."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 7,
+                "to": 8
+              },
+              "why": "Keeps enough treble for the single-coil-like bite the solo has."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 2,
+              "why": "Humbucker plus middle is the brightest, most Strat-like bridge sound this guitar has; position 1 is thicker and darker."
             }
           ]
         },
@@ -358,6 +434,26 @@
               "why": "Treble (bridge) pickup is the nearest to a Strat bridge position."
             }
           ]
+        }
+      ],
+      "quickDial": [
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo input gain",
+          "knob": {
+            "unit": "clock",
+            "from": 10,
+            "to": 12
+          },
+          "detail": "Inst on; peaks around -12 dB",
+          "why": "Keeps the DI signal clean so the fuzz sees a healthy but unclipped input."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Input mode",
+          "value": "Inst (Hi-Z) on",
+          "detail": "Guitar into the front jack",
+          "why": "Hi-Z is needed for a proper guitar signal into the amp sim."
         }
       ],
       "ampDesigner": {
@@ -494,26 +590,6 @@
           "why": "Approximates the roughly 300ms echo behind the solo, in place of the Binson Echorec."
         }
       ],
-      "quickDial": [
-        {
-          "section": "Interface",
-          "parameter": "Scarlett Solo input gain",
-          "knob": {
-            "unit": "clock",
-            "from": 10,
-            "to": 12
-          },
-          "detail": "Inst on; peaks around -12 dB",
-          "why": "Keeps the DI signal clean so the fuzz sees a healthy but unclipped input."
-        },
-        {
-          "section": "Interface",
-          "parameter": "Input mode",
-          "value": "Inst (Hi-Z) on",
-          "detail": "Guitar into the front jack",
-          "why": "Hi-Z is needed for a proper guitar signal into the amp sim."
-        }
-      ],
       "sources": [
         {
           "title": "David Gilmour Tone Building (kitrae.net)",
@@ -530,8 +606,24 @@
         {
           "title": "Time Solo Guitar Tone Settings (tonesmatch)",
           "url": "https://tonesmatch.com/tones/time-pink-floyd-solo-distorted-5218"
+        },
+        {
+          "title": "Dark Side of the Moon settings and setups (Gilmourish)",
+          "url": "https://www.gilmourish.com/?page_id=46"
+        },
+        {
+          "title": "Die besten Gitarren-Soli – Pink Floyd – Time – Workshop (bonedo)",
+          "url": "https://www.bonedo.de/artikel/einzelansicht/die-besten-gitarren-soli-pink-floyd-time-workshop.html"
         }
-      ]
+      ],
+      "tuning": "Standard (E A D G B E)"
+    },
+    "image": {
+      "src": "catalog/images/f4cff45344063ea18d51b6f7f06922440df92829.webp",
+      "width": 1200,
+      "height": 1200,
+      "source": "iTunes",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/76/b0/3e76b0e3-762b-2286-a019-8afb19cee541/886445635829.jpg/1200x1200bb.jpg"
     },
     "library": [
       {
@@ -605,15 +697,16 @@
       {
         "title": "The Dark Side of the Moon Redux",
         "url": "https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon_Redux"
+      },
+      {
+        "title": "Dark Side of the Moon settings and setups (Gilmourish)",
+        "url": "https://www.gilmourish.com/?page_id=46"
+      },
+      {
+        "title": "Die besten Gitarren-Soli – Pink Floyd – Time – Workshop (bonedo)",
+        "url": "https://www.bonedo.de/artikel/einzelansicht/die-besten-gitarren-soli-pink-floyd-time-workshop.html"
       }
-    ],
-    "image": {
-      "src": "catalog/images/f4cff45344063ea18d51b6f7f06922440df92829.webp",
-      "width": 1200,
-      "height": 1200,
-      "source": "iTunes",
-      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/76/b0/3e76b0e3-762b-2286-a019-8afb19cee541/886445635829.jpg/1200x1200bb.jpg"
-    }
+    ]
   },
   {
     "key": "aerosmith--sweet-emotion--3bf89146",
