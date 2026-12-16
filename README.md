@@ -60,7 +60,7 @@ npx tsx .cursor/skills/tone-jones-import/scripts/brief.ts "Witchy Woman" "Eagles
 npx tsx .cursor/skills/tone-jones-import/scripts/save.ts <key>
 ```
 
-Add `--part rhythm` or `--part lead` to `brief.ts` for a guitar part. `save.ts` refuses to write until the entry matches the schema. Finished examples: `fixtures/eagles--witchy-woman--3bf89146.json` (bass) and `fixtures/mountain--mississippi-queen--lead--14d83b16.json` (lead).
+Add `--part rhythm` or `--part lead` to `brief.ts` for a guitar part. `save.ts` refuses to write until the entry matches the schema. Finished examples: `fixtures/eagles--witchy-woman--3bf89146.json` (bass) and `fixtures/mountain--mississippi-queen--lead--62b932ad.json` (lead).
 
 ## Make it yours
 
