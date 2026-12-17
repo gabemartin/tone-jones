@@ -1,5 +1,377 @@
 [
   {
+    "key": "weezer--say-it-ain-t-so--3bf89146",
+    "createdAt": "2026-12-17T00:51:16.874Z",
+    "request": {
+      "song": "Say It Ain't So",
+      "artist": "Weezer",
+      "gear": {
+        "basses": [
+          "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+          "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+          "Fender Jazz Bass: two single-coil pickups",
+          "Sterling by Music Man StingRay: two humbuckers (HH)"
+        ],
+        "guitars": [
+          "Squier Telecaster: two single-coil pickups (standard)",
+          "Epiphone Les Paul: two humbuckers (standard)",
+          "Sterling by Music Man Cutlass HSS: humbucker at the bridge, single-coils in the middle and neck (HSS), nickel 9–42, 25.5\" scale, maple board, vintage tremolo"
+        ],
+        "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+        "altAmp": "Roland DB-500"
+      }
+    },
+    "result": {
+      "song": "Say It Ain't So",
+      "artist": "Weezer",
+      "tuning": "Half-step down (Eb Ab Db Gb)",
+      "tuningSource": 5,
+      "summary": "A round, punchy roundwound Jazz Bass that sits mostly clean under the clean verses, then locks in unison with the wall of distorted guitars in the choruses with picked downstrokes and a little amp grit. Recorded at Electric Lady with Ric Ocasek producing and Chris Shaw engineering, who treated the guitars and bass as one 10-string instrument.",
+      "caveat": "The amp and knob settings for this track aren't documented, so they're inferred from Matt Sharp's Blue Album-era gear.",
+      "setup": {
+        "bestBass": "3 Fender Jazz Bass: Matt Sharp used a Fender Jazz Bass during the recording and tour for the Blue Album, so this is the closest match; run both pickups full with the tone mostly open.",
+        "bestBassSource": 1,
+        "pickupsAndTone": "Neck and Bridge volumes both at 10 for the full, slightly scooped Jazz sound, Tone at 8 to 9. Sharp used roundwound GHS Boomers, so keep the tone open to get back some of the brightness the flats lose.",
+        "dampingAndTechnique": "Play with a pick and all downstrokes (the band insisted on downstrokes on this album), steady eighths in the choruses so the bass doubles the guitars, and lighter, let-ring notes in the verses. Mute with the fretting hand between chorus notes to keep the eighths tight."
+      },
+      "bassSettings": [
+        {
+          "bass": "Fender Jazz Bass",
+          "fit": "Best match: the same kind of bass Sharp recorded the Blue Album with; flats are a bit darker than his roundwounds.",
+          "controls": [
+            {
+              "control": "Neck volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Full neck pickup gives the round low end under the guitars."
+            },
+            {
+              "control": "Bridge volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Both pickups full gives the classic Jazz growl and hum-cancelling."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 8,
+                "to": 9
+              },
+              "why": "Mostly open to make up for flatwounds versus his roundwounds."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass",
+          "fit": "Close: thicker and darker than the record, but it locks with the guitars well in the choruses.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Full output for a strong signal into the amp."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 9,
+                "to": 10
+              },
+              "why": "Fully open so the flats keep some pick attack."
+            }
+          ]
+        },
+        {
+          "bass": "Fender Precision Bass",
+          "fit": "Good: blending in the bridge pickup gets near the Jazz Bass growl.",
+          "controls": [
+            {
+              "control": "P volume",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "The P pickup provides the body."
+            },
+            {
+              "control": "J volume",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 7
+              },
+              "why": "Some bridge pickup adds the Jazz-style mid growl."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 8,
+                "to": 9
+              },
+              "why": "Mostly open for the roundwound-like edge."
+            }
+          ]
+        },
+        {
+          "bass": "Sterling by Music Man StingRay",
+          "fit": "Further off: brighter and more modern, so tame the treble.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 9,
+                "to": 10
+              },
+              "why": "Near full; the active preamp is already hot."
+            },
+            {
+              "control": "Treble",
+              "knob": {
+                "unit": "ten",
+                "from": 5,
+                "to": 6
+              },
+              "why": "Flat to a touch up for the roundwound edge without hi-fi sizzle."
+            },
+            {
+              "control": "Bass",
+              "knob": {
+                "unit": "ten",
+                "from": 5,
+                "to": 6
+              },
+              "why": "A little low end boost for the chorus weight."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 2,
+              "why": "Both humbuckers is closest to a Jazz with both pickups on."
+            }
+          ]
+        }
+      ],
+      "garageband": {
+        "amp": "Modern Amp",
+        "cabinet": "Classic 8x10\"",
+        "mic": "Dynamic 421",
+        "channel": "II",
+        "bright": false,
+        "gain": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "eq": {
+          "on": true,
+          "bass": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          },
+          "mid": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          },
+          "midFreq": 2,
+          "treble": {
+            "unit": "ten",
+            "from": 6,
+            "to": 6
+          }
+        },
+        "graphicEq": {
+          "on": false
+        },
+        "compressor": {
+          "on": true,
+          "mode": "hard",
+          "comp": {
+            "unit": "ten",
+            "from": 4,
+            "to": 5
+          },
+          "gain": {
+            "unit": "ten",
+            "from": 5,
+            "to": 5
+          }
+        },
+        "master": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "directBox": 30,
+        "why": {
+          "amp": "Sharp's amp in this era was a Gallien-Krueger 800RB solid-state head, so the Modern Amp is the closest; inferred for this track.",
+          "cabinet": "The 8x10 gives the big low end that holds up under the chorus guitars.",
+          "mic": "The 421's slight treble lift brings out the pick attack.",
+          "channel": "The P and J basses are passive, so Channel II; use Channel I for the StingRay.",
+          "bright": "Off, so the top end doesn't fight the guitars.",
+          "gain": "Medium gain adds a little grit for the loud choruses while the verses stay clean.",
+          "eq": "A gentle all-round lift with a little treble to make up for flatwounds.",
+          "midFreq": "Setting 2 puts the mid push in the punch range that cuts through the guitars.",
+          "compressor": "Firm compression keeps the quiet verses and loud choruses even.",
+          "master": "Medium level leaves headroom.",
+          "blend": "Mostly amp with some direct signal for note definition."
+        }
+      },
+      "quickDial": [
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo input",
+          "value": "INST on",
+          "why": "Instrument mode is needed for a passive bass."
+        },
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo gain",
+          "knob": {
+            "unit": "clock",
+            "from": 12,
+            "to": 2
+          },
+          "detail": "StingRay: about 10-12 o'clock",
+          "why": "Aim for green with only occasional amber on chorus downstrokes."
+        },
+        {
+          "section": "Mix",
+          "parameter": "Bass track pan",
+          "value": "Center",
+          "why": "Bass sits in the middle of the mix."
+        }
+      ],
+      "altAmp": {
+        "name": "Roland DB-500",
+        "caveat": "The DB-500's control names and ranges here are from memory and not checked against the manual, so match them by ear.",
+        "rows": [
+          {
+            "parameter": "Gain",
+            "value": "Moderate",
+            "knob": {
+              "unit": "clock",
+              "from": 11,
+              "to": 12
+            }
+          },
+          {
+            "parameter": "Compressor",
+            "value": "Medium",
+            "knob": {
+              "unit": "clock",
+              "from": 11,
+              "to": 12
+            }
+          },
+          {
+            "parameter": "Bass",
+            "value": "Slight boost",
+            "knob": {
+              "unit": "clock",
+              "from": 12,
+              "to": 1
+            }
+          },
+          {
+            "parameter": "Low Mid",
+            "value": "Flat",
+            "knob": {
+              "unit": "clock",
+              "from": 12,
+              "to": 12
+            }
+          },
+          {
+            "parameter": "High Mid",
+            "value": "Slight boost",
+            "knob": {
+              "unit": "clock",
+              "from": 12,
+              "to": 1
+            }
+          },
+          {
+            "parameter": "Treble",
+            "value": "Slight boost",
+            "knob": {
+              "unit": "clock",
+              "from": 12,
+              "to": 1
+            }
+          },
+          {
+            "parameter": "Master",
+            "value": "Set to taste",
+            "knob": {
+              "unit": "clock",
+              "from": 11,
+              "to": 12
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Weezerpedia: Matt Sharp's equipment (Fender Jazz Bass used during the recording and tour for the Blue Album; GK 800RB amp)",
+          "url": "https://www.weezerpedia.com/wiki/Matt_Sharp%27s_equipment"
+        },
+        {
+          "title": "Wikipedia: Weezer (Blue Album) (Electric Lady, Ocasek, Chris Shaw; downstrokes, guitars and bass as one 10-string instrument)",
+          "url": "https://en.wikipedia.org/wiki/Weezer_(Blue_Album)"
+        },
+        {
+          "title": "Equipboard: Matt Sharp (GHS Bass Boomers used on the Blue Album)",
+          "url": "https://equipboard.com/pros/matt-sharp"
+        },
+        {
+          "title": "Weezerpedia: Say It Ain't So (Matt Sharp on bass; Electric Lady, 1993)",
+          "url": "https://weezerpedia.com/wiki/Say_it_aint_so"
+        },
+        {
+          "title": "BigBassTabs: Weezer - Say It Ain't So bass tab (strings labelled Eb Ab Db Gb)",
+          "url": "https://www.bigbasstabs.com/weezer_bass_tabs/say_it_aint_so_100_correct_bass_tab.html"
+        }
+      ]
+    },
+    "library": [
+      {
+        "title": "Weezerpedia: Matt Sharp's equipment (Fender Jazz Bass used during the recording and tour for the Blue Album; GK 800RB amp)",
+        "url": "https://www.weezerpedia.com/wiki/Matt_Sharp%27s_equipment"
+      },
+      {
+        "title": "Wikipedia: Weezer (Blue Album) (Electric Lady, Ocasek, Chris Shaw; downstrokes, guitars and bass as one 10-string instrument)",
+        "url": "https://en.wikipedia.org/wiki/Weezer_(Blue_Album)"
+      },
+      {
+        "title": "Equipboard: Matt Sharp (GHS Bass Boomers used on the Blue Album)",
+        "url": "https://equipboard.com/pros/matt-sharp"
+      },
+      {
+        "title": "Weezerpedia: Say It Ain't So (Matt Sharp on bass; Electric Lady, 1993)",
+        "url": "https://weezerpedia.com/wiki/Say_it_aint_so"
+      },
+      {
+        "title": "BigBassTabs: Weezer - Say It Ain't So bass tab (strings labelled Eb Ab Db Gb)",
+        "url": "https://www.bigbasstabs.com/weezer_bass_tabs/say_it_aint_so_100_correct_bass_tab.html"
+      }
+    ]
+  },
+  {
     "key": "mountain--mississippi-queen--lead--62b932ad",
     "createdAt": "2026-12-16T20:33:41.804Z",
     "request": {
