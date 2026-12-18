@@ -340,7 +340,14 @@
         "title": "Sound on Sound: How To Record A Great Acoustic Guitar Sound (Jim Scott's general mic placement)",
         "url": "https://www.soundonsound.com/techniques/how-record-great-acoustic-guitar-sound"
       }
-    ]
+    ],
+    "image": {
+      "src": "catalog/images/50eb24e79ec25c51a3fde8264dfa4001aa9c2f1c.webp",
+      "width": 1200,
+      "height": 1200,
+      "source": "iTunes",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/b6/f9/22/b6f9221b-02e9-cf73-b25b-330d0380dcac/00607703000223.rgb.jpg/1200x1200bb.jpg"
+    }
   },
   {
     "key": "weezer--say-it-ain-t-so--3bf89146",
@@ -712,7 +719,14 @@
         "title": "BigBassTabs: Weezer - Say It Ain't So bass tab (strings labelled Eb Ab Db Gb)",
         "url": "https://www.bigbasstabs.com/weezer_bass_tabs/say_it_aint_so_100_correct_bass_tab.html"
       }
-    ]
+    ],
+    "image": {
+      "src": "catalog/images/94ac158a96b4bfde26282ca4edbdedc7d89a88f1.webp",
+      "width": 1200,
+      "height": 1200,
+      "source": "iTunes",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/98/f8/ab/98f8ab48-2bb6-ef63-4061-404459b02202/16UMGIM52971.rgb.jpg/1200x1200bb.jpg"
+    }
   },
   {
     "key": "mountain--mississippi-queen--lead--62b932ad",
@@ -3899,11 +3913,11 @@
       ]
     },
     "image": {
-      "src": "catalog/images/d00dad8dc14e4f819e73b01379f5944ecb0d4304.webp",
-      "source": "Cover Art Archive",
-      "sourceUrl": "https://coverartarchive.org/release/a6aa8c83-063a-4838-8954-998553283eb9/front-1200",
-      "width": 581,
-      "height": 581
+      "src": "catalog/images/d7e29f025389cda099e1a2bc5ec3dbbcae6e192d.webp",
+      "width": 1200,
+      "height": 1200,
+      "source": "iTunes",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b8/95/5e/b8955e8b-6993-2404-4ea5-442119be149c/17UMGIM95505.rgb.jpg/1200x1200bb.jpg"
     }
   },
   {
