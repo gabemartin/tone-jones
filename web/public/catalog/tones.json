@@ -1,7 +1,7 @@
 [
   {
     "key": "whiskeytown--16-days--rhythm--62b932ad",
-    "createdAt": "2026-12-18T17:35:00.439Z",
+    "createdAt": "2026-12-18T17:36:25.603Z",
     "request": {
       "song": "16 Days",
       "artist": "Whiskeytown",
@@ -29,7 +29,7 @@
       "summary": "Acoustic guitars carry the song under Caitlin Cary's fiddle, opening into a singalong chorus. Aim for a woody, clean, lightly compressed acoustic sound that leaves the top end to the fiddle and vocals.",
       "caveat": "The acoustic guitar, mics and signal chain on this track aren't documented, so every setting is inferred; the electric-guitar settings only imitate an acoustic.",
       "setup": {
-        "bestGuitar": "3. Sterling by Music Man Cutlass HSS: a stand-in for the record's acoustic, because its middle and neck single-coils together give the scooped, airy sound closest to one. If you have a real acoustic, use it and follow the Acoustic guitar rows instead.",
+        "bestGuitar": "3. Sterling by Music Man Cutlass HSS: a stand-in for the record's acoustic, because its middle and neck single-coils together give the scooped, airy sound closest to one. If you have a real acoustic, use it and follow the rows marked \"Acoustic\" under Also in GarageBand instead.",
         "pickupsAndTone": "Selector in position 4 (mid + neck), volume 7-8 to soften the pickups' push, tone 7-8 to take off the electric edge.",
         "pickingAndTechnique": "Strum open chords with a thin-to-medium pick and a loose wrist, over the end of the neck rather than by the bridge; stay light in the verses and dig in for the chorus."
       },
@@ -255,34 +255,34 @@
         },
         {
           "section": "Acoustic guitar",
-          "parameter": "Mic position",
+          "parameter": "Acoustic: mic position",
           "value": "Level with soundhole, 2-3 ft back",
           "detail": "Raise or lower until boom goes",
           "why": "Album engineer Jim Scott is said to favor this kind of front-of-body placement in general; not confirmed for this track."
         },
         {
           "section": "Acoustic guitar",
-          "parameter": "Signal path",
+          "parameter": "Acoustic: signal path",
           "value": "Mic or pickup, no amp sim",
           "detail": "Bypass Amp Designer and Pedalboard",
           "why": "A real acoustic needs none of the amp imitation."
         },
         {
           "section": "Acoustic guitar",
-          "parameter": "Track EQ",
+          "parameter": "Acoustic: track EQ",
           "value": "Cut below 90 Hz, -3 dB at 200 Hz",
           "detail": "Small lift near 8 kHz if dull",
           "why": "Clears boom from under the bass and kick."
         },
         {
           "section": "Acoustic guitar",
-          "parameter": "Compression",
+          "parameter": "Acoustic: compression",
           "value": "3:1, 3-4 dB reduction",
           "why": "Keeps the strum steady under the vocal without squashing it."
         },
         {
           "section": "Acoustic guitar",
-          "parameter": "Plugged into an amp",
+          "parameter": "Acoustic: through an acoustic amp",
           "value": "Bass 4, mids 4, treble 6",
           "detail": "Reverb 2, gain clean",
           "why": "A starting point for playing through an acoustic amp or PA."
