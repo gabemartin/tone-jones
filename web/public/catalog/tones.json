@@ -1,5 +1,348 @@
 [
   {
+    "key": "whiskeytown--16-days--rhythm--62b932ad",
+    "createdAt": "2026-12-18T17:35:00.439Z",
+    "request": {
+      "song": "16 Days",
+      "artist": "Whiskeytown",
+      "part": "rhythm",
+      "gear": {
+        "basses": [
+          "Fender Precision Bass: split-coil P pickup only, flatwound strings",
+          "Fender Precision Bass: split-coil P pickup plus single-coil near the bridge (P/J)",
+          "Fender Jazz Bass: two single-coil pickups",
+          "Sterling by Music Man StingRay: two humbuckers (HH)"
+        ],
+        "guitars": [
+          "Squier Telecaster: two single-coil pickups (standard)",
+          "Epiphone Les Paul: two humbuckers (standard)",
+          "Sterling by Music Man Cutlass HSS: humbucker at the bridge, single-coils in the middle and neck (HSS), nickel 9–42, 25.5\" scale, maple board, vintage tremolo"
+        ],
+        "rig": "Focusrite Scarlett Solo into an amp sim (GarageBand)",
+        "altAmp": "Roland DB-500"
+      }
+    },
+    "result": {
+      "song": "16 Days",
+      "artist": "Whiskeytown",
+      "tuning": "Standard (E A D G B E)",
+      "summary": "Acoustic guitars carry the song under Caitlin Cary's fiddle, opening into a singalong chorus. Aim for a woody, clean, lightly compressed acoustic sound that leaves the top end to the fiddle and vocals.",
+      "caveat": "The acoustic guitar, mics and signal chain on this track aren't documented, so every setting is inferred; the electric-guitar settings only imitate an acoustic.",
+      "setup": {
+        "bestGuitar": "3. Sterling by Music Man Cutlass HSS: a stand-in for the record's acoustic, because its middle and neck single-coils together give the scooped, airy sound closest to one. If you have a real acoustic, use it and follow the Acoustic guitar rows instead.",
+        "pickupsAndTone": "Selector in position 4 (mid + neck), volume 7-8 to soften the pickups' push, tone 7-8 to take off the electric edge.",
+        "pickingAndTechnique": "Strum open chords with a thin-to-medium pick and a loose wrist, over the end of the neck rather than by the bridge; stay light in the verses and dig in for the chorus."
+      },
+      "guitarSettings": [
+        {
+          "guitar": "Sterling by Music Man Cutlass HSS",
+          "fit": "Closest of the three: mid + neck single-coils are clear and scooped, a bit like an acoustic pickup.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 7,
+                "to": 8
+              },
+              "why": "Slightly down keeps the strums clean and soft-edged."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 7,
+                "to": 8
+              },
+              "why": "Rolls off some electric glare while leaving pick attack."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 4,
+              "why": "Mid + neck is the airiest, least electric-sounding position."
+            }
+          ]
+        },
+        {
+          "guitar": "Squier Telecaster",
+          "fit": "Very close: both pickups together give a clear, jangly strum with a little more twang.",
+          "controls": [
+            {
+              "control": "Volume",
+              "knob": {
+                "unit": "ten",
+                "from": 7,
+                "to": 8
+              },
+              "why": "Slightly down keeps the strums clean."
+            },
+            {
+              "control": "Tone",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 7
+              },
+              "why": "Takes the bridge pickup's bite off the blend."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 2,
+              "why": "Both pickups give the most open, balanced strumming sound."
+            }
+          ]
+        },
+        {
+          "guitar": "Epiphone Les Paul",
+          "fit": "Furthest: humbuckers are thicker and darker, so low volumes and open tones do the work.",
+          "controls": [
+            {
+              "control": "Neck volume",
+              "knob": {
+                "unit": "ten",
+                "from": 5,
+                "to": 6
+              },
+              "why": "Kept below the bridge so the low end doesn't get woolly."
+            },
+            {
+              "control": "Bridge volume",
+              "knob": {
+                "unit": "ten",
+                "from": 6,
+                "to": 7
+              },
+              "why": "Leads the blend for string definition without much output."
+            },
+            {
+              "control": "Neck tone",
+              "knob": {
+                "unit": "ten",
+                "from": 10,
+                "to": 10
+              },
+              "why": "Wide open to keep the humbucker clear."
+            },
+            {
+              "control": "Bridge tone",
+              "knob": {
+                "unit": "ten",
+                "from": 8,
+                "to": 9
+              },
+              "why": "Nearly open for pick attack."
+            },
+            {
+              "control": "Pickup selector",
+              "position": 2,
+              "why": "Both pickups are the clearest strumming sound on this guitar."
+            }
+          ]
+        }
+      ],
+      "ampDesigner": {
+        "amp": "Clean Preamp",
+        "cabinet": "Studio 1x12",
+        "eqType": "US Classic",
+        "mic": "Condenser 414",
+        "micPosition": "off-center, back a little",
+        "gain": {
+          "unit": "ten",
+          "from": 2,
+          "to": 3
+        },
+        "bass": {
+          "unit": "ten",
+          "from": 4,
+          "to": 4
+        },
+        "mids": {
+          "unit": "ten",
+          "from": 3,
+          "to": 4
+        },
+        "treble": {
+          "unit": "ten",
+          "from": 6,
+          "to": 6
+        },
+        "presence": {
+          "unit": "ten",
+          "from": 5,
+          "to": 6
+        },
+        "master": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        },
+        "output": {
+          "unit": "ten",
+          "from": 5,
+          "to": 5
+        },
+        "reverb": {
+          "on": true,
+          "type": "Warm Reverb",
+          "level": {
+            "unit": "ten",
+            "from": 1.5,
+            "to": 2
+          }
+        },
+        "fx": {
+          "on": false
+        },
+        "why": {
+          "amp": "The least amp-like model, since an acoustic has no guitar amp in its sound.",
+          "cabinet": "A small single speaker adds the least low-end bulk.",
+          "eqType": "A scooped clean voicing suits an acoustic imitation.",
+          "mic": "A condenser gives the airiest top of the four mics.",
+          "micPosition": "Off-center and back avoids a hard, close electric sound.",
+          "gain": "Low enough that hard strums never break up.",
+          "bass": "Trimmed to leave room for the bass guitar.",
+          "mids": "Cutting mids hides the electric pickups' honk.",
+          "treble": "Adds string and pick detail.",
+          "presence": "A little air without hiss.",
+          "master": "Middle setting, no power-amp drive.",
+          "output": "Neutral; set the level on the track fader.",
+          "reverb": "Just enough room to stop a direct guitar sounding flat.",
+          "fx": "No tremolo needed for this part."
+        }
+      },
+      "pedalboard": [
+        {
+          "pedal": "Squash Compressor",
+          "controls": [
+            {
+              "control": "Sustain",
+              "knob": {
+                "unit": "ten",
+                "from": 3,
+                "to": 4
+              }
+            },
+            {
+              "control": "Level",
+              "knob": {
+                "unit": "ten",
+                "from": 5,
+                "to": 5
+              }
+            }
+          ],
+          "why": "Evens out the strumming, standing in for studio compression on an acoustic."
+        }
+      ],
+      "quickDial": [
+        {
+          "section": "Interface",
+          "parameter": "Scarlett Solo input gain",
+          "knob": {
+            "unit": "clock",
+            "from": 10,
+            "to": 12
+          },
+          "detail": "INST on for electric",
+          "why": "Leaves headroom so hard strums stay clean."
+        },
+        {
+          "section": "Mix",
+          "parameter": "Pan",
+          "value": "Slightly left",
+          "detail": "Second take slightly right",
+          "why": "The song is described as having more than one acoustic, so a doubled strum suits it."
+        },
+        {
+          "section": "Acoustic guitar",
+          "parameter": "Mic position",
+          "value": "Level with soundhole, 2-3 ft back",
+          "detail": "Raise or lower until boom goes",
+          "why": "Album engineer Jim Scott is said to favor this kind of front-of-body placement in general; not confirmed for this track."
+        },
+        {
+          "section": "Acoustic guitar",
+          "parameter": "Signal path",
+          "value": "Mic or pickup, no amp sim",
+          "detail": "Bypass Amp Designer and Pedalboard",
+          "why": "A real acoustic needs none of the amp imitation."
+        },
+        {
+          "section": "Acoustic guitar",
+          "parameter": "Track EQ",
+          "value": "Cut below 90 Hz, -3 dB at 200 Hz",
+          "detail": "Small lift near 8 kHz if dull",
+          "why": "Clears boom from under the bass and kick."
+        },
+        {
+          "section": "Acoustic guitar",
+          "parameter": "Compression",
+          "value": "3:1, 3-4 dB reduction",
+          "why": "Keeps the strum steady under the vocal without squashing it."
+        },
+        {
+          "section": "Acoustic guitar",
+          "parameter": "Plugged into an amp",
+          "value": "Bass 4, mids 4, treble 6",
+          "detail": "Reverb 2, gain clean",
+          "why": "A starting point for playing through an acoustic amp or PA."
+        }
+      ],
+      "sources": [
+        {
+          "title": "No Depression: Whiskeytown - Falling down, standing up (\"16 Days\" opens with fiddle over acoustic guitars)",
+          "url": "https://nodepression.org/whiskeytown-falling-down-standing-up/"
+        },
+        {
+          "title": "Wikipedia: 16 Days (song) (credits: Ryan Adams, acoustic and electric guitars; Jim Scott, producer and engineer)",
+          "url": "https://en.wikipedia.org/wiki/16_Days_(song)"
+        },
+        {
+          "title": "Wikipedia: Strangers Almanac ($100 pawn-shop Alvarez used on \"Inn Town\")",
+          "url": "https://en.wikipedia.org/wiki/Strangers_Almanac"
+        },
+        {
+          "title": "INDY Week: Strangers Almanac reissue (three cheap pawn-shop guitars bought for the Nashville sessions)",
+          "url": "https://indyweek.com/music/whiskeytown-s-strangers-almanac-gets-double-disc-reissue-treatment/"
+        },
+        {
+          "title": "INDY Week: Caitlin Cary on Strangers Almanac (basic tracks cut live, then overdubs)",
+          "url": "https://indyweek.com/music/whiskeytown-s-caitlin-cary-strangers-almanac/"
+        },
+        {
+          "title": "Sound on Sound: How To Record A Great Acoustic Guitar Sound (Jim Scott's general mic placement)",
+          "url": "https://www.soundonsound.com/techniques/how-record-great-acoustic-guitar-sound"
+        }
+      ]
+    },
+    "library": [
+      {
+        "title": "No Depression: Whiskeytown - Falling down, standing up (\"16 Days\" opens with fiddle over acoustic guitars)",
+        "url": "https://nodepression.org/whiskeytown-falling-down-standing-up/"
+      },
+      {
+        "title": "Wikipedia: 16 Days (song) (credits: Ryan Adams, acoustic and electric guitars; Jim Scott, producer and engineer)",
+        "url": "https://en.wikipedia.org/wiki/16_Days_(song)"
+      },
+      {
+        "title": "Wikipedia: Strangers Almanac ($100 pawn-shop Alvarez used on \"Inn Town\")",
+        "url": "https://en.wikipedia.org/wiki/Strangers_Almanac"
+      },
+      {
+        "title": "INDY Week: Strangers Almanac reissue (three cheap pawn-shop guitars bought for the Nashville sessions)",
+        "url": "https://indyweek.com/music/whiskeytown-s-strangers-almanac-gets-double-disc-reissue-treatment/"
+      },
+      {
+        "title": "INDY Week: Caitlin Cary on Strangers Almanac (basic tracks cut live, then overdubs)",
+        "url": "https://indyweek.com/music/whiskeytown-s-caitlin-cary-strangers-almanac/"
+      },
+      {
+        "title": "Sound on Sound: How To Record A Great Acoustic Guitar Sound (Jim Scott's general mic placement)",
+        "url": "https://www.soundonsound.com/techniques/how-record-great-acoustic-guitar-sound"
+      }
+    ]
+  },
+  {
     "key": "weezer--say-it-ain-t-so--3bf89146",
     "createdAt": "2026-12-17T00:51:16.874Z",
     "request": {
