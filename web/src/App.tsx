@@ -27,6 +27,19 @@ function useHash() {
   return hash;
 }
 
+const SITE_TITLE = "Tone Jones";
+
+/** Name the open song in the browser tab, history and bookmarks; other pages keep the site title. */
+function usePageTitle(entry: CacheEntry | null) {
+  const title = entry ? `${entry.request.song} by ${entry.request.artist} · ${SITE_TITLE}` : SITE_TITLE;
+  useEffect(() => {
+    document.title = title;
+    return () => {
+      document.title = SITE_TITLE;
+    };
+  }, [title]);
+}
+
 /** Hash routes stay on one document, so the browser keeps the old scroll offset. */
 function useScrollToTop(hash: string) {
   useLayoutEffect(() => {
@@ -98,6 +111,7 @@ function Main({ prefs, setPrefs, hash }: { prefs: Prefs; setPrefs: SetPrefs; has
 
   const hashKey = hash.startsWith("#/song/") ? decodeURIComponent(hash.slice(7)) : null;
   const entry = hashKey && saved ? saved.find((item) => item.key === hashKey) ?? null : null;
+  usePageTitle(entry);
 
   useEffect(() => {
     if (!entry) return;

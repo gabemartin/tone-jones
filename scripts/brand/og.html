@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Source of web/public/og.png (link previews, 1200x630) and, with #icon, web/public/apple-touch-icon.png (180x180).
+     Render both with: npm run brand -->
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: Archivo; src: url(../../node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2); font-weight: 100 900; font-stretch: 62% 125%; }
+  @font-face { font-family: Oxanium; src: url(../../node_modules/@fontsource-variable/oxanium/files/oxanium-latin-wght-normal.woff2); font-weight: 200 800; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; font-family: Archivo; color: #eef0f4; background: radial-gradient(120% 90% at 50% 0, #30343c, #17191d 75%); }
+  .panel { position: absolute; inset: 44px; border-radius: 30px; background: linear-gradient(#343842, #24272e); border: 2px solid #0c0d10; box-shadow: inset 0 2px 0 #ffffff24, 0 24px 44px #0009; padding: 40px 44px; }
+  .glass { border-radius: 18px; background: #0b0c0f; box-shadow: inset 0 4px 14px #000, 0 2px 0 #ffffff1c; display: grid; place-items: center; height: 232px; }
+  .row { display: flex; align-items: center; justify-content: space-between; margin-top: 58px; }
+  h1 { font-size: 46px; line-height: 54px; font-weight: 650; font-stretch: 118%; letter-spacing: -.01em; }
+  p { margin-top: 14px; font-size: 25px; color: #b3b9c4; }
+  .knobs { display: flex; gap: 30px; }
+  .knob { text-align: center; font: 600 17px Archivo; font-stretch: 112%; letter-spacing: .08em; text-transform: uppercase; color: #c9ced7; }
+  .knob svg { display: block; margin-bottom: 10px; }
+  .icon { width: 180px; height: 180px; background: #101216; display: none; place-items: center; }
+  .as-icon .panel { display: none; } .as-icon .icon { display: grid; }
+</style>
+<div class="panel">
+  <div class="glass" id="led"></div>
+  <div class="row">
+    <div><h1>The good tone provider</h1><p>Bass and guitar settings, song by song</p></div>
+    <div class="knobs" id="knobs"></div>
+  </div>
+</div>
+<div class="icon" id="icon"></div>
+<script>
+  const FONT = {
+    T: ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."],
+    O: [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+    N: ["#...#", "#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#"],
+    E: ["#####", "#....", "#....", "####.", "#....", "#....", "#####"],
+    J: ["..###", "...#.", "...#.", "...#.", "...#.", "#..#.", ".##.."],
+    S: [".####", "#....", "#....", ".###.", "....#", "....#", "####."],
+    " ": ["...", "...", "...", "...", "...", "...", "..."],
+  };
+  function matrix(text, pitch, padX, padY) {
+    const rows = Array.from({ length: 7 }, (_, y) => [...text].map((c) => FONT[c][y]).join("."));
+    const w = rows[0].length + padX * 2, blank = ".".repeat(w);
+    const all = [...Array(padY).fill(blank), ...rows.map((r) => ".".repeat(padX) + r + ".".repeat(padX)), ...Array(padY).fill(blank)];
+    const dot = (x, y, fill) => `<circle cx="${(x + 0.5) * pitch}" cy="${(y + 0.5) * pitch}" r="${pitch * 0.38}" fill="${fill}"/>`;
+    let off = "", on = "";
+    all.forEach((r, y) => [...r].forEach((c, x) => (c === "#" ? (on += dot(x, y, "#ffa23a")) : (off += dot(x, y, "#23262c")))));
+    return `<svg width="${w * pitch}" height="${all.length * pitch}">${off}<g style="filter:drop-shadow(0 0 ${pitch * 0.45}px #ff8a24b0)">${on}</g></svg>`;
+  }
+  document.getElementById("led").innerHTML = matrix("TONE JONES", 16.4, 2, 2);
+  document.getElementById("icon").innerHTML = matrix("TJ", 13.8, 1, 3);
+  const pt = (r, a) => [56 + r * Math.sin((a * Math.PI) / 180), 56 - r * Math.cos((a * Math.PI) / 180)].map((n) => n.toFixed(1)).join(" ");
+  const arc = (r, a, b) => `M${pt(r, a)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${pt(r, b)}`;
+  document.getElementById("knobs").innerHTML = [["Gain", 3.5], ["Bass", 6], ["Treble", 7.5]].map(([name, v]) => {
+    const a = -150 + v * 30;
+    return `<div class="knob"><svg width="112" height="112" fill="none" stroke-linecap="round">
+      <path d="${arc(50, -150, 150)}" stroke="#14161a" stroke-width="9"/>
+      <path d="${arc(50, -150, a)}" stroke="#ffa23a" stroke-width="9" style="filter:drop-shadow(0 0 5px #ff8a2490)"/>
+      <circle cx="56" cy="56" r="36" fill="#3d424c" stroke="#0e0f12" stroke-width="2"/><circle cx="56" cy="56" r="28" fill="#2b2f36"/>
+      <path d="M${pt(12, a)}L${pt(29, a)}" stroke="#fff" stroke-width="6"/></svg>${name}</div>`;
+  }).join("");
+  if (location.hash === "#icon") document.body.classList.add("as-icon");
+</script>
