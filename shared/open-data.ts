@@ -12,24 +12,9 @@ import { CUSTOM_LAYOUT, INSTRUMENT_FIELDS, RIG_FIELDS, toGearProfile, type Gear 
 import { layoutsOf } from "./instruments.js";
 import { DEFAULT_PART, FAMILIES, PART_IDS, PARTS, familyOf, partField, type FamilyId, type Part } from "./parts.js";
 import { DEFAULT_SETUP } from "./default-gear.js";
+import { MIN_SOURCES, OPEN_PATHS, REPO_URL, SITE_URL, type AskKind } from "./open-paths.js";
 
-export const SITE_URL = "https://gabemartin.github.io/tone-jones/";
-export const REPO_URL = "https://github.com/gabemartin/tone-jones";
-/** The fewest sources an answer from the exported prompt should cite. */
-export const MIN_SOURCES = 5;
-
-/** Public file paths, relative to the site root. */
-export const OPEN_PATHS = {
-  llms: "llms.txt",
-  guide: "open/DATA.md",
-  prompt: "open/prompt.txt",
-  index: "open/index.json",
-  gear: "open/gear.json",
-  catalog: "catalog/tones.json",
-  gearSchema: "open/schema/gear.schema.json",
-  entrySchema: "open/schema/tone-entry.schema.json",
-  resultSchema: (part: Part) => `open/schema/tone-result.${part}.schema.json`,
-} as const;
+export { ASK_KINDS, MIN_SOURCES, OPEN_PATHS, REPO_URL, SITE_URL, type AskKind } from "./open-paths.js";
 
 const url = (path: string) => `${SITE_URL}${path}`;
 const FAMILY_IDS = Object.keys(FAMILIES) as FamilyId[];
@@ -162,15 +147,6 @@ export function entrySchema() {
 // ---------------------------------------------------------------------------------------------
 // The prompt
 // ---------------------------------------------------------------------------------------------
-
-export type AskKind = "song" | "instrument" | "gearSet" | "any";
-
-export const ASK_KINDS: { value: AskKind; label: string }[] = [
-  { value: "song", label: "Song" },
-  { value: "instrument", label: "Instrument" },
-  { value: "gearSet", label: "Gear set" },
-  { value: "any", label: "Anything" },
-];
 
 export interface AskOptions {
   kind: AskKind;
