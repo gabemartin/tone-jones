@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { HeadstockMark } from "@/themes/HeadstockMark";
 import { PixelIcon } from "@/components/PixelIcon";
+import { PromptExport } from "@/components/PromptExport";
 import { STATIC } from "./mode";
 import { ColorModeButton, PrefsBar, ThemeSelect, type Prefs } from "./prefs";
 
@@ -60,6 +61,7 @@ export function AppChrome({
               <span className="tj-nav-ico"><PixelIcon name="jack" /></span>
               <span>Player</span>
             </a>
+            <PromptExport />
           </div>
           <span className="tj-nav-sep" aria-hidden="true" />
           <PrefsBar prefs={prefs} set={set} />

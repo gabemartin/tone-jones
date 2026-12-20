@@ -1262,6 +1262,20 @@ textarea.tj-field {
   flex: 1;
 }
 
+/* AI prompt dialog (PromptExport): the edit dialog's parts plus a read-only preview. */
+.tj-prompt-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.tj-prompt-preview {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
 /* Segmented choices (part picker, Saved tones filter) reuse the tab parts above. */
 /* Graphic / List switch above a drawn amp faceplate */
 .tj-amp-view {
