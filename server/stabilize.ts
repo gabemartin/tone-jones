@@ -288,6 +288,8 @@ export function stabilize(prev: ToneResult, next: ToneResult, part: Part = partO
     ...(ampDesigner ? { ampDesigner } : {}),
     ...(pedalboard ? { pedalboard } : {}),
     ...(altAmp ? { altAmp } : {}),
+    // Curated by hand for now: Refresh keeps it as is.
+    ...(prev.realRig ? { realRig: clone(prev.realRig) } : {}),
     sources,
     ...(tuning ? { tuning } : {}),
     ...(tuningSource ? { tuningSource } : {}),

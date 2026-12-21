@@ -121,6 +121,16 @@ export interface GuitarSettings {
   controls: ControlSetting[];
 }
 
+/** One piece of the original recording rig. */
+export interface RealGear {
+  /** A GEAR id from shared/captures.ts, or plain text for gear with no curated captures yet. */
+  gear: string;
+  /** One short sentence on how it was used on the song. */
+  why?: string;
+  /** 1-based index into sources when a source names this gear for the song. */
+  source?: number;
+}
+
 export interface Source {
   title: string;
   url: string;
@@ -165,6 +175,8 @@ export interface ToneResult {
   /** GarageBand Pedalboard stompboxes in signal order (guitar). */
   pedalboard?: PedalboardSettings;
   altAmp?: AltAmp;
+  /** The gear the part was recorded with, in signal order. Feeds the NAM view (shared/captures.ts). */
+  realRig?: RealGear[];
   sources: Source[];
   /** Tuning on the recording, e.g. "Standard (EADG)", "Half-step down (Eb Ab Db Gb)". Detail page only. */
   tuning?: string;

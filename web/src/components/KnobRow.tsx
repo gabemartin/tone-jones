@@ -19,11 +19,15 @@ export function Bands({ bands }: { bands: Band[] }) {
 }
 
 /** Primary text + optional equivalent, all derived from the data. */
-export function Value({ knob, value }: { knob?: Knob; value?: string }) {
+export function Value({ knob, value, href }: { knob?: Knob; value?: string; href?: string }) {
   const f = knob ? formatKnob(knob) : { primary: value ?? "", secondary: "" };
   return (
     <div className="tj-value">
-      <span className="tj-value-main">{f.primary}</span>
+      {href ? (
+        <a className="tj-value-main" href={href} target="_blank" rel="noreferrer">{f.primary}</a>
+      ) : (
+        <span className="tj-value-main">{f.primary}</span>
+      )}
       {f.secondary && <span className="tj-value-alt">{f.secondary}</span>}
       {knob && value && <span className="tj-value-alt">· {value}</span>}
     </div>
@@ -93,7 +97,7 @@ export function SettingsTable({ rows, showWhy }: { rows: Row[]; showWhy: boolean
               </th>
               {lead && (
                 <td>
-                  <Value knob={lead.knob} value={lead.value} />
+                  <Value knob={lead.knob} value={lead.value} href={lead.href} />
                   <RowExtras row={lead} showWhy={showWhy} />
                 </td>
               )}
@@ -106,7 +110,7 @@ export function SettingsTable({ rows, showWhy }: { rows: Row[]; showWhy: boolean
                 <SourceTag n={r.source} />
               </th>
               <td>
-                <Value knob={r.knob} value={r.value} />
+                <Value knob={r.knob} value={r.value} href={r.href} />
                 <RowExtras row={r} showWhy={showWhy} />
               </td>
             </tr>
@@ -126,7 +130,7 @@ export function KnobRow({ rows, knobStyle, showWhy, layout = "wrap" }: { rows: R
           {r.knob && <KnobDial knob={r.knob} style={knobStyle} />}
           <div className="tj-knob-text">
             <div className="tj-knob-name">{r.parameter}<SourceTag n={r.source} /></div>
-            <Value knob={r.knob} value={r.value} />
+            <Value knob={r.knob} value={r.value} href={r.href} />
             <RowExtras row={r} showWhy={showWhy} />
           </div>
         </li>

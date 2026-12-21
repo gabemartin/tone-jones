@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { Source, ToneResult } from "../../../shared/types";
 import { layoutForControls } from "../../../shared/instruments";
 import { instrumentView, partOf, PARTS, type InstrumentView } from "../../../shared/parts";
@@ -6,7 +6,8 @@ import { splitRows } from "../../../shared/garageband";
 import { ControlPlate, plateTitle, tabTitle } from "./ControlPlate";
 import { InstrumentCard } from "./instrument/InstrumentArt";
 import { specForLayout } from "../../../shared/my-instruments";
-import { RIG_MODULES } from "./RigModules";
+import { RIG_CHOICES, RIG_MODULES, type RigChoice } from "./RigModules";
+import { SegmentedTabs } from "./SegmentedTabs";
 import { KnobRow, SourceTag, TableViewContext } from "./KnobRow";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { type KnobStyle } from "./KnobDial";
@@ -96,6 +97,10 @@ export function ToneCard({
       ))}
     </dl>
   );
+  // A tone that lists its original rig can be dialed in with NAM captures instead of GarageBand's amp.
+  const [rigChoice, setRig] = useState<RigChoice>("garageband");
+  const rig: RigChoice = tone.realRig?.length ? rigChoice : "garageband";
+  const plugins = rig === "nam" ? (["nam", ...family.plugins.filter((id) => id === "pedalboard")] as const) : family.plugins;
   const p = view.listed ? provenance(tone) : null;
   const share = p && p.total ? p.documented / p.total : 0;
   let n = 0;
@@ -182,9 +187,11 @@ export function ToneCard({
           </Module>
         )}
 
-        {family.plugins.map((id) => {
+        {tone.realRig?.length ? <SegmentedTabs label="Dial in the amp with" className="tj-amp-view" value={rig} onChange={setRig} options={RIG_CHOICES} /> : null}
+
+        {plugins.map((id) => {
           const RigModule = RIG_MODULES[id];
-          return <RigModule key={id} tone={tone} num={step()} showWhy={showWhy} knobStyle={knobStyle} ampView={ampView} onAmpView={onAmpView} />;
+          return <RigModule key={id} tone={tone} num={step()} showWhy={showWhy} knobStyle={knobStyle} ampView={ampView} onAmpView={onAmpView} rig={rig} />;
         })}
 
         {extras.length > 0 && (

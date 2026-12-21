@@ -1319,6 +1319,21 @@
           "why": "Approximates the roughly 300ms echo behind the solo, in place of the Binson Echorec."
         }
       ],
+      "realRig": [
+        {
+          "gear": "fuzz-face-silicon",
+          "why": "Gilmour's Fuzz Face, fuzz full up, is the distortion on the solo.",
+          "source": 5
+        },
+        {
+          "gear": "hiwatt-dr103",
+          "why": "A loud, mostly clean Hiwatt stack that the fuzz pushes."
+        },
+        {
+          "gear": "hiwatt-fane-4x12",
+          "why": "Fane-loaded 4x12 cabs behind the Hiwatt."
+        }
+      ],
       "sources": [
         {
           "title": "David Gilmour Tone Building (kitrae.net)",
