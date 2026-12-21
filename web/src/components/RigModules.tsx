@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import type { ToneResult } from "../../../shared/types";
 import type { PluginId } from "../../../shared/parts";
 import { gbRows, splitTone, startingPatch } from "../../../shared/garageband";
-import { adStartingPatch, ampDesignerRows, pedalRows, PEDALS, type PedalName, type Row } from "../../../shared/garageband-guitar";
-import { namRig, SLOT_LABELS, type Capture } from "../../../shared/captures";
+import { adStartingPatch, ampDesignerRows, pedalRows, PEDALS, type PedalName } from "../../../shared/garageband-guitar";
+import { NAM_DOWNLOAD, namFiles, namPlan, type NamStep } from "../../../shared/captures";
 import { GarageBandAmpPanel } from "./GarageBandAmp";
 import { KnobRow, SourceTag, useTableView } from "./KnobRow";
 import { SettingsList } from "./SettingsList";
@@ -135,33 +135,63 @@ function PedalboardModule({ tone, num, showWhy, knobStyle, rig }: RigModuleProps
   );
 }
 
-/** A capture as a settings row whose value opens its TONE3000 page, so it reads (and switches to Table view) like every other setting. */
-const captureRow = (c: Capture, alternate = false): Row => ({
-  parameter: alternate ? `Or: ${SLOT_LABELS[c.slot].toLowerCase()}` : SLOT_LABELS[c.slot],
-  value: c.title,
-  href: c.url,
-  detail: `by ${c.creator} · ${c.load}`,
-  why: c.why,
-});
+const ExtLink = ({ href, children }: { href: string; children: ReactNode }) => (
+  <a className="tj-link" href={href} target="_blank" rel="noreferrer">{children}</a>
+);
 
-/** Neural Amp Modeler: one capture per piece of the original rig, in signal order. */
+/** One NAM plug-in as settings rows, so it reads (and switches to Table view) like every other setting. */
+const namRows = (s: NamStep) => [
+  { parameter: "Model", value: s.model.model, detail: `${s.model.title}, by ${s.model.creator}`, why: s.model.why },
+  {
+    parameter: "IR",
+    value: s.ir ? s.ir.model : s.model.slot === "pedal" ? "Off" : "None",
+    detail: s.ir ? `${s.ir.title}, by ${s.ir.creator}` : undefined,
+    why: s.ir?.why,
+  },
+];
+
+/** Neural Amp Modeler: what to download once, then one NAM plug-in per capture, in signal order. */
 function NamModule({ tone, num, showWhy, knobStyle }: RigModuleProps) {
+  const { steps, gaps } = namPlan(tone);
+  const keepsPedals = (tone.pedalboard ?? []).some((p) => !NAM_COVERS.includes(p.pedal));
   return (
-    <Module tone="olive" icon="amp" title={title(num, "NAM plug-in")} aside="Real gear, captured">
-      <p className="tj-note tj-note-top">
-        Add one NAM plug-in (Audio Units › Steven Atkinson) per capture, in this order, and bypass Amp Designer. Tap a capture to download it from TONE3000.
-      </p>
-      {namRig(tone).map((s, i) => (
-        <div key={`${s.gear}-${i}`} className="tj-divider">
-          <Strip aside={<SourceTag n={s.source} />}>{s.gear}</Strip>
-          {showWhy && s.why && <p className="tj-note">{s.why}</p>}
-          {s.pick ? (
-            <KnobRow rows={[captureRow(s.pick), ...s.alternates.map((c) => captureRow(c, true))]} knobStyle={knobStyle} showWhy={showWhy} />
-          ) : (
-            <p className="tj-note">No capture picked for this gear yet.</p>
+    <Module tone="olive" icon="amp" title={title(num, "NAM plug-in")} aside="Replaces Amp Designer">
+      <Strip>Once: get the plug-in and files</Strip>
+      <ol className="tj-gb-steps">
+        <li><ExtLink href={NAM_DOWNLOAD}>Install the free NAM plug-in</ExtLink>, then restart GarageBand.</li>
+        <li>Download these from TONE3000 (free account):</li>
+        {namFiles(steps).map((c) => (
+          <li key={c.url}><ExtLink href={c.url}>{c.title}</ExtLink></li>
+        ))}
+      </ol>
+      <div className="tj-divider">
+        <Strip>On your guitar track</Strip>
+        <ol className="tj-gb-steps">
+          <li>In Smart Controls › Plug-ins, turn off <b>Amp Designer</b>.</li>
+          <li>Add each NAM below to the next empty slot (Audio Units › Steven Atkinson › NAM).</li>
+          {keepsPedals && <li>Keep the Pedalboard after them, with only the pedals in the next step.</li>}
+        </ol>
+      </div>
+      {steps.map((s, i) => (
+        <div key={s.model.url} className="tj-divider">
+          <Strip aside={<SourceTag n={s.sources[0]} />}>{`NAM ${i + 1}: ${s.gear.join(" + ")}`}</Strip>
+          {showWhy && s.why.map((w) => <p key={w} className="tj-note">{w}</p>)}
+          <KnobRow rows={namRows(s)} knobStyle={knobStyle} showWhy={showWhy} />
+          {s.model.tip && <p className="tj-note">{s.model.tip}</p>}
+          {s.alternates.length > 0 && (
+            <p className="tj-note">
+              Other captures to try:{" "}
+              {s.alternates.map((c, j) => (
+                <span key={c.url}>{j ? ", " : ""}<ExtLink href={c.url}>{c.title}</ExtLink></span>
+              ))}
+            </p>
           )}
         </div>
       ))}
+      {gaps.map((g) => (
+        <p key={g.gear} className="tj-note">No capture picked yet for the {g.gear}.</p>
+      ))}
+      <p className="tj-note tj-divider">Too fuzzy or too loud? Turn down Input on NAM 1. Match the volume with Output on the last NAM.</p>
     </Module>
   );
 }

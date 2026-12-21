@@ -99,8 +99,6 @@ export interface Row {
   knob?: Knob;
   why?: string;
   source?: number;
-  /** Link the value opens, e.g. a capture's download page. */
-  href?: string;
   /** Section heading for grouped list views (e.g. "Amp", "EQ"). Rows without one share an untitled section. */
   group?: string;
 }
