@@ -1,20 +1,13 @@
 /**
  * Neural Amp Modeler (NAM) captures of real gear, curated once per piece of gear so every song that
  * used that gear shares the same picks. A song lists the gear it was recorded with (ToneResult.realRig);
- * namRig() matches each piece to its captures here, so links never come from a model's answer.
+ * namPlan() matches each piece to its captures here, so links never come from a model's answer.
  * Adding gear = one entry in GEAR. Swapping a pick = reordering its captures (the first is the pick).
  */
 import type { ToneResult } from "./types.js";
 
 /** Where a capture sits in the NAM chain. A full rig covers amp and cab in one file. */
 export type CaptureSlot = "pedal" | "amp" | "full-rig" | "cab-ir";
-
-export const SLOT_LABELS: Record<CaptureSlot, string> = {
-  pedal: "Pedal capture",
-  amp: "Amp capture",
-  "full-rig": "Amp + cab capture",
-  "cab-ir": "Cab IR",
-};
 
 /** One capture pack on TONE3000. */
 export interface Capture {
@@ -23,8 +16,10 @@ export interface Capture {
   /** TONE3000 tone page. Files are T3K licensed: link to them, never re-host them. */
   url: string;
   slot: CaptureSlot;
-  /** Which file in the pack to load, and anything to set on it. A few words. */
-  load: string;
+  /** The model (or IR) to pick inside the pack, named as TONE3000 lists it. */
+  model: string;
+  /** Optional short tip on the model choice, e.g. "VOL5 if it breaks up too early". */
+  tip?: string;
   /** One short sentence on why it fits this gear. */
   why: string;
 }
@@ -45,7 +40,8 @@ export const GEAR = {
         creator: "kosmicaudio",
         url: "https://www.tone3000.com/tones/silicon-fuzz-face-clone-bc109c-29887",
         slot: "pedal",
-        load: "High-fuzz model, IR off",
+        model: "Si Fuzz Face Clone BC109C #5",
+        tip: "The pack has five fuzz settings, #1 to #5. Try each and keep the one that sustains best.",
         why: "A silicon Fuzz Face, the type Gilmour used in the early 70s. Pedal only, so it drives the amp capture like the real pedal.",
       },
     ],
@@ -58,7 +54,8 @@ export const GEAR = {
         creator: "daweed",
         url: "https://www.tone3000.com/tones/hiwatt-custom-100-dr-103-1974-6233",
         slot: "amp",
-        load: "VOL5 or VOL8 model",
+        model: "Hiwatt DR 103 VOL8",
+        tip: "Use VOL5 if it breaks up too much under the fuzz.",
         why: "Same model and era; the louder volume models keep the clean headroom the fuzz needs.",
       },
       {
@@ -66,7 +63,7 @@ export const GEAR = {
         creator: "pinkflor",
         url: "https://www.tone3000.com/tones/hiwatt-dr103-linked-inputs-master-10-6236",
         slot: "amp",
-        load: "Add a cab IR",
+        model: "HIWATT 12-12-10 norm -6 1500 epoches",
         why: "Captured with linked inputs and published knob settings (volume at 12 o'clock).",
       },
       {
@@ -74,7 +71,7 @@ export const GEAR = {
         creator: "cycle",
         url: "https://www.tone3000.com/tones/hiwatt-dr103-fane-speakers-sm57-full-rig-2711",
         slot: "full-rig",
-        load: "No cab IR needed",
+        model: "HiWatt_full_rig_2",
         why: "A 1972 amp and Fane cab in one file: the simplest setup.",
       },
     ],
@@ -87,7 +84,7 @@ export const GEAR = {
         creator: "wendycabs",
         url: "https://www.tone3000.com/tones/hiwatt-cab-4x12-fane-50-purple-label-1684",
         slot: "cab-ir",
-        load: "Load in the amp's IR slot",
+        model: "Hiwatt 4x12 Fane PL 50 sm57",
         why: "A Fane-loaded 4x12, the closest match to Gilmour's WEM/Fane cabs.",
       },
     ],
@@ -97,20 +94,54 @@ export const GEAR = {
 export type GearId = keyof typeof GEAR;
 export const isGearId = (v: unknown): v is GearId => typeof v === "string" && v in GEAR;
 
-/** One piece of the original rig with the captures picked for it. No captures = not curated yet. */
-export interface NamSlot {
-  gear: string;
-  pick?: Capture;
+/** The free NAM plug-in's download page. */
+export const NAM_DOWNLOAD = "https://www.neuralampmodeler.com/gateway";
+
+/** One NAM plug-in on the track: a model, plus the cab IR loaded into its IR slot when one follows it. */
+export interface NamStep {
+  model: Capture;
+  ir?: Capture;
+  /** The original gear these captures stand in for. */
+  gear: string[];
+  /** Other packs to try for the same gear. */
   alternates: Capture[];
-  why?: string;
-  source?: number;
+  why: string[];
+  /** Source checks for the gear, when a source names it for the song. */
+  sources: number[];
 }
 
-/** The song's real rig, in signal order, matched to curated captures. Empty when the tone lists no rig. */
-export function namRig(tone: ToneResult): NamSlot[] {
-  return (tone.realRig ?? []).map((g) => {
+/** Gear the library has no capture for yet. */
+export interface NamGap { gear: string; why?: string }
+
+/**
+ * The song's real rig as plug-in steps, in signal order. A cab IR rides in the IR slot of the NAM
+ * before it, so it joins that step instead of taking its own plug-in.
+ */
+export function namPlan(tone: ToneResult): { steps: NamStep[]; gaps: NamGap[] } {
+  const steps: NamStep[] = [];
+  const gaps: NamGap[] = [];
+  for (const g of tone.realRig ?? []) {
     const def: GearDef | undefined = isGearId(g.gear) ? GEAR[g.gear] : undefined;
     const [pick, ...alternates] = def?.captures ?? [];
-    return { gear: def?.name ?? g.gear, pick, alternates, why: g.why, source: g.source };
-  });
+    if (!def || !pick) {
+      gaps.push({ gear: def?.name ?? g.gear, why: g.why });
+      continue;
+    }
+    const last = steps.at(-1);
+    const target = pick.slot === "cab-ir" && last && last.model.slot === "amp" && !last.ir ? last : undefined;
+    if (target) {
+      target.ir = pick;
+      target.gear.push(def.name);
+      target.alternates.push(...alternates);
+    } else {
+      steps.push({ model: pick, gear: [def.name], alternates, why: [], sources: [] });
+    }
+    const step = target ?? steps.at(-1)!;
+    if (g.why) step.why.push(g.why);
+    if (g.source) step.sources.push(g.source);
+  }
+  return { steps, gaps };
 }
+
+/** Every pack the plan downloads, in order. */
+export const namFiles = (steps: NamStep[]) => steps.flatMap((s) => (s.ir ? [s.model, s.ir] : [s.model]));
