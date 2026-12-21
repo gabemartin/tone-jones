@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tone Jones gear (.cache/gear.json)",
+  "type": "object",
+  "required": [
+    "instruments",
+    "rig"
+  ],
+  "properties": {
+    "instruments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "family",
+          "make",
+          "model",
+          "pickups",
+          "layout",
+          "strings",
+          "scale"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Short lowercase id, e.g. 'jazzmaster'. Optional on add; generated when missing."
+          },
+          "family": {
+            "type": "string",
+            "enum": [
+              "bass",
+              "guitar"
+            ]
+          },
+          "make": {
+            "type": "string",
+            "description": "Make"
+          },
+          "model": {
+            "type": "string",
+            "description": "Model"
+          },
+          "pickups": {
+            "type": "string",
+            "description": "Pickups Sent to tone lookups (changes the cache key)."
+          },
+          "layout": {
+            "type": "string",
+            "description": "Controls One of: 'StingRay HH', 'P/J', 'Jazz', 'Precision', 'Telecaster', 'Cutlass HSS', 'Les Paul', or 'custom' with `controls` filled in."
+          },
+          "controls": {
+            "type": "string",
+            "description": "Describe the controls Required when layout is 'custom'."
+          },
+          "strings": {
+            "type": "string",
+            "description": "Strings Sent to tone lookups (changes the cache key)."
+          },
+          "scale": {
+            "type": "string",
+            "description": "Scale and neck Sent to tone lookups (changes the cache key)."
+          },
+          "electronics": {
+            "type": "string",
+            "description": "Electronics and mods Sent to tone lookups (changes the cache key)."
+          },
+          "setup": {
+            "type": "string",
+            "description": "Setup and playing Sent to tone lookups (changes the cache key)."
+          },
+          "notes": {
+            "type": "string",
+            "description": "Notes for the lookup Sent to tone lookups (changes the cache key)."
+          },
+          "finish": {
+            "type": "string",
+            "description": "Finish and look For the owner only; not sent to lookups."
+          },
+          "year": {
+            "type": "string",
+            "description": "Year or origin For the owner only; not sent to lookups."
+          }
+        }
+      }
+    },
+    "rig": {
+      "type": "string",
+      "description": "Rig"
+    },
+    "altAmp": {
+      "type": "string",
+      "description": "Also get settings for this amp on bass tones."
+    }
+  }
+}

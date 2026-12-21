@@ -62,6 +62,23 @@ npx tsx .cursor/skills/tone-jones-import/scripts/save.ts <key>
 
 Add `--part rhythm` or `--part lead` to `brief.ts` for a guitar part. `save.ts` refuses to write until the entry matches the schema. Finished examples: `fixtures/eagles--witchy-woman--3bf89146.json` (bass) and `fixtures/mountain--mississippi-queen--lead--62b932ad.json` (lead).
 
+### Option C: any chat assistant
+
+**Ask AI** in the nav bar, on every page of the app and the public site, copies a research brief for Claude, ChatGPT, Gemini or any other assistant. No login or API key. Paste it into a chat with your request: extend a saved tone, add a song, add a guitar or bass, or add a whole other set of gear. The brief says how Tone Jones stores data, lists your gear and every saved tone (the open song in full, with its cached sources), and asks for at least 5 sources and a reply that ends in a JSON change set.
+
+Assistants that can open links can skip the paste: **Copy short prompt** points them at the public copy, https://gabemartin.github.io/tone-jones/agent/brief.md (one per song under `agent/songs/`, all listed in https://gabemartin.github.io/tone-jones/llms.txt).
+
+To save the reply, put it in a file and run:
+
+```bash
+npm run apply -- reply.md --dry-run
+npm run apply -- reply.md
+```
+
+Or paste it into Claude Code or Cursor and ask it to apply the change set. Everything is checked before anything is written. Tones get the same checks and refresh merge as a lookup, so a setting the reply changes without citing a source stays as it was. Gear sets are saved in `.cache/gear-sets/`; `npm run apply -- --gear-sets` lists them and `npm run apply -- --use-gear-set <id>` switches to one, keeping your current gear as a set.
+
+How the data is stored: [docs/data-model.md](docs/data-model.md). The brief is built by `shared/agent-brief.ts` from the same registries the app uses, and `npm run export:agent` writes the public copies (it runs on every Pages build and refuses to write anything that looks like an API key).
+
 ## Make it yours
 
 Open **My gear** in the app to edit, add or remove basses and guitars and to set your rig. Each instrument has required fields (make, model, pickups, controls; new ones also need strings and scale) and optional context (electronics, setup, notes, finish, year). Your gear is saved in `.cache/gear.json`, which the import scripts read too; `shared/default-gear.ts` is the starting list.
@@ -89,7 +106,7 @@ To add a song to the live site:
 
 1. Add the song locally.
 2. Run `npm run export:catalog`.
-3. Commit `web/public/catalog/` and push.
+3. Commit `web/public/catalog/`, `web/public/agent/`, `web/public/llms.txt` and `docs/data-model.md`, and push.
 
 ## Security
 
@@ -105,7 +122,9 @@ This server is for you, on this computer.
 | --- | --- |
 | `npm run dev` | API and web app together |
 | `npm run build` | Static build in `dist/` |
-| `npm run export:catalog` | Copy saved tones and images into `web/public/catalog/` |
+| `npm run export:catalog` | Copy saved tones and images into `web/public/catalog/`, then refresh the agent kit |
+| `npm run export:agent` | Write the research brief, per-song briefs, schemas, `llms.txt` and `docs/data-model.md` |
+| `npm run apply -- <reply>` | Apply a change set from an assistant's reply (`--dry-run` to check only) |
 | `npm run build:pages` | Read-only catalog build for GitHub Pages |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run check:keys` | Fail if any fixture's file name no longer matches its cache key |

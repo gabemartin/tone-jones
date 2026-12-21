@@ -1,0 +1,44 @@
+# Tone Jones
+
+> A personal catalog of how recorded bass and guitar parts were played, translated into settings for the owner's instruments, GarageBand and amp. Each setting is marked documented (with a source) or inferred.
+
+To research or extend a tone, read the brief first. It explains the data model and asks for answers as a JSON change set the owner can import.
+
+## Start here
+
+- [Research brief](https://gabemartin.github.io/tone-jones/agent/brief.md): rules (at least 5 sources), answer format, data model, gear and every saved tone
+- [Data model](https://gabemartin.github.io/tone-jones/agent/data-model.md): how Tone Jones stores data
+- [Catalog](https://gabemartin.github.io/tone-jones/catalog/tones.json): every saved tone as JSON
+
+## Schemas
+
+- [Change set](https://gabemartin.github.io/tone-jones/agent/schema/changes.json)
+- [Bass tone result](https://gabemartin.github.io/tone-jones/agent/schema/tone-bass.json)
+- [Rhythm tone result](https://gabemartin.github.io/tone-jones/agent/schema/tone-rhythm.json)
+- [Lead tone result](https://gabemartin.github.io/tone-jones/agent/schema/tone-lead.json)
+- [Gear](https://gabemartin.github.io/tone-jones/agent/schema/gear.json)
+
+## Song briefs
+
+- [Sweet Emotion by Aerosmith (bass)](https://gabemartin.github.io/tone-jones/agent/songs/aerosmith--sweet-emotion--3bf89146.md)
+- [Christmas Is the Time to Say I Love You by Billy Squire (bass)](https://gabemartin.github.io/tone-jones/agent/songs/billy-squire--christmas-is-the-time-to-say-i-love-you--3bf89146.md)
+- [Suffragette City by David Bowie (bass)](https://gabemartin.github.io/tone-jones/agent/songs/david-bowie--suffragette-city--3bf89146.md)
+- [Witchy Woman by Eagles (bass)](https://gabemartin.github.io/tone-jones/agent/songs/eagles--witchy-woman--3bf89146.md)
+- [Ex's & Oh's by Elle King (bass)](https://gabemartin.github.io/tone-jones/agent/songs/elle-king--ex-s-oh-s--3bf89146.md)
+- [Magic Man by Heart (bass)](https://gabemartin.github.io/tone-jones/agent/songs/heart--magic-man--3bf89146.md)
+- [Funk #49 by James Gang (bass)](https://gabemartin.github.io/tone-jones/agent/songs/james-gang--funk-49--3bf89146.md)
+- [Mississippi Queen by Mountain (lead)](https://gabemartin.github.io/tone-jones/agent/songs/mountain--mississippi-queen--lead--62b932ad.md)
+- [Mississippi Queen by Mountain (bass)](https://gabemartin.github.io/tone-jones/agent/songs/mountain--mississippi-queen--3bf89146.md)
+- [Time by Pink Floyd (lead)](https://gabemartin.github.io/tone-jones/agent/songs/pink-floyd--time--lead--62b932ad.md)
+- [Cool Cat by Queen (bass)](https://gabemartin.github.io/tone-jones/agent/songs/queen--cool-cat--3bf89146.md)
+- [Black Magic Woman by Santana (bass)](https://gabemartin.github.io/tone-jones/agent/songs/santana--black-magic-woman--3bf89146.md)
+- [Psycho Killer by Talking Heads (bass)](https://gabemartin.github.io/tone-jones/agent/songs/talking-heads--psycho-killer--3bf89146.md)
+- [Father Christmas by The Kinks (bass)](https://gabemartin.github.io/tone-jones/agent/songs/the-kinks--father-christmas--3bf89146.md)
+- [Desire by U2 (bass)](https://gabemartin.github.io/tone-jones/agent/songs/u2--desire--3bf89146.md)
+- [Say It Ain't So by Weezer (bass)](https://gabemartin.github.io/tone-jones/agent/songs/weezer--say-it-ain-t-so--3bf89146.md)
+- [16 Days by Whiskeytown (rhythm)](https://gabemartin.github.io/tone-jones/agent/songs/whiskeytown--16-days--rhythm--62b932ad.md)
+- [Close To The Edge by Yes (bass)](https://gabemartin.github.io/tone-jones/agent/songs/yes--close-to-the-edge--3bf89146.md)
+
+## Optional
+
+- [Source code](https://github.com/gabemartin/tone-jones) (MIT)
