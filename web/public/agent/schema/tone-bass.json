@@ -1,0 +1,865 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tone Jones bass tone result",
+  "type": "object",
+  "required": [
+    "song",
+    "artist",
+    "tuning",
+    "summary",
+    "setup",
+    "bassSettings",
+    "garageband",
+    "quickDial",
+    "sources"
+  ],
+  "properties": {
+    "song": {
+      "type": "string"
+    },
+    "artist": {
+      "type": "string"
+    },
+    "tuning": {
+      "type": "string",
+      "description": "Tuning of the bass on the recording, with note names, e.g. 'Standard (E A D G)', 'Half-step down (Eb Ab Db Gb)', 'Drop D (D A D G)'. Default to 'Standard (E A D G)' unless another tuning is well known for this song."
+    },
+    "tuningSource": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "ONLY if a cited source (tab, transcription, interview) states this song's tuning: its 1-based index in `sources`. Omit when guessed."
+    },
+    "summary": {
+      "type": "string",
+      "description": "1-2 sentences describing the recorded tone. No disclaimers here."
+    },
+    "caveat": {
+      "type": "string",
+      "description": "One short sentence if settings are inferred rather than documented."
+    },
+    "setup": {
+      "type": "object",
+      "description": "Every field is required and must be a non-empty sentence.",
+      "required": [
+        "bestBass",
+        "pickupsAndTone",
+        "dampingAndTechnique"
+      ],
+      "properties": {
+        "bestBass": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Which ONE of the user's owned basses to play, by number and name, plus a short reason."
+        },
+        "pickupsAndTone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dampingAndTechnique": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bestBassSource": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "ONLY if a cited source says the artist used this kind of bass on this song or era: its 1-based index in `sources`."
+        }
+      }
+    },
+    "quickDial": {
+      "type": "array",
+      "description": "Only settings that are NOT on the Bass Amp Designer: the audio interface input gain (section 'Interface'), and extras like panning (section 'Mix'). Never repeat amp, EQ or compressor settings here.",
+      "items": {
+        "type": "object",
+        "required": [
+          "section",
+          "parameter",
+          "why"
+        ],
+        "properties": {
+          "section": {
+            "type": "string"
+          },
+          "parameter": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string",
+            "description": "Non-rotary settings only (model/cab, ratio, blend). Max ~8 words. OMIT when knob is set."
+          },
+          "detail": {
+            "type": "string",
+            "description": "Optional qualifier, max ~8 words."
+          },
+          "why": {
+            "type": "string",
+            "description": "One short sentence."
+          },
+          "knob": {
+            "type": "object",
+            "description": "Use for every rotary control instead of writing the position in text. unit 'clock' = hours 1-12 (7 o'clock is minimum, 12 is center, 5 is maximum); unit 'ten' = printed 0-10 scale. Use the unit the source or knob uses. from === to for a single point. Put any extra info (frequency, switches) in detail.",
+            "required": [
+              "unit",
+              "from",
+              "to"
+            ],
+            "properties": {
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "ten",
+                  "clock"
+                ]
+              },
+              "from": {
+                "type": "number"
+              },
+              "to": {
+                "type": "number"
+              }
+            }
+          },
+          "source": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "ONLY if a cited source states this specific setting or fact: its 1-based index in `sources`. Omit when the setting is inferred."
+          }
+        }
+      }
+    },
+    "bassSettings": {
+      "type": "array",
+      "description": "One entry for EVERY bass the user owns, best match first (the one in setup.bestBass), so whichever bass they pick up they can dial it in.",
+      "items": {
+        "type": "object",
+        "required": [
+          "bass",
+          "fit",
+          "controls"
+        ],
+        "properties": {
+          "bass": {
+            "type": "string",
+            "description": "The bass's name exactly as in the user's list, without the number."
+          },
+          "fit": {
+            "type": "string",
+            "description": "One short sentence: how close this bass gets to the recorded tone."
+          },
+          "controls": {
+            "type": "array",
+            "description": "Every control on this bass, using the exact control names listed for it.",
+            "items": {
+              "type": "object",
+              "required": [
+                "control",
+                "why"
+              ],
+              "properties": {
+                "control": {
+                  "type": "string",
+                  "description": "Exact control name from the bass's list."
+                },
+                "knob": {
+                  "type": "object",
+                  "description": "For knobs: unit 'ten'. from === to for a single point.",
+                  "required": [
+                    "unit",
+                    "from",
+                    "to"
+                  ],
+                  "properties": {
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "ten",
+                        "clock"
+                      ]
+                    },
+                    "from": {
+                      "type": "number"
+                    },
+                    "to": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "position": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "For selectors: 1-based position."
+                },
+                "value": {
+                  "type": "string",
+                  "description": "Only for something that is neither a knob nor a selector position. Max ~6 words."
+                },
+                "why": {
+                  "type": "string",
+                  "description": "One short sentence."
+                },
+                "source": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "ONLY if a cited source states this specific setting or fact: its 1-based index in `sources`. Omit when the setting is inferred."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "garageband": {
+      "type": "object",
+      "description": "Settings for GarageBand's Bass Amp Designer plug-in, control by control as they appear on its faceplate. Set every control you have an opinion on; omit ones to leave at the preset.",
+      "required": [
+        "amp",
+        "cabinet",
+        "mic",
+        "eq",
+        "compressor",
+        "why"
+      ],
+      "properties": {
+        "amp": {
+          "type": "string",
+          "enum": [
+            "Classic Amp",
+            "Modern Amp",
+            "Flip Top Amp"
+          ],
+          "description": "Classic Amp = 1969 300 W tube head (SVT-style); Flip Top Amp = 1960 tube combo (B-15-style); Modern Amp = 1989 360 W 12-tube head."
+        },
+        "cabinet": {
+          "type": "string",
+          "enum": [
+            "Classic 8x10\"",
+            "Flip Top 1x15\"",
+            "Modern 1x15\"",
+            "Modern 1x10\"",
+            "Modern 1x6\"",
+            "Modern 3 Way",
+            "Direct (PowerAmp Out)",
+            "Direct (PreAmp Out)"
+          ]
+        },
+        "mic": {
+          "type": "string",
+          "enum": [
+            "Condenser 87",
+            "Dynamic 20",
+            "Dynamic 421"
+          ],
+          "description": "Condenser 87 = transparent, balanced; Dynamic 20 = brighter, lower mids rolled off; Dynamic 421 = wide range, slight treble lift."
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "I",
+            "II"
+          ],
+          "description": "I = active basses (0 dB); II = passive basses (-15 dB)."
+        },
+        "bright": {
+          "type": "boolean",
+          "description": "Bright switch: adds highs and upper mids."
+        },
+        "gain": {
+          "type": "object",
+          "description": "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point.",
+          "required": [
+            "unit",
+            "from",
+            "to"
+          ],
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "ten",
+                "clock"
+              ]
+            },
+            "from": {
+              "type": "number"
+            },
+            "to": {
+              "type": "number"
+            }
+          }
+        },
+        "eq": {
+          "type": "object",
+          "required": [
+            "on"
+          ],
+          "properties": {
+            "on": {
+              "type": "boolean"
+            },
+            "bass": {
+              "type": "object",
+              "description": "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point.",
+              "required": [
+                "unit",
+                "from",
+                "to"
+              ],
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "ten",
+                    "clock"
+                  ]
+                },
+                "from": {
+                  "type": "number"
+                },
+                "to": {
+                  "type": "number"
+                }
+              }
+            },
+            "mid": {
+              "type": "object",
+              "description": "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point.",
+              "required": [
+                "unit",
+                "from",
+                "to"
+              ],
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "ten",
+                    "clock"
+                  ]
+                },
+                "from": {
+                  "type": "number"
+                },
+                "to": {
+                  "type": "number"
+                }
+              }
+            },
+            "treble": {
+              "type": "object",
+              "description": "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point.",
+              "required": [
+                "unit",
+                "from",
+                "to"
+              ],
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "ten",
+                    "clock"
+                  ]
+                },
+                "from": {
+                  "type": "number"
+                },
+                "to": {
+                  "type": "number"
+                }
+              }
+            },
+            "low": {
+              "type": "boolean",
+              "description": "Low switch (alters the Bass knob's voicing; Apple doesn't document how). Omit unless a source says how it sounds."
+            },
+            "midFreq": {
+              "type": "integer",
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "description": "1·2·3 switch selecting the Mid knob's frequency, low to high. Omit if unsure."
+            },
+            "high": {
+              "type": "boolean",
+              "description": "High switch (alters the Treble knob's voicing; Apple doesn't document how). Omit unless a source says how it sounds."
+            }
+          }
+        },
+        "graphicEq": {
+          "type": "object",
+          "description": "7-band graphic EQ on the grille. bands = dB boost/cut for 40, 100, 250, 625, 1560, 3900, 6600 Hz, 0 = flat, keep within ±12.",
+          "required": [
+            "on"
+          ],
+          "properties": {
+            "on": {
+              "type": "boolean"
+            },
+            "position": {
+              "type": "string",
+              "enum": [
+                "pre",
+                "post"
+              ],
+              "description": "Before or after the compressor."
+            },
+            "bands": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 7,
+              "maxItems": 7
+            }
+          }
+        },
+        "compressor": {
+          "type": "object",
+          "required": [
+            "on"
+          ],
+          "properties": {
+            "on": {
+              "type": "boolean"
+            },
+            "comp": {
+              "type": "object",
+              "description": "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point.",
+              "required": [
+                "unit",
+                "from",
+                "to"
+              ],
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "ten",
+                    "clock"
+                  ]
+                },
+                "from": {
+                  "type": "number"
+                },
+                "to": {
+                  "type": "number"
+                }
+              }
+            },
+            "gain": {
+              "type": "object",
+              "description": "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point.",
+              "required": [
+                "unit",
+                "from",
+                "to"
+              ],
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "ten",
+                    "clock"
+                  ]
+                },
+                "from": {
+                  "type": "number"
+                },
+                "to": {
+                  "type": "number"
+                }
+              }
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "soft",
+                "hard"
+              ],
+              "description": "hard = firmer level control; soft = slow attack, longer sustain."
+            }
+          }
+        },
+        "master": {
+          "type": "object",
+          "description": "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point.",
+          "required": [
+            "unit",
+            "from",
+            "to"
+          ],
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "ten",
+                "clock"
+              ]
+            },
+            "from": {
+              "type": "number"
+            },
+            "to": {
+              "type": "number"
+            }
+          }
+        },
+        "directBox": {
+          "type": "number",
+          "description": "Amp ↔ Direct Box blend slider: 0 = all amp, 100 = all direct box."
+        },
+        "di": {
+          "type": "object",
+          "description": "The Direct Box page. Set it whenever directBox > 0.",
+          "properties": {
+            "boost": {
+              "type": "object",
+              "description": "Boost knob (D.I. input gain), read 0-10.",
+              "required": [
+                "unit",
+                "from",
+                "to"
+              ],
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "ten",
+                    "clock"
+                  ]
+                },
+                "from": {
+                  "type": "number"
+                },
+                "to": {
+                  "type": "number"
+                }
+              }
+            },
+            "hfCut": {
+              "type": "boolean",
+              "description": "HF Cut button: high-frequency cut to reduce noise."
+            },
+            "toneOn": {
+              "type": "boolean",
+              "description": "Tone ON button: enables the Tone shape knob."
+            },
+            "tone": {
+              "type": "integer",
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "description": "Tone shape: 1 = -6 dB scoop around 800 Hz; 2 = deep -24 dB notch at 800 Hz; 3 = -3 dB scoop around 800-1200 Hz; 4 = -3 dB dip around 8 kHz, slight lows lift, +3 dB above 10 kHz; 5 = low cut ramping up to +3 dB at ~900 Hz; 6 = like 5 plus a ~6 dB top roll-off."
+            }
+          }
+        },
+        "documented": {
+          "type": "object",
+          "description": "ONLY for controls whose setting a cited source states (rare: the original sessions predate GarageBand, so a source must describe the matching gear or setting): control -> 1-based index in `sources`. Omit everything inferred.",
+          "properties": {
+            "amp": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cabinet": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "mic": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "channel": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "bright": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "gain": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "eq": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "bass": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "mid": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "treble": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "low": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "midFreq": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "high": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "graphicEq": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "compressor": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "comp": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "compGain": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "compMode": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "master": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "blend": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "diBoost": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "diHfCut": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "diTone": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "why": {
+          "type": "object",
+          "description": "One short sentence per control you set, keyed by control.",
+          "properties": {
+            "amp": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "cabinet": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "mic": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "channel": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "bright": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "gain": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "eq": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "bass": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "mid": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "treble": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "low": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "midFreq": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "high": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "graphicEq": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "compressor": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "comp": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "compGain": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "compMode": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "master": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "blend": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "diBoost": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "diHfCut": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "diTone": {
+              "type": "string",
+              "description": "One short sentence."
+            }
+          }
+        }
+      }
+    },
+    "altAmp": {
+      "type": "object",
+      "description": "Settings for the user's alternate amp, if given.",
+      "required": [
+        "name",
+        "rows"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "caveat": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "parameter",
+              "value"
+            ],
+            "properties": {
+              "parameter": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "knob": {
+                "type": "object",
+                "description": "Use for every rotary control instead of writing the position in text. unit 'clock' = hours 1-12 (7 o'clock is minimum, 12 is center, 5 is maximum); unit 'ten' = printed 0-10 scale. Use the unit the source or knob uses. from === to for a single point. Put any extra info (frequency, switches) in detail.",
+                "required": [
+                  "unit",
+                  "from",
+                  "to"
+                ],
+                "properties": {
+                  "unit": {
+                    "type": "string",
+                    "enum": [
+                      "ten",
+                      "clock"
+                    ]
+                  },
+                  "from": {
+                    "type": "number"
+                  },
+                  "to": {
+                    "type": "number"
+                  }
+                }
+              },
+              "source": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "ONLY if a cited source states this specific setting or fact: its 1-based index in `sources`. Omit when the setting is inferred."
+              }
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "url"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "realRig": {
+      "type": "array",
+      "description": "Optional. The gear the part was recorded with, in signal order. `gear` is one of 'fuzz-face-silicon', 'hiwatt-dr103', 'hiwatt-fane-4x12' (curated NAM captures), or plain text for anything else.",
+      "items": {
+        "type": "object",
+        "required": [
+          "gear"
+        ],
+        "properties": {
+          "gear": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "source": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  }
+}

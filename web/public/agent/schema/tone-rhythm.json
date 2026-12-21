@@ -1,0 +1,868 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tone Jones rhythm guitar tone result",
+  "type": "object",
+  "required": [
+    "song",
+    "artist",
+    "tuning",
+    "summary",
+    "setup",
+    "guitarSettings",
+    "ampDesigner",
+    "pedalboard",
+    "quickDial",
+    "sources"
+  ],
+  "properties": {
+    "song": {
+      "type": "string"
+    },
+    "artist": {
+      "type": "string"
+    },
+    "tuning": {
+      "type": "string",
+      "description": "Tuning of the guitar on the recording, with note names, e.g. 'Standard (E A D G B E)', 'Half-step down (Eb Ab Db Gb Bb Eb)', 'Drop D (D A D G B E)', 'Open G (D G D G B D)'. Default to 'Standard (E A D G B E)' unless another tuning is well known for this song."
+    },
+    "tuningSource": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "ONLY if a cited source (tab, transcription, interview) states this song's tuning: its 1-based index in `sources`. Omit when guessed."
+    },
+    "summary": {
+      "type": "string",
+      "description": "1-2 sentences describing the recorded tone. No disclaimers here."
+    },
+    "caveat": {
+      "type": "string",
+      "description": "One short sentence if settings are inferred rather than documented."
+    },
+    "setup": {
+      "type": "object",
+      "description": "Every field is required and must be a non-empty sentence.",
+      "required": [
+        "bestGuitar",
+        "pickupsAndTone",
+        "pickingAndTechnique"
+      ],
+      "properties": {
+        "bestGuitar": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Which ONE of the user's owned guitars to play, by number and name, plus a short reason."
+        },
+        "pickupsAndTone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pickingAndTechnique": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bestGuitarSource": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "ONLY if a cited source says the artist used this kind of guitar on this song or era: its 1-based index in `sources`."
+        }
+      }
+    },
+    "quickDial": {
+      "type": "array",
+      "description": "Only settings that are NOT on Amp Designer or the Pedalboard: the audio interface input gain (section 'Interface'), and extras like panning (section 'Mix'). Never repeat amp, EQ, reverb or pedal settings here.",
+      "items": {
+        "type": "object",
+        "required": [
+          "section",
+          "parameter",
+          "why"
+        ],
+        "properties": {
+          "section": {
+            "type": "string"
+          },
+          "parameter": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string",
+            "description": "Non-rotary settings only (model/cab, ratio, blend). Max ~8 words. OMIT when knob is set."
+          },
+          "detail": {
+            "type": "string",
+            "description": "Optional qualifier, max ~8 words."
+          },
+          "why": {
+            "type": "string",
+            "description": "One short sentence."
+          },
+          "knob": {
+            "type": "object",
+            "description": "Use for every rotary control instead of writing the position in text. unit 'clock' = hours 1-12 (7 o'clock is minimum, 12 is center, 5 is maximum); unit 'ten' = printed 0-10 scale. Use the unit the source or knob uses. from === to for a single point. Put any extra info (frequency, switches) in detail.",
+            "required": [
+              "unit",
+              "from",
+              "to"
+            ],
+            "properties": {
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "ten",
+                  "clock"
+                ]
+              },
+              "from": {
+                "type": "number"
+              },
+              "to": {
+                "type": "number"
+              }
+            }
+          },
+          "source": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "ONLY if a cited source states this specific setting or fact: its 1-based index in `sources`. Omit when the setting is inferred."
+          }
+        }
+      }
+    },
+    "guitarSettings": {
+      "type": "array",
+      "description": "One entry for EVERY guitar the user owns, best match first (the one in setup.bestGuitar), so whichever guitar they pick up they can dial it in.",
+      "items": {
+        "type": "object",
+        "required": [
+          "guitar",
+          "fit",
+          "controls"
+        ],
+        "properties": {
+          "guitar": {
+            "type": "string",
+            "description": "The guitar's name exactly as in the user's list, without the number."
+          },
+          "fit": {
+            "type": "string",
+            "description": "One short sentence: how close this guitar gets to the recorded tone."
+          },
+          "controls": {
+            "type": "array",
+            "description": "Every control on this guitar, using the exact control names listed for it.",
+            "items": {
+              "type": "object",
+              "required": [
+                "control",
+                "why"
+              ],
+              "properties": {
+                "control": {
+                  "type": "string",
+                  "description": "Exact control name from the guitar's list."
+                },
+                "knob": {
+                  "type": "object",
+                  "description": "For knobs: unit 'ten'. from === to for a single point.",
+                  "required": [
+                    "unit",
+                    "from",
+                    "to"
+                  ],
+                  "properties": {
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "ten",
+                        "clock"
+                      ]
+                    },
+                    "from": {
+                      "type": "number"
+                    },
+                    "to": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "position": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "For selectors: 1-based position."
+                },
+                "value": {
+                  "type": "string",
+                  "description": "Only for something that is neither a knob nor a selector position. Max ~6 words."
+                },
+                "why": {
+                  "type": "string",
+                  "description": "One short sentence."
+                },
+                "source": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "ONLY if a cited source states this specific setting or fact: its 1-based index in `sources`. Omit when the setting is inferred."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ampDesigner": {
+      "type": "object",
+      "description": "Settings for GarageBand's Amp Designer plug-in (guitar amp), control by control as on its faceplate. Set every control you have an opinion on; omit ones to leave at the preset.",
+      "required": [
+        "amp",
+        "cabinet",
+        "mic",
+        "why"
+      ],
+      "properties": {
+        "amp": {
+          "type": "string",
+          "enum": [
+            "Small Tweed Combo",
+            "Large Tweed Combo",
+            "Mini Tweed Combo",
+            "Large Black Panel Combo",
+            "Silver Panel Combo",
+            "Mini Black Panel Combo",
+            "Small Brown Panel Combo",
+            "Blues Blaster Combo",
+            "Vintage British Stack",
+            "Modern British Stack",
+            "Brown Stack",
+            "British Blues Combo",
+            "Modern American Stack",
+            "Studio Combo",
+            "British Combo",
+            "Small British Combo",
+            "Boutique British Combo",
+            "Sunshine Stack",
+            "Small Sunshine Combo",
+            "Stadium Stack",
+            "Stadium Combo",
+            "Boutique Retro Combo",
+            "High Octane Stack",
+            "Turbo Stack",
+            "Pawnshop Combo",
+            "Clean Preamp"
+          ],
+          "description": "The amp model closest to the one on the record."
+        },
+        "cabinet": {
+          "type": "string",
+          "enum": [
+            "Tweed 1x12",
+            "Tweed 4x10",
+            "Tweed 1x10",
+            "Black Panel 4x10",
+            "Silver Panel 2x12",
+            "Black Panel 1x10",
+            "Brown Panel 1x12",
+            "Brown Panel 1x15",
+            "Vintage British 4x12",
+            "Modern British 4x12",
+            "Brown 4x12",
+            "British Blues 2x12",
+            "Modern American 4x12",
+            "Studio 1x12",
+            "British 2x12",
+            "British 1x12",
+            "Boutique British 2x12",
+            "Sunshine 4x12",
+            "Sunshine 1x12",
+            "Stadium 4x12",
+            "Stadium 2x12",
+            "Boutique Retro 2x12",
+            "High Octane 4x12",
+            "Turbo 4x12",
+            "Pawnshop 1x8"
+          ]
+        },
+        "eqType": {
+          "type": "string",
+          "enum": [
+            "British Bright",
+            "US Classic",
+            "Boutique"
+          ],
+          "description": "Tone stack voicing."
+        },
+        "mic": {
+          "type": "string",
+          "enum": [
+            "Condenser 414",
+            "Dynamic 57",
+            "Dynamic 609",
+            "Ribbon 121"
+          ]
+        },
+        "micPosition": {
+          "type": "string",
+          "description": "Mic placement in a few words, e.g. 'centered, close' or 'off-axis, back a little'."
+        },
+        "gain": {
+          "type": "object",
+          "description": "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point.",
+          "required": [
+            "unit",
+            "from",
+            "to"
+          ],
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "ten",
+                "clock"
+              ]
+            },
+            "from": {
+              "type": "number"
+            },
+            "to": {
+              "type": "number"
+            }
+          }
+        },
+        "bass": {
+          "type": "object",
+          "description": "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point.",
+          "required": [
+            "unit",
+            "from",
+            "to"
+          ],
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "ten",
+                "clock"
+              ]
+            },
+            "from": {
+              "type": "number"
+            },
+            "to": {
+              "type": "number"
+            }
+          }
+        },
+        "mids": {
+          "type": "object",
+          "description": "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point.",
+          "required": [
+            "unit",
+            "from",
+            "to"
+          ],
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "ten",
+                "clock"
+              ]
+            },
+            "from": {
+              "type": "number"
+            },
+            "to": {
+              "type": "number"
+            }
+          }
+        },
+        "treble": {
+          "type": "object",
+          "description": "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point.",
+          "required": [
+            "unit",
+            "from",
+            "to"
+          ],
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "ten",
+                "clock"
+              ]
+            },
+            "from": {
+              "type": "number"
+            },
+            "to": {
+              "type": "number"
+            }
+          }
+        },
+        "presence": {
+          "type": "object",
+          "description": "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point.",
+          "required": [
+            "unit",
+            "from",
+            "to"
+          ],
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "ten",
+                "clock"
+              ]
+            },
+            "from": {
+              "type": "number"
+            },
+            "to": {
+              "type": "number"
+            }
+          }
+        },
+        "master": {
+          "type": "object",
+          "description": "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point.",
+          "required": [
+            "unit",
+            "from",
+            "to"
+          ],
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "ten",
+                "clock"
+              ]
+            },
+            "from": {
+              "type": "number"
+            },
+            "to": {
+              "type": "number"
+            }
+          }
+        },
+        "output": {
+          "type": "object",
+          "description": "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point.",
+          "required": [
+            "unit",
+            "from",
+            "to"
+          ],
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "ten",
+                "clock"
+              ]
+            },
+            "from": {
+              "type": "number"
+            },
+            "to": {
+              "type": "number"
+            }
+          }
+        },
+        "reverb": {
+          "type": "object",
+          "required": [
+            "on"
+          ],
+          "properties": {
+            "on": {
+              "type": "boolean"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "Vintage Spring",
+                "Simple Spring",
+                "Mellow Spring",
+                "Bright Spring",
+                "Dark Spring",
+                "Resonant Spring",
+                "Boutique Spring",
+                "Sweet Reverb",
+                "Rich Reverb",
+                "Warm Reverb"
+              ]
+            },
+            "level": {
+              "type": "object",
+              "description": "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point.",
+              "required": [
+                "unit",
+                "from",
+                "to"
+              ],
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "ten",
+                    "clock"
+                  ]
+                },
+                "from": {
+                  "type": "number"
+                },
+                "to": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "fx": {
+          "type": "object",
+          "description": "The amp's built-in tremolo/vibrato.",
+          "required": [
+            "on"
+          ],
+          "properties": {
+            "on": {
+              "type": "boolean"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "Tremolo",
+                "Vibrato"
+              ]
+            },
+            "depth": {
+              "type": "object",
+              "description": "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point.",
+              "required": [
+                "unit",
+                "from",
+                "to"
+              ],
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "ten",
+                    "clock"
+                  ]
+                },
+                "from": {
+                  "type": "number"
+                },
+                "to": {
+                  "type": "number"
+                }
+              }
+            },
+            "speed": {
+              "type": "object",
+              "description": "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point.",
+              "required": [
+                "unit",
+                "from",
+                "to"
+              ],
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "ten",
+                    "clock"
+                  ]
+                },
+                "from": {
+                  "type": "number"
+                },
+                "to": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "documented": {
+          "type": "object",
+          "description": "ONLY for controls whose setting a cited source states: control -> 1-based index in `sources`. Omit everything inferred.",
+          "properties": {
+            "amp": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cabinet": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "eqType": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "mic": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "micPosition": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "gain": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "bass": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "mids": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "treble": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "presence": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "master": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "output": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "reverb": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fx": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "why": {
+          "type": "object",
+          "description": "One short sentence per control you set, keyed by control.",
+          "properties": {
+            "amp": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "cabinet": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "eqType": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "mic": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "micPosition": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "gain": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "bass": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "mids": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "treble": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "presence": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "master": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "output": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "reverb": {
+              "type": "string",
+              "description": "One short sentence."
+            },
+            "fx": {
+              "type": "string",
+              "description": "One short sentence."
+            }
+          }
+        }
+      }
+    },
+    "pedalboard": {
+      "type": "array",
+      "description": "GarageBand Pedalboard stompboxes in signal order (guitar first). Only these pedals exist: Distortion: Vintage Drive, Hi-Drive, Double Dragon, Tube Burner, Grit, Grinder, Rawk! Distortion, Fuzz Machine, Happy Face Fuzz, Monster Fuzz, Candy Fuzz, Octafuzz; Modulation: Heavenly Chorus, Retro Chorus, Robo Flanger, Flange Factory, Phase Tripper, Phaze 2, Roto Phase, Spin Box, The Vibe, Trem-o-tone, Roswell Ringer; Delay: Blue Echo, Tru-Tape Delay, Tie Dye Delay, Spring Box; Filter: Classic Wah, Modern Wah, Auto Funk, Graphic EQ; Pitch: Dr. Octave, Wham; Dynamics: Squash Compressor. Empty array when the part has no effects beyond the amp.",
+      "items": {
+        "type": "object",
+        "required": [
+          "pedal",
+          "controls",
+          "why"
+        ],
+        "properties": {
+          "pedal": {
+            "type": "string",
+            "enum": [
+              "Vintage Drive",
+              "Hi-Drive",
+              "Double Dragon",
+              "Tube Burner",
+              "Grit",
+              "Grinder",
+              "Rawk! Distortion",
+              "Fuzz Machine",
+              "Happy Face Fuzz",
+              "Monster Fuzz",
+              "Candy Fuzz",
+              "Octafuzz",
+              "Heavenly Chorus",
+              "Retro Chorus",
+              "Robo Flanger",
+              "Flange Factory",
+              "Phase Tripper",
+              "Phaze 2",
+              "Roto Phase",
+              "Spin Box",
+              "The Vibe",
+              "Trem-o-tone",
+              "Roswell Ringer",
+              "Blue Echo",
+              "Tru-Tape Delay",
+              "Tie Dye Delay",
+              "Spring Box",
+              "Classic Wah",
+              "Modern Wah",
+              "Auto Funk",
+              "Graphic EQ",
+              "Dr. Octave",
+              "Wham",
+              "Squash Compressor"
+            ]
+          },
+          "controls": {
+            "type": "array",
+            "description": "Each knob or switch you set, named as printed on the pedal.",
+            "items": {
+              "type": "object",
+              "required": [
+                "control"
+              ],
+              "properties": {
+                "control": {
+                  "type": "string"
+                },
+                "knob": {
+                  "type": "object",
+                  "description": "GarageBand knobs read 0-10: use unit 'ten'. from === to for a single point.",
+                  "required": [
+                    "unit",
+                    "from",
+                    "to"
+                  ],
+                  "properties": {
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "ten",
+                        "clock"
+                      ]
+                    },
+                    "from": {
+                      "type": "number"
+                    },
+                    "to": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "value": {
+                  "type": "string",
+                  "description": "Switch positions or anything that is not a knob. Max ~6 words."
+                },
+                "source": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "ONLY if a cited source states this specific setting or fact: its 1-based index in `sources`. Omit when the setting is inferred."
+                }
+              }
+            }
+          },
+          "why": {
+            "type": "string",
+            "description": "One short sentence: which effect on the record this stands in for."
+          },
+          "source": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "ONLY if a cited source says this effect (or the original pedal) is on the record: its 1-based index in `sources`."
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "url"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "realRig": {
+      "type": "array",
+      "description": "Optional. The gear the part was recorded with, in signal order. `gear` is one of 'fuzz-face-silicon', 'hiwatt-dr103', 'hiwatt-fane-4x12' (curated NAM captures), or plain text for anything else.",
+      "items": {
+        "type": "object",
+        "required": [
+          "gear"
+        ],
+        "properties": {
+          "gear": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "source": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  }
+}

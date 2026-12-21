@@ -1,7 +1,18 @@
 ---
 name: tone-jones-import
-description: Import a song's bass, rhythm guitar or lead guitar tone into Tone Jones from inside the editor (Cursor or Claude Code) instead of the browser's API call, producing the same saved entry POST /api/tone would. Use when the user asks to add, import, generate, look up or refresh a song or tone ("add Witchy Woman by the Eagles", "do Hotel California without the API", "refresh the Santana entry"), or wants a tone entry without spending API credits.
+description: Import a song's bass, rhythm guitar or lead guitar tone into Tone Jones from inside the editor (Cursor or Claude Code) instead of the browser's API call, producing the same saved entry POST /api/tone would. Use when the user asks to add, import, generate, look up or refresh a song or tone ("add Witchy Woman by the Eagles", "do Hotel California without the API", "refresh the Santana entry"), or wants a tone entry without spending API credits. Also use when the user pastes a reply from another chat assistant that contains a `tonejones.changes` change set and asks to apply, save or import it.
 ---
+
+## Applying a change set from another assistant
+
+The app's **Ask AI** dialog gives the user a research brief (`shared/agent-brief.ts`) to paste into any chat. The reply ends in a fenced JSON block with `"format": "tonejones.changes"`. When the user pastes one and asks to apply it:
+
+1. Write the reply as-is to `.cache/drafts/reply-<date>.md`.
+2. `npm run apply -- .cache/drafts/reply-<date>.md --dry-run` (the script is `scripts/apply.ts` in this skill). Fix nothing silently: if it reports errors, show them and ask whether to correct the JSON (and what to), or ask the assistant again.
+3. On 0 errors, run it without `--dry-run`. Report what it saved and any warnings (for example, fewer than 5 sources).
+4. If it printed a layout proposal or a look for a new instrument, offer to add them to `shared/instruments.ts` and `shared/my-instruments.ts`.
+
+The rest of this skill is the research-it-yourself path.
 
 # Tone Jones import
 

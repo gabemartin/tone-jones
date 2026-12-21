@@ -1,0 +1,395 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tone Jones change set",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "summary",
+    "changes"
+  ],
+  "properties": {
+    "format": {
+      "const": "tonejones.changes"
+    },
+    "version": {
+      "const": 1
+    },
+    "summary": {
+      "type": "string",
+      "description": "One sentence on what this change set does."
+    },
+    "changes": {
+      "type": "array",
+      "description": "Applied in this order, except that gear operations always run before tones.",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "op",
+              "request",
+              "result"
+            ],
+            "properties": {
+              "op": {
+                "const": "upsertTone"
+              },
+              "request": {
+                "type": "object",
+                "required": [
+                  "song",
+                  "artist"
+                ],
+                "properties": {
+                  "song": {
+                    "type": "string"
+                  },
+                  "artist": {
+                    "type": "string"
+                  },
+                  "part": {
+                    "type": "string",
+                    "enum": [
+                      "bass",
+                      "rhythm",
+                      "lead"
+                    ],
+                    "description": "Omit for bass."
+                  }
+                }
+              },
+              "result": {
+                "type": "object",
+                "description": "A complete tone result for the part: https://gabemartin.github.io/tone-jones/agent/schema/tone-bass.json, https://gabemartin.github.io/tone-jones/agent/schema/tone-rhythm.json, https://gabemartin.github.io/tone-jones/agent/schema/tone-lead.json"
+              },
+              "library": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "url"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "description": "Useful pages you read but didn't cite."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "op",
+              "instrument"
+            ],
+            "properties": {
+              "op": {
+                "const": "addInstrument"
+              },
+              "instrument": {
+                "type": "object",
+                "required": [
+                  "family",
+                  "make",
+                  "model",
+                  "pickups",
+                  "layout",
+                  "strings",
+                  "scale"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Short lowercase id, e.g. 'jazzmaster'. Optional on add; generated when missing."
+                  },
+                  "family": {
+                    "type": "string",
+                    "enum": [
+                      "bass",
+                      "guitar"
+                    ]
+                  },
+                  "make": {
+                    "type": "string",
+                    "description": "Make"
+                  },
+                  "model": {
+                    "type": "string",
+                    "description": "Model"
+                  },
+                  "pickups": {
+                    "type": "string",
+                    "description": "Pickups Sent to tone lookups (changes the cache key)."
+                  },
+                  "layout": {
+                    "type": "string",
+                    "description": "Controls One of: 'StingRay HH', 'P/J', 'Jazz', 'Precision', 'Telecaster', 'Cutlass HSS', 'Les Paul', or 'custom' with `controls` filled in."
+                  },
+                  "controls": {
+                    "type": "string",
+                    "description": "Describe the controls Required when layout is 'custom'."
+                  },
+                  "strings": {
+                    "type": "string",
+                    "description": "Strings Sent to tone lookups (changes the cache key)."
+                  },
+                  "scale": {
+                    "type": "string",
+                    "description": "Scale and neck Sent to tone lookups (changes the cache key)."
+                  },
+                  "electronics": {
+                    "type": "string",
+                    "description": "Electronics and mods Sent to tone lookups (changes the cache key)."
+                  },
+                  "setup": {
+                    "type": "string",
+                    "description": "Setup and playing Sent to tone lookups (changes the cache key)."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes for the lookup Sent to tone lookups (changes the cache key)."
+                  },
+                  "finish": {
+                    "type": "string",
+                    "description": "Finish and look For the owner only; not sent to lookups."
+                  },
+                  "year": {
+                    "type": "string",
+                    "description": "Year or origin For the owner only; not sent to lookups."
+                  }
+                }
+              },
+              "layoutProposal": {
+                "type": "object",
+                "description": "Only when no listed control layout fits: the instrument's real knobs and switches, in panel order.",
+                "required": [
+                  "label",
+                  "controls"
+                ],
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "controls": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "kind"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "enum": [
+                            "knob",
+                            "selector"
+                          ]
+                        },
+                        "hint": {
+                          "type": "string"
+                        },
+                        "labels": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              },
+              "look": {
+                "type": "object",
+                "description": "Optional diagram spec (see the instrument look catalogs in the brief)."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "op",
+              "id",
+              "set"
+            ],
+            "properties": {
+              "op": {
+                "const": "updateInstrument"
+              },
+              "id": {
+                "type": "string"
+              },
+              "set": {
+                "type": "object"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "op",
+              "id"
+            ],
+            "properties": {
+              "op": {
+                "const": "removeInstrument"
+              },
+              "id": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "op"
+            ],
+            "properties": {
+              "op": {
+                "const": "setRig"
+              },
+              "rig": {
+                "type": "string"
+              },
+              "altAmp": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "op",
+              "id",
+              "label",
+              "gear"
+            ],
+            "properties": {
+              "op": {
+                "const": "addGearSet"
+              },
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "gear": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "title": "Tone Jones gear (.cache/gear.json)",
+                "type": "object",
+                "required": [
+                  "instruments",
+                  "rig"
+                ],
+                "properties": {
+                  "instruments": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "family",
+                        "make",
+                        "model",
+                        "pickups",
+                        "layout",
+                        "strings",
+                        "scale"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Short lowercase id, e.g. 'jazzmaster'. Optional on add; generated when missing."
+                        },
+                        "family": {
+                          "type": "string",
+                          "enum": [
+                            "bass",
+                            "guitar"
+                          ]
+                        },
+                        "make": {
+                          "type": "string",
+                          "description": "Make"
+                        },
+                        "model": {
+                          "type": "string",
+                          "description": "Model"
+                        },
+                        "pickups": {
+                          "type": "string",
+                          "description": "Pickups Sent to tone lookups (changes the cache key)."
+                        },
+                        "layout": {
+                          "type": "string",
+                          "description": "Controls One of: 'StingRay HH', 'P/J', 'Jazz', 'Precision', 'Telecaster', 'Cutlass HSS', 'Les Paul', or 'custom' with `controls` filled in."
+                        },
+                        "controls": {
+                          "type": "string",
+                          "description": "Describe the controls Required when layout is 'custom'."
+                        },
+                        "strings": {
+                          "type": "string",
+                          "description": "Strings Sent to tone lookups (changes the cache key)."
+                        },
+                        "scale": {
+                          "type": "string",
+                          "description": "Scale and neck Sent to tone lookups (changes the cache key)."
+                        },
+                        "electronics": {
+                          "type": "string",
+                          "description": "Electronics and mods Sent to tone lookups (changes the cache key)."
+                        },
+                        "setup": {
+                          "type": "string",
+                          "description": "Setup and playing Sent to tone lookups (changes the cache key)."
+                        },
+                        "notes": {
+                          "type": "string",
+                          "description": "Notes for the lookup Sent to tone lookups (changes the cache key)."
+                        },
+                        "finish": {
+                          "type": "string",
+                          "description": "Finish and look For the owner only; not sent to lookups."
+                        },
+                        "year": {
+                          "type": "string",
+                          "description": "Year or origin For the owner only; not sent to lookups."
+                        }
+                      }
+                    }
+                  },
+                  "rig": {
+                    "type": "string",
+                    "description": "Rig"
+                  },
+                  "altAmp": {
+                    "type": "string",
+                    "description": "Also get settings for this amp on bass tones."
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
