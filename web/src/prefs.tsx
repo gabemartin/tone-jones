@@ -14,13 +14,14 @@ export const THEMES = [
 export type ThemeId = (typeof THEMES)[number]["id"];
 /** How amp plug-ins with a drawn faceplate show: the faceplate, or a plain list of settings. */
 export type AmpView = "graphic" | "list";
-export type Prefs = { dark: boolean; knobStyle: KnobStyle; showWhy: boolean; theme: ThemeId; ampView: AmpView };
+/** tableView: every setting on the tone sheet as a plain table instead of knobs. */
+export type Prefs = { dark: boolean; knobStyle: KnobStyle; showWhy: boolean; theme: ThemeId; ampView: AmpView; tableView: boolean };
 export type SetPrefs = (p: Partial<Prefs>) => void;
 
 const KEY = "tone-jones:prefs";
 /** Bump when the default theme changes, so a saved copy of the old default is replaced once. */
 const REV = 5;
-const DEFAULTS: Prefs = { dark: false, knobStyle: "range", showWhy: false, theme: "skeuomorphism", ampView: "graphic" };
+const DEFAULTS: Prefs = { dark: false, knobStyle: "range", showWhy: false, theme: "skeuomorphism", ampView: "graphic", tableView: false };
 
 function isTheme(value: unknown): value is ThemeId {
   return THEMES.some((theme) => theme.id === value);
@@ -43,6 +44,7 @@ function fromStored(raw: StoredPrefs): Prefs {
     dark: typeof raw.dark === "boolean" ? raw.dark : DEFAULTS.dark,
     knobStyle: raw.knobStyle === "dial" || raw.knobStyle === "range" ? raw.knobStyle : DEFAULTS.knobStyle,
     showWhy: typeof raw.showWhy === "boolean" ? raw.showWhy : DEFAULTS.showWhy,
+    tableView: typeof raw.tableView === "boolean" ? raw.tableView : DEFAULTS.tableView,
     ampView: raw.ampView === "list" || raw.ampView === "graphic" ? raw.ampView : DEFAULTS.ampView,
     theme: rev >= REV && isTheme(raw.theme) ? raw.theme : DEFAULTS.theme,
   };
@@ -89,10 +91,14 @@ export function usePrefs() {
   return [prefs, (p: Partial<Prefs>) => setPrefs((cur) => ({ ...cur, ...p }))] as const;
 }
 
-/** Toggle buttons for knob style, explanations and color mode. Styled by the theme as nav buttons. */
+/** Toggle buttons for table view, knob style and explanations. Styled by the theme as nav buttons. */
 export function PrefsBar({ prefs, set }: { prefs: Prefs; set: (p: Partial<Prefs>) => void }) {
   return (
     <div className="tj-prefs" role="group" aria-label="Display">
+      <button type="button" className="tj-nav-btn" aria-pressed={prefs.tableView} onClick={() => set({ tableView: !prefs.tableView })}>
+        <span className="tj-nav-ico"><PixelIcon name="list" /></span>
+        <span>Table view</span>
+      </button>
       <button type="button" className="tj-nav-btn" aria-pressed={prefs.knobStyle === "dial"} onClick={() => set({ knobStyle: prefs.knobStyle === "range" ? "dial" : "range" })}>
         <span className="tj-nav-ico"><PixelIcon name="knob" /></span>
         <span>Knobs: {prefs.knobStyle === "range" ? "Range" : "Dial"}</span>

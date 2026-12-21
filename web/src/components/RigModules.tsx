@@ -4,7 +4,7 @@ import type { PluginId } from "../../../shared/parts";
 import { gbRows, splitTone, startingPatch } from "../../../shared/garageband";
 import { adStartingPatch, ampDesignerRows, pedalRows } from "../../../shared/garageband-guitar";
 import { GarageBandAmpPanel } from "./GarageBandAmp";
-import { KnobRow, SourceTag } from "./KnobRow";
+import { KnobRow, SourceTag, useTableView } from "./KnobRow";
 import { SettingsList } from "./SettingsList";
 import type { KnobStyle } from "./KnobDial";
 import { Module, Strip } from "./Module";
@@ -60,6 +60,8 @@ function PatchSteps({ start, plugin, last }: { start: { patch: { name: string; c
 function BassAmpDesignerModule({ tone, num, showWhy, knobStyle, ampView, onAmpView }: RigModuleProps) {
   const { gb, other } = splitTone(tone);
   const start = startingPatch(gb);
+  // Table view replaces both drawings, so the Graphic/List switch only shows with knobs.
+  const table = useTableView();
   return (
     <Module
       tone="olive"
@@ -73,8 +75,8 @@ function BassAmpDesignerModule({ tone, num, showWhy, knobStyle, ampView, onAmpVi
         </p>
       )}
       {start && <PatchSteps start={start} plugin="Bass Amp Designer" last="Set the lit controls below." />}
-      <SegmentedTabs label="Show Bass Amp Designer as" className="tj-amp-view" value={ampView} onChange={onAmpView} options={AMP_VIEWS} />
-      {ampView === "list" ? (
+      {!table && <SegmentedTabs label="Show Bass Amp Designer as" className="tj-amp-view" value={ampView} onChange={onAmpView} options={AMP_VIEWS} />}
+      {table || ampView === "list" ? (
         <SettingsList rows={gbRows(gb)} knobStyle={knobStyle} showWhy={showWhy} />
       ) : (
         <FitWidth natural={1000}>
