@@ -91,6 +91,23 @@ To add a song to the live site:
 2. Run `npm run export:catalog`.
 3. Commit `web/public/catalog/` and push.
 
+## Open data and the AI prompt
+
+Tone Jones's data model is public and needs no login, so any chat agent can read it and extend the catalog.
+
+- **AI prompt**, in the nav on every page (the live site too): copies a prompt for adding a song tone, an instrument or a gear set. Paste it into any chat with your request. It carries the research rules (at least 5 cited sources; cached or archived articles count), how Tone Jones stores data, your gear, and the exact JSON shape to answer in. Locally it uses My gear; on the live site, the default gear.
+- **Public files**, on the live site and in `npm run dev`:
+  - `llms.txt`: the index an agent reads first
+  - `open/DATA.md`: every file and field, in plain words
+  - `open/prompt.txt`: the prompt with every request kind
+  - `open/schema/`: JSON Schemas for a saved tone, each part's result and a gear set
+  - `open/gear.json`: the default gear set
+  - `open/index.json`: every public file
+
+All of it is built from the app's own definitions in `shared/open-data.ts`, so it changes when the schema, gear fields or layouts change. `npm run check:open` checks that every published tone matches the schemas.
+
+To use what a chat returns, see "Extending Tone Jones from any chat" in https://gabemartin.github.io/tone-jones/open/DATA.md. For a song, run `brief.ts`, save the JSON at the path it prints, then run `save.ts`, as in Option B above.
+
 ## Security
 
 This server is for you, on this computer.
@@ -109,6 +126,7 @@ This server is for you, on this computer.
 | `npm run build:pages` | Read-only catalog build for GitHub Pages |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run check:keys` | Fail if any fixture's file name no longer matches its cache key |
+| `npm run check:open` | Check the public schemas and that every published tone matches them |
 
 ## License
 

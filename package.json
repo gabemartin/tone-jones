@@ -11,6 +11,7 @@
     "export:catalog": "tsx scripts/export-catalog.ts",
     "brand": "tsx scripts/brand/render.ts",
     "check:keys": "tsx scripts/check-keys.ts",
+    "check:open": "tsx scripts/check-open-data.ts",
     "stems:balance": "tsx scripts/stem-balance.ts",
     "typecheck": "tsc --noEmit"
   },
