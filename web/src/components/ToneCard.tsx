@@ -7,7 +7,7 @@ import { ControlPlate, plateTitle, tabTitle } from "./ControlPlate";
 import { InstrumentCard } from "./instrument/InstrumentArt";
 import { specForLayout } from "../../../shared/my-instruments";
 import { RIG_MODULES } from "./RigModules";
-import { KnobRow, SourceTag } from "./KnobRow";
+import { KnobRow, SourceTag, TableViewContext } from "./KnobRow";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { type KnobStyle } from "./KnobDial";
 import { Band, Meter, Module, Strip } from "./Module";
@@ -49,6 +49,7 @@ export function ToneCard({
   knobStyle = "range",
   ampView = "graphic",
   onAmpView = () => {},
+  tableView = false,
   media,
   actions,
   number,
@@ -60,6 +61,8 @@ export function ToneCard({
   knobStyle?: KnobStyle;
   ampView?: AmpView;
   onAmpView?: (view: AmpView) => void;
+  /** Every setting as a plain table instead of knobs. */
+  tableView?: boolean;
   /** Cover art slot, rendered inside the first module. */
   media?: ReactNode;
   /** Buttons for this entry (image, refresh, delete). Omitted on Canvas. */
@@ -99,6 +102,7 @@ export function ToneCard({
   const step = () => String(++n).padStart(2, "0");
 
   return (
+    <TableViewContext.Provider value={tableView}>
     <div className="tj-sheet">
       <div className="tj-col tj-col-aside" data-tone="rose">
         <Band tone="rose" as="h2">{tone.song}</Band>
@@ -230,5 +234,6 @@ export function ToneCard({
         </div>
       )}
     </div>
+    </TableViewContext.Provider>
   );
 }

@@ -434,7 +434,8 @@ function SongPage({
         knobStyle={prefs.knobStyle}
         ampView={prefs.ampView}
         onAmpView={(ampView) => setPrefs({ ampView })}
-          media={
+        tableView={prefs.tableView}
+        media={
           <figure className="tj-cover">
             <div className="tj-cover-frame">
               {entry.image ? (

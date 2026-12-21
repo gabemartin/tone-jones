@@ -1,3 +1,4 @@
+import { createContext, useContext } from "react";
 import { formatKnob, type Knob } from "../../../shared/knob";
 import type { Band, Row } from "../../../shared/garageband-guitar";
 import { KnobDial, type KnobStyle } from "./KnobDial";
@@ -45,7 +46,79 @@ export function SourceTag({ n }: { n?: number }) {
  */
 export type KnobLayout = "wrap" | "stack" | "grid";
 
+/** True when the tone sheet shows every setting as a plain table instead of knobs. Set by ToneCard from prefs. */
+export const TableViewContext = createContext(false);
+export const useTableView = () => useContext(TableViewContext);
+
+export interface RowGroup { name: string; lead?: Row; rows: Row[] }
+
+/**
+ * Rows bucketed by heading (Row.group), in order. A row named like its group (e.g. "Compressor: On")
+ * becomes the group's lead and is shown in the heading instead of repeating the name.
+ */
+export function groupRows(rows: Row[]): RowGroup[] {
+  const groups = new Map<string, RowGroup>();
+  for (const r of rows) {
+    const name = r.group ?? "";
+    const g = groups.get(name) ?? { name, rows: [] };
+    if (!g.lead && name && r.parameter.toLowerCase() === name.toLowerCase()) g.lead = r;
+    else g.rows.push(r);
+    groups.set(name, g);
+  }
+  return [...groups.values()];
+}
+
+/** Everything under a setting's value: bands, detail and (when shown) why. Shared by the knob and table views. */
+function RowExtras({ row, showWhy }: { row: Row; showWhy: boolean }) {
+  return (
+    <>
+      {row.bands && <Bands bands={row.bands} />}
+      {row.detail && <div className="tj-knob-detail">{row.detail}</div>}
+      {showWhy && row.why && <div className="tj-knob-why">{row.why}</div>}
+    </>
+  );
+}
+
+/** Settings as a two-column table (setting, value), one section per Row.group. The "Table" view of KnobRow and SettingsList. */
+export function SettingsTable({ rows, showWhy }: { rows: Row[]; showWhy: boolean }) {
+  return (
+    <table className="tj-table">
+      {groupRows(rows).map(({ name, lead, rows: body }) => (
+        <tbody key={name}>
+          {name && (
+            <tr className="tj-table-group" title={showWhy ? undefined : lead?.why}>
+              <th scope="rowgroup" colSpan={lead ? 1 : 2}>
+                {name}
+                <SourceTag n={lead?.source} />
+              </th>
+              {lead && (
+                <td>
+                  <Value knob={lead.knob} value={lead.value} />
+                  <RowExtras row={lead} showWhy={showWhy} />
+                </td>
+              )}
+            </tr>
+          )}
+          {body.map((r) => (
+            <tr key={r.parameter} title={showWhy ? undefined : r.why}>
+              <th scope="row">
+                <span className="tj-knob-name">{r.parameter}</span>
+                <SourceTag n={r.source} />
+              </th>
+              <td>
+                <Value knob={r.knob} value={r.value} />
+                <RowExtras row={r} showWhy={showWhy} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      ))}
+    </table>
+  );
+}
+
 export function KnobRow({ rows, knobStyle, showWhy, layout = "wrap" }: { rows: Row[]; knobStyle: KnobStyle; showWhy: boolean; layout?: KnobLayout }) {
+  if (useTableView()) return <SettingsTable rows={rows} showWhy={showWhy} />;
   return (
     <ul className={layout === "wrap" ? "tj-knobs" : `tj-knobs tj-knobs-${layout}`}>
       {rows.map((r) => (
@@ -54,9 +127,7 @@ export function KnobRow({ rows, knobStyle, showWhy, layout = "wrap" }: { rows: R
           <div className="tj-knob-text">
             <div className="tj-knob-name">{r.parameter}<SourceTag n={r.source} /></div>
             <Value knob={r.knob} value={r.value} />
-            {r.bands && <Bands bands={r.bands} />}
-            {r.detail && <div className="tj-knob-detail">{r.detail}</div>}
-            {showWhy && r.why && <div className="tj-knob-why">{r.why}</div>}
+            <RowExtras row={r} showWhy={showWhy} />
           </div>
         </li>
       ))}

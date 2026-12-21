@@ -31,7 +31,7 @@ export function Canvas({ prefs, setPrefs }: { prefs: Prefs; setPrefs: SetPrefs }
           </TabsList>
         </Tabs>
       )}
-      {current ? <ToneCard tone={current.result} showWhy={prefs.showWhy} knobStyle={prefs.knobStyle} ampView={prefs.ampView} onAmpView={(ampView) => setPrefs({ ampView })} /> : <p className="tj-note">No fixtures found.</p>}
+      {current ? <ToneCard tone={current.result} showWhy={prefs.showWhy} knobStyle={prefs.knobStyle} ampView={prefs.ampView} onAmpView={(ampView) => setPrefs({ ampView })} tableView={prefs.tableView} /> : <p className="tj-note">No fixtures found.</p>}
     </>
   );
 }

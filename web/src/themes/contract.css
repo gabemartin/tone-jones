@@ -1678,3 +1678,55 @@ textarea.tj-field {
 [data-slot="dialog-content"] [data-slot="button"] svg {
   flex: none;
 }
+
+/* ---------- table view (Display: "Table view") ---------- */
+
+.tj-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tj-table th,
+.tj-table td {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: baseline;
+}
+
+.tj-table th {
+  width: 36%;
+  padding-right: 16px;
+  font-weight: inherit;
+}
+
+.tj-table tbody:last-child tr:last-child > * {
+  border-bottom: 0;
+}
+
+.tj-table th .tj-knob-name {
+  color: var(--foreground);
+}
+
+/* Smaller values than the knob view: the table is for reading at a glance. */
+.tj-table .tj-value-main {
+  font: var(--value-font);
+}
+
+/* Section heading row: the group name, and its on/off or type when it has one. */
+.tj-table .tj-table-group > * {
+  padding-top: 22px;
+  border-bottom-color: var(--muted-foreground);
+  color: var(--foreground);
+  font: var(--label-font);
+  text-transform: var(--label-transform);
+  letter-spacing: var(--label-tracking);
+}
+
+.tj-table tbody:first-child .tj-table-group > * {
+  padding-top: 0;
+}
+
+.tj-table .tj-bands {
+  max-width: 280px;
+}
